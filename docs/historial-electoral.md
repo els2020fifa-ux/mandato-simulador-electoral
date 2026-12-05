@@ -65,10 +65,13 @@ La ruta `/historial` permite:
 - Ver los resultados de cada convocatoria.
 - Consultar el Gobierno asociado a cada legislatura y los cambios relevantes.
 
+## Senado
+
+El histórico de la Cámara Alta se desarrolla por separado, con el sistema de listas abiertas, votos personales de senadores electos y las limitaciones de las distribuciones oficiales. Véase [Historial electoral del Senado](./historial-senado.md).
+
 ## Próximas ampliaciones
 
-1. Senado: votos nominales a candidatos y senadores elegidos, con su sistema propio.
-2. Municipales: candidaturas, votos, concejales y alcaldías por municipio.
-3. Autonómicas: resultados por comunidad, circunscripción y reglas electorales específicas.
-4. Histórico de coaliciones y cambios de marca con una genealogía editorial documentada.
-5. Resultados de 2026, solo cuando haya datos de escrutinio final verificables.
+1. Municipales: candidaturas, votos, concejales y alcaldías por municipio.
+2. Autonómicas: resultados por comunidad, circunscripción y reglas electorales específicas.
+3. Histórico de coaliciones y cambios de marca con una genealogía editorial documentada.
+4. Resultados de 2026, solo cuando haya datos de escrutinio final verificables.
