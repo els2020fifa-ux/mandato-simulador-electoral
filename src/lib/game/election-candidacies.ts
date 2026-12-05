@@ -253,7 +253,7 @@ export async function loadGeneralElection2026Data(): Promise<GeneralElection2026
   if (cached) {
     try {
       const parsed = JSON.parse(cached) as GeneralElection2026Data;
-      if (parsed.candidacies?.length && parsed.parties?.length) return parsed;
+      if (parsed.candidacies?.length === 888 && parsed.parties?.length) return parsed;
     } catch {
       window.localStorage.removeItem(CACHE_KEY);
     }
