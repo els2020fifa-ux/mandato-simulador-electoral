@@ -1,4 +1,4 @@
-export type GovernmentStatus = "investido" | "en-funciones" | "cambio-durante-legislatura";
+export type GovernmentStatus = "investido" | "en-funciones" | "cambio-durante-legislatura" | "constituyente";
 
 export interface GovernmentMilestone {
   date: string;
@@ -30,8 +30,8 @@ export const GOVERNMENTS_AFTER_GENERAL_ELECTIONS: GovernmentAfterElection[] = [
     legislature: "Legislatura Constituyente",
     president: "Adolfo Suárez",
     party: "UCD",
-    status: "investido",
-    summary: "Gobierno de UCD durante la etapa constituyente.",
+    status: "constituyente",
+    summary: "Gobierno de UCD durante la etapa constituyente; la investidura parlamentaria constitucional comenzó tras las elecciones de 1979.",
     sourceUrls: ["https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/index.aspx"],
   },
   {
