@@ -25,10 +25,8 @@ export interface GeneralElection2026Data {
   source: string;
 }
 
-const CANDIDACIES_CSV_URL =
-  "https://politicacomparada.org/datos/candidaturas-29n-2026/candidaturas_29n_2026.csv";
-const PARTIES_CSV_URL =
-  "https://politicacomparada.org/datos/candidaturas-29n-2026/partidos_29n_2026.csv";
+const CANDIDACIES_CSV_URL = "/data/candidaturas_29n_2026.csv";
+const PARTIES_CSV_URL = "/data/partidos_29n_2026.csv";
 const CACHE_KEY = "mandato-general-election-2026-matrix-v1";
 
 function normalize(value: string): string {
