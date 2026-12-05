@@ -364,7 +364,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
-    ballotAliases: ["PSIB-PSOE", "PSC-PSOE", "PSdeG-PSOE", "PSN-PSOE", "PSE-EE (PSOE)", "Partido Socialista de Huelva", "Acord de Progrés per Mallorca"],
+    ballotAliases: ["PSIB-PSOE", "PSC-PSOE", "PSdeG-PSOE", "PSN-PSOE", "PSE-EE (PSOE)", "Partido Socialista de Huelva"],
   },
   {
     id: "pcte",
