@@ -76,14 +76,17 @@ def acronym(label: str) -> str:
     return label.rsplit(" - ", 1)[-1].strip() if " - " in label else label.strip()
 
 
-def party_key(acronym_value: str) -> str:
-    """Conservative stable key: normalize ballot acronym, don't merge coalitions."""
+def party_key(acronym_value: str, election_date: str, ballot_label: str) -> str:
+    """Conservative party lineage key; election-specific coalitions stay separate."""
+    if election_date == "2023-07-23" and "SUMAR" in ballot_label.upper():
+        return "coalition:sumar-2023"
     normalized = acronym_value.upper()
     normalized = re.sub(r"[^A-Z0-9]+", "-", normalized, flags=re.UNICODE).strip("-")
     aliases = {
         "AP": "pp",
         "PP": "pp",
         "PSOE": "psoe",
+        "PSC": "psoe",
         "PSC-PSOE": "psoe",
         "PSDEG-PSOE": "psoe",
         "PSIB-PSOE": "psoe",
@@ -223,7 +226,7 @@ def main() -> None:
                 candidates.append({
                     "label": label,
                     "acronym": candidate_acronym,
-                    "partyKey": party_key(candidate_acronym),
+                    "partyKey": party_key(candidate_acronym, date, label),
                     "votes": candidate_votes,
                     "voteShare": round(100 * candidate_votes / valid, 4) if valid else 0,
                     "seats": candidate_seats,
