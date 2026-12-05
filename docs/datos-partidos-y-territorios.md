@@ -26,7 +26,7 @@ Para estructurar las denominaciones y los recuentos se utiliza la base de datos 
 
 https://politicacomparada.org/es/datos/candidaturas-29n-2026/
 
-La base deriva del BOE y contiene 65 formaciones normalizadas, 15 marcadas como coalición, y 920 candidaturas entre Congreso y Senado. De esas candidaturas, 888 constan como proclamadas y 32 como no proclamadas. El catálogo de Mandato incorpora las 59 formaciones normalizadas con al menos una lista proclamada registrada en la tabla maestra. Se excluyen las entidades que no llegaron a tener una lista proclamada.
+La base deriva del BOE y contiene 65 formaciones normalizadas, 15 marcadas como coalición, y 920 candidaturas entre Congreso y Senado. Su ficha contabiliza 888 listas proclamadas y 32 no proclamadas. Sin embargo, EFE informó el 3 de noviembre de 895 candidaturas proclamadas (534 al Congreso y 361 al Senado), además de 32 no proclamadas. Existe, por tanto, una discrepancia de recuento entre la base normalizada y el resumen informativo de la publicación oficial. Mandato no utiliza esos totales como si estuvieran reconciliados: incorpora las 59 etiquetas normalizadas con presencia en al menos una cámara y documenta expresamente que la disponibilidad por circunscripción sigue pendiente de validación directa contra el BOE.
 
 Atribución de los datos: Mayordomo Hernández, S. (2026), *Candidaturas proclamadas a las Cortes Generales, 29N 2026* [base de datos], politicacomparada.org, CC BY 4.0. Fuente jurídica: BOE-A-2026-23103 y correcciones citadas arriba.
 
@@ -40,7 +40,7 @@ Atribución de los datos: Mayordomo Hernández, S. (2026), *Candidaturas proclam
 
 ### Límite territorial pendiente
 
-La lista disponible en Nueva partida es el repertorio nacional de candidaturas proclamadas, no una validación de la papeleta de cada provincia. El dataset dispone de candidaturas por junta y cámara, pero Mandato todavía no ha incorporado ese cruce provincia-partido al selector. Por tanto, el usuario puede ver una candidatura que no concurrió en la provincia seleccionada. No debe calcularse ni simularse su presencia local hasta conectar la tabla de candidaturas por circunscripción.
+La lista disponible en Nueva partida es el repertorio nacional normalizado, no una validación de la papeleta de cada provincia. Además, la corrección BOE-A-2026-23383 cambia la candidatura de Congreso de Navarra que figuraba como EH Bildu-ERC para que conste como EH Bildu; Mandato aplica ese cambio y excluye la candidatura de Senado de Eguzkilore en Navarra, que EFE identifica entre las no proclamadas. El dataset dispone de candidaturas por junta y cámara, pero Mandato todavía no ha incorporado ese cruce provincia-partido al selector. Por tanto, el usuario puede ver una candidatura que no concurrió en la provincia seleccionada. No debe calcularse ni simularse su presencia local hasta conectar la tabla de candidaturas por circunscripción.
 
 La próxima ampliación de esta fase debe importar la relación exacta entre formación, junta electoral, circunscripción y cámara, respetando las dos correcciones del BOE. Esto permitirá que el selector filtre la oferta provincial y no únicamente la oferta nacional.
 
