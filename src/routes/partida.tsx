@@ -143,6 +143,7 @@ function CareerPage() {
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {career.elections.filter((election) => election.result).map((election) => {
                 const result = election.result!;
+                const seatCounts = new Map(result.parliamentGroups?.map((group) => [group.id, group.seats]) ?? []);
                 return (
                   <article key={election.id} className="rounded-xl border border-white/10 bg-black/20 p-4">
                     <div className="flex items-center justify-between gap-3">
@@ -153,10 +154,11 @@ function CareerPage() {
                       <div><div className="text-2xl font-black">{result.playerVoteShare}%</div><div className="text-xs text-slate-400">Tu candidatura · puesto {result.playerRank}º</div></div>
                       <div className="text-right"><div className="text-lg font-bold">{result.turnout}%</div><div className="text-xs text-slate-500">Participación</div></div>
                     </div>
+                    {result.parliamentGroups && <div className="mt-3 rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-amber-100">Congreso · 350 escaños · mayoría absoluta: {result.absoluteMajority}</div>}
                     <div className="mt-4 space-y-2">
                       {result.partyResults.map((party) => (
                         <div key={party.partyId}>
-                          <div className="mb-1 flex justify-between text-[11px]"><span className={party.partyId === result.playerPartyId ? "font-bold text-amber-200" : "text-slate-400"}>{party.partyId === result.playerPartyId ? career.name : party.partyId.replace("RIVAL-", "Rival ")}</span><span className="tabular-nums text-slate-300">{party.voteShare}%</span></div>
+                          <div className="mb-1 flex justify-between text-[11px]"><span className={party.partyId === result.playerPartyId ? "font-bold text-amber-200" : "text-slate-400"}>{party.partyId === result.playerPartyId ? career.name : party.partyId.replace("RIVAL-", "Rival ")}</span><span className="tabular-nums text-slate-300">{party.voteShare}%{result.parliamentGroups ? ` · ${seatCounts.get(party.partyId) ?? 0} escaños` : ""}</span></div>
                           <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className={party.partyId === result.playerPartyId ? "h-full rounded-full bg-amber-300" : "h-full rounded-full bg-slate-500"} style={{ width: `${party.voteShare}%` }} /></div>
                         </div>
                       ))}
@@ -165,7 +167,7 @@ function CareerPage() {
                 );
               })}
             </div>
-            <p className="mt-4 text-[10px] leading-5 text-slate-500">Los porcentajes se generan mediante un modelo competitivo simplificado. El reparto de escaños y la formación de gobierno todavía requieren motores específicos por tipo de elección.</p>
+            <p className="mt-4 text-[10px] leading-5 text-slate-500">Los votos son simulados. En generales al Congreso, el reparto usa D’Hondt, umbral provincial del 3% y circunscripciones con el reparto de escaños de 2023 como base. Municipales, autonómicas y Senado requieren motores propios.</p>
           </section>
         )}
 
