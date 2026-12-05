@@ -50,6 +50,7 @@ jobs:
       - name: Inspect official Senate workbook structure
         run: |
           curl -kfsSL "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Senado.xlsx" -o data/raw/Elecciones-Senado.xlsx
+          curl -kfsSL "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Senado-cargos-electos.xlsx" -o data/raw/Elecciones-Senado-cargos-electos.xlsx
           python scripts/inspect-senate-workbook.py
       - name: Commit refreshed election data snapshots
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
