@@ -93,6 +93,7 @@ function HomePage() {
           <div className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
             <a className="transition hover:text-white" href="#modos">Elecciones</a>
             <a className="transition hover:text-white" href="#sistemas">El simulador</a>
+            <a className="transition hover:text-white" href="/historial">Historial electoral</a>
             <a className="transition hover:text-white" href="#filosofia">La experiencia</a>
           </div>
           <a
