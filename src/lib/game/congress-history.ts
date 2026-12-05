@@ -15,6 +15,7 @@ export interface HistoricalProvinceResult {
   nullVotes: number;
   blankVotes: number;
   turnout: number;
+  voteReconciliationDelta: number;
   candidacies: HistoricalCandidacy[];
 }
 
@@ -30,6 +31,7 @@ export interface HistoricalElectionResult {
     blankVotes: number;
     turnout: number;
     seats: number;
+    voteReconciliationDelta: number;
     candidacies: HistoricalCandidacy[];
   };
   provinces: HistoricalProvinceResult[];
@@ -47,6 +49,8 @@ export interface CongressHistoryData {
     generatedAt: string;
     electionCount: number;
     constituencyCount: number;
+    reconciliationWarningCount: number;
+    reconciliationWarnings: { date: string; province: string; delta: number }[];
     note: string;
   };
   elections: Record<string, HistoricalElectionResult>;
