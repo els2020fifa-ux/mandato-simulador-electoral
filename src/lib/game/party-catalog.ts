@@ -1078,8 +1078,9 @@ export function getPartiesForElection(
   startYear: string,
   territoryId: string,
 ): PartyCatalogEntry[] {
-  if (electionType === "general" && startYear === "2026") {
-    return GENERAL_ELECTION_2026_CATALOG;
-  }
+  // The 29N 2026 ballot must come from the constituency + chamber matrix.
+  // Returning a national fallback here would reintroduce parties in districts
+  // where they did not stand, so callers must use getPartiesForDistrict instead.
+  if (electionType === "general" && startYear === "2026") return [];
   return getPartiesForTerritory(territoryId);
 }
