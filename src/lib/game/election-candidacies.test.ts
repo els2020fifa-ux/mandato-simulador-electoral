@@ -9,20 +9,20 @@ import {
 } from "./election-candidacies";
 
 const partiesCsv = [
-  "id,siglas_normalizadas,nombre_canonico,es_coalicion",
-  "1,FA,Frente Amplio,1",
-  "2,SDP,Senado de Progreso,1",
-  "3,FO,Frente Obrero,0",
-  "4,EH BILDU,Euskal Herria Bildu,0",
-  "5,EH BILDU-ERC,Euskal Herria Bildu - Esquerra Republicana de Catalunya,1",
+  "id;siglas_normalizadas;nombre_canonico;es_coalicion",
+  "1;FA;Frente Amplio;1",
+  "2;SDP;Senado de Progreso;1",
+  "3;FO;Frente Obrero;0",
+  "4;EH BILDU;Euskal Herria Bildu;0",
+  "5;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1",
 ].join("\n");
 
 const candidaciesCsv = [
-  "id,partido_id,camara,circunscripcion,orden_boe,siglas_boe,denominacion_boe,proclamada",
-  "101,1,Congreso de los Diputados,Madrid,1,FA,Frente Amplio,1",
-  "102,2,Senado,Formentera,1,SDP,Senado de Progreso,1",
-  "103,3,Congreso de los Diputados,Sevilla,2,FO,Frente Obrero,0",
-  "104,5,Congreso de los Diputados,Navarra,1,EH BILDU-ERC,Euskal Herria Bildu - Esquerra Republicana de Catalunya,1",
+  "id;partido_siglas;partido_nombre;es_coalicion;junta_electoral;circunscripcion;camara;orden_boe;siglas_boe;nombre_boe;proclamada",
+  "101;FA;Frente Amplio;1;Madrid;Madrid;Congreso de los Diputados;1;FA;Frente Amplio;1",
+  "102;SDP;Senado de Progreso;1;Illes Balears;Formentera;Senado;1;SDP;Senado de Progreso;1",
+  "103;FO;Frente Obrero;0;Sevilla;Sevilla;Congreso de los Diputados;2;FO;Frente Obrero;0",
+  "104;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;Navarra;Navarra;Congreso de los Diputados;1;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1",
 ].join("\n");
 
 describe("29N 2026 constituency and chamber matrix", () => {
