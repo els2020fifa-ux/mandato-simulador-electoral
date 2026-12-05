@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 import openpyxl
@@ -305,7 +304,6 @@ def main() -> None:
             "workbook": SOURCE.name,
             "workbookSha256": source_sha,
             "distributionLastUpdated": "2024-01-01",
-            "generatedAt": datetime.now(timezone.utc).isoformat(),
             "electionCount": len(elections),
             "constituencyCount": 52,
             "reconciliationWarningCount": len(reconciliation_warnings),
