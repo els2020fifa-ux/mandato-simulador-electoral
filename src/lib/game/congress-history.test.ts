@@ -78,7 +78,8 @@ describe("historical Congress data", () => {
     const data = fixture();
     const history = getPartyHistory(data, "pp");
     expect(history).toHaveLength(16);
-    expect(history[0]).toMatchObject({ votes: 20800, seats: 200, voteShare: 58.8235 });
+    expect(history[0]).toMatchObject({ votes: 20800, seats: 200 });
+    expect(history[0].voteShare).toBeCloseTo(58.8235, 4);
     expect(getPartyHistory(data, "not-present")[0]).toMatchObject({ votes: 0, seats: 0, voteShare: 0 });
   });
 
