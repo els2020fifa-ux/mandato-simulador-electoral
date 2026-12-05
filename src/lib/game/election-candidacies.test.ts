@@ -4,6 +4,7 @@ import { SENATE_CIRCUMSCRIPTIONS } from "./spain-data";
 import {
   getCandidaciesForDistrict,
   getPartiesForDistrict,
+  mapDistrictBetweenChambers,
   parseGeneralElection2026Csv,
 } from "./election-candidacies";
 
@@ -27,6 +28,14 @@ describe("29N 2026 constituency and chamber matrix", () => {
     expect(new Set(SENATE_CIRCUMSCRIPTIONS.map((item) => item.id)).size).toBe(60);
     expect(SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === "formentera")?.name).toBe("Formentera");
     expect(SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === "mallorca")?.provinceId).toBe("illes-balears");
+  });
+
+  it("maps island provinces to their main Senate constituency and back", () => {
+    expect(mapDistrictBetweenChambers("las-palmas", "senate")).toBe("gran-canaria");
+    expect(mapDistrictBetweenChambers("santa-cruz-tenerife", "senate")).toBe("tenerife");
+    expect(mapDistrictBetweenChambers("illes-balears", "senate")).toBe("mallorca");
+    expect(mapDistrictBetweenChambers("formentera", "congress")).toBe("illes-balears");
+    expect(mapDistrictBetweenChambers("madrid", "senate")).toBe("madrid");
   });
 
   it("imports only proclaimed candidacies and resolves province/island names", () => {
