@@ -17,6 +17,15 @@ describe("29N 2026 general-election catalogue", () => {
     ).toBe(true);
   });
 
+  it("marks the 51 Congress and 41 Senate formations separately", () => {
+    expect(
+      GENERAL_ELECTION_2026_CATALOG.filter((party) => party.hasCongressCandidacy),
+    ).toHaveLength(51);
+    expect(
+      GENERAL_ELECTION_2026_CATALOG.filter((party) => party.hasSenateCandidacy),
+    ).toHaveLength(41);
+  });
+
   it("contains 15 coalitions as electoral options in their own right", () => {
     expect(
       GENERAL_ELECTION_2026_CATALOG.filter((party) => party.entityType === "coalicion"),
