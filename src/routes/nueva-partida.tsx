@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
+import { getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
@@ -29,6 +30,7 @@ type GameSetup = {
   leader: string;
   existingParty: string;
   territoryId: string;
+  chamber: ElectionChamber;
   startYear: string;
 };
 
@@ -64,6 +66,7 @@ const initialSetup: GameSetup = {
   leader: "",
   existingParty: "pp",
   territoryId: "madrid",
+  chamber: "congress",
   startYear: "2026",
 };
 
@@ -85,6 +88,9 @@ function NewGamePage() {
   const [saved, setSaved] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
   const [error, setError] = useState("");
+  const [electionData, setElectionData] = useState<GeneralElection2026Data | null>(null);
+  const [electionDataLoading, setElectionDataLoading] = useState(false);
+  const [electionDataError, setElectionDataError] = useState("");
 
   useEffect(() => {
     try {
@@ -98,22 +104,66 @@ function NewGamePage() {
     }
   }, []);
 
+  useEffect(() => {
+    if (setup.electionType !== "general" || setup.startYear !== "2026") return;
+    let active = true;
+    setElectionDataLoading(true);
+    setElectionDataError("");
+    loadGeneralElection2026Data()
+      .then((data) => {
+        if (active) setElectionData(data);
+      })
+      .catch((cause) => {
+        if (active) {
+          setElectionDataError(cause instanceof Error ? cause.message : "No se pudo cargar la matriz electoral.");
+        }
+      })
+      .finally(() => {
+        if (active) setElectionDataLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [setup.electionType, setup.startYear]);
 
+  function getAvailableParties(
+    electionType: ElectionType,
+    startYear: string,
+    territoryId: string,
+    chamber: ElectionChamber,
+  ) {
+    if (electionType === "general" && startYear === "2026") {
+      return electionData
+        ? getPartiesForDistrict(electionData, territoryId, chamber)
+        : [];
+    }
+    return getPartiesForElection(electionType, startYear, territoryId);
+  }
 
   useEffect(() => {
-    const available = getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
+    const available = getAvailableParties(setup.electionType, setup.startYear, setup.territoryId, setup.chamber);
     if (available.length > 0 && !available.some((party) => party.id === setup.existingParty)) {
       setSetup((current) => ({ ...current, existingParty: available[0].id }));
     }
-  }, [setup.electionType, setup.startYear, setup.territoryId]);
+  }, [setup.electionType, setup.startYear, setup.territoryId, setup.chamber, electionData]);
 
   function update<K extends keyof GameSetup>(key: K, value: GameSetup[K]) {
     setSetup((current) => {
       const next = { ...current, [key]: value };
       if (key === "territoryId") {
-        const available = getPartiesForElection(next.electionType, next.startYear, String(value));
+        const available = getAvailableParties(next.electionType, next.startYear, String(value), next.chamber);
         if (!available.some((party) => party.id === next.existingParty)) {
           next.existingParty = available[0]?.id ?? next.existingParty;
+        }
+      }
+      if (key === "chamber") {
+        const options = getDistrictOptionsForChamber(value as ElectionChamber);
+        if (!options.some((option) => option.id === next.territoryId)) {
+          next.territoryId = options[0]?.id ?? next.territoryId;
+        }
+        const available = getAvailableParties(next.electionType, next.startYear, next.territoryId, value as ElectionChamber);
+        if (available.length > 0 && !available.some((party) => party.id === next.existingParty)) {
+          next.existingParty = available[0].id;
         }
       }
       return next;
@@ -145,15 +195,18 @@ function NewGamePage() {
   }
 
   const selectedElection = electionOptions.find((option) => option.id === setup.electionType);
-  const selectedParty = getPartyById(setup.existingParty);
-  const availableParties = getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
   const uses29NCatalog = setup.electionType === "general" && setup.startYear === "2026";
+  const availableParties = uses29NCatalog
+    ? getAvailableParties(setup.electionType, setup.startYear, setup.territoryId, setup.chamber)
+    : getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
+  const selectedParty = availableParties.find((party) => party.id === setup.existingParty) ?? getPartyById(setup.existingParty);
   const territoryOptions = setup.electionType === "general"
-    ? GENERAL_ELECTION_DISTRICTS
+    ? (uses29NCatalog ? getDistrictOptionsForChamber(setup.chamber) : GENERAL_ELECTION_DISTRICTS)
     : setup.electionType === "regional"
       ? AUTONOMOUS_COMMUNITIES.map((community) => ({ id: community.id, name: community.name }))
       : PROVINCIAL_CAPITALS.map((capital) => ({ id: capital.id, name: capital.name, provinceName: capital.provinceName }));
   const selectedTerritory = territoryOptions.find((territory) => territory.id === setup.territoryId);
+  const selectedCandidacies = uses29NCatalog && electionData ? electionData.candidacies.filter((item) => item.districtId === setup.territoryId && item.chamber === setup.chamber) : [];
 
   return (
     <main className="min-h-screen bg-[#080b12] text-slate-100">
