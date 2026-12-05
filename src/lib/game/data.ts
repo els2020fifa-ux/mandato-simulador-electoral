@@ -28,7 +28,7 @@ export const SCENARIOS: Record<ScenarioId, { name: string; country: string; desc
   espana: {
     name: "España (simulada)",
     country: "España",
-    desc: "17 regiones esquemáticas, 350 escaños. Partidos y resultados ficticios.",
+    desc: "17 regiones esquemáticas y 350 escaños de prueba. Modelo simplificado: no reproduce las 52 circunscripciones provinciales ni las reglas oficiales de cada elección.",
     cols: 10,
     rows: 8,
     regions: [
