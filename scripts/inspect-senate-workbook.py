@@ -1,4 +1,5 @@
 from pathlib import Path
+import hashlib
 from collections import Counter
 import openpyxl
 
