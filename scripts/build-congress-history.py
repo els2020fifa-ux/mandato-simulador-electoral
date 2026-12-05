@@ -17,6 +17,7 @@ import openpyxl
 SOURCE = Path("data/raw/Elecciones-Congreso.xlsx")
 OUTPUT = Path("public/data/congreso-historico.json")
 SOURCE_URL = "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Congreso.xlsx"
+EXPECTED_SOURCE_SHA256 = "dba3394f1812f338067231bce68acf56af1e13ddf8cfb709a814bcc46357ebc2"
 EXPECTED_DATES = [
     "1977-06-15", "1979-03-01", "1982-10-28", "1986-06-22",
     "1989-10-29", "1993-06-06", "1996-03-03", "2000-03-12",
@@ -135,6 +136,8 @@ def main() -> None:
         raise SystemExit(f"Missing source workbook: {SOURCE}")
     source_bytes = SOURCE.read_bytes()
     source_sha = hashlib.sha256(source_bytes).hexdigest()
+    if source_sha != EXPECTED_SOURCE_SHA256:
+        raise SystemExit(f"Unexpected Ministry workbook SHA-256: {source_sha}")
     workbook = openpyxl.load_workbook(SOURCE, read_only=True, data_only=True)
     if "Congreso" not in workbook.sheetnames:
         raise SystemExit("Workbook does not contain the expected 'Congreso' sheet")
