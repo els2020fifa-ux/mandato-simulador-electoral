@@ -93,6 +93,29 @@ describe("29N 2026 general-election catalogue", () => {
     expect(eguzkilore?.hasSenateCandidacy).toBe(false);
   });
 
+  it("excludes entities whose candidacies were not proclaimed", () => {
+    const ids = GENERAL_ELECTION_2026_CATALOG.map((party) => party.id);
+    for (const id of [
+      "feminism8",
+      "ipal",
+      "justicia-y-ley",
+      "juntos-por-extremadura",
+      "agrupacion-electores-jm-calvo",
+      "union-cartaginense",
+    ]) {
+      expect(ids).not.toContain(id);
+    }
+  });
+
+  it("marks Senate-only candidacies separately from Congress options", () => {
+    const sdp = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "senado-de-progreso");
+    const salf = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "salf");
+    expect(sdp?.hasCongressCandidacy).toBe(false);
+    expect(sdp?.hasSenateCandidacy).toBe(true);
+    expect(salf?.hasCongressCandidacy).toBe(true);
+    expect(salf?.hasSenateCandidacy).toBe(false);
+  });
+
   it("uses the dated catalogue only for the 2026 general-election setup", () => {
     expect(getPartiesForElection("general", "2026", "sevilla")).toBe(
       GENERAL_ELECTION_2026_CATALOG,
