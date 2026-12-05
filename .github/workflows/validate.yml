@@ -3,6 +3,10 @@ name: Validate Mandato
 permissions:
   contents: write
 
+concurrency:
+  group: mandate-validation-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main]
@@ -38,7 +42,9 @@ jobs:
           git add public/data/candidaturas_29n_2026.csv public/data/partidos_29n_2026.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update 29N 2026 candidacy data snapshots"
-            git push
+            git fetch origin main
+            git merge --no-edit origin/main
+            git push origin HEAD:main
           fi
       - name: Run tests
         run: bun run test
