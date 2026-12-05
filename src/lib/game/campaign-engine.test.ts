@@ -3,6 +3,7 @@ import { resolveCampaignActivities, resolveDebate, scheduleCampaignActivity } fr
 
 describe("campaign engine", () => {
   const input = { type: "debate" as const, title: "Debate a tres", date: "2026-03-01", territory: "Madrid", participants: "Tres candidaturas", quality: 5 };
+  const rallyInput = { ...input, type: "rally" as const, title: "Mitin central" };
   it("schedules a debate, charges its cost and records participants", () => {
     const result = scheduleCampaignActivity([], input, "2026-01-01", "2026-04-01", 20, "debate-1");
     expect(result.treasury).toBe(17);
@@ -23,7 +24,7 @@ describe("campaign engine", () => {
     expect(played.popularityImpact).toBeGreaterThan(0);
   });
   it("applies impact only when the scheduled date arrives", () => {
-    const scheduled = scheduleCampaignActivity([], input, "2026-01-01", "2026-04-01", 20, "debate-2").activities;
+    const scheduled = scheduleCampaignActivity([], rallyInput, "2026-01-01", "2026-04-01", 20, "rally-2").activities;
     const early = resolveCampaignActivities(scheduled, "2026-02-01");
     expect(early.completed).toHaveLength(0);
     const due = resolveCampaignActivities(early.activities, "2026-03-01");
