@@ -17,6 +17,8 @@ ELECTED_SOURCE = Path("data/raw/Elecciones-Senado-cargos-electos.xlsx")
 OUTPUT = Path("public/data/senado-historico.json")
 RESULTS_URL = "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Senado.xlsx"
 ELECTED_URL = "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Senado-cargos-electos.xlsx"
+EXPECTED_RESULTS_SHA256 = "6063dd1802215a13175a420bcbf497f2a9ae576c1afb99819d12ea6b038d94fd"
+EXPECTED_ELECTED_SHA256 = "303542e0e5e6a825bed6ad4d4fb66ecdb54e5cdca283c2b307709e51d937adb6"
 EXPECTED_DATES = [
     "1977-06-15", "1979-03-01", "1982-10-28", "1986-06-22",
     "1989-10-29", "1993-06-06", "1996-03-03", "2000-03-12",
@@ -162,6 +164,12 @@ def main() -> None:
     for source in (RESULTS_SOURCE, ELECTED_SOURCE):
         if not source.exists():
             raise SystemExit(f"Missing Ministry workbook: {source}")
+    results_sha = hashlib.sha256(RESULTS_SOURCE.read_bytes()).hexdigest()
+    elected_sha = hashlib.sha256(ELECTED_SOURCE.read_bytes()).hexdigest()
+    if results_sha != EXPECTED_RESULTS_SHA256:
+        raise SystemExit(f"Unexpected Senate results workbook SHA-256: {results_sha}")
+    if elected_sha != EXPECTED_ELECTED_SHA256:
+        raise SystemExit(f"Unexpected elected senators workbook SHA-256: {elected_sha}")
     provinces, raw_results = read_results()
     elected_by_date = read_elected()
     elections: dict[str, object] = {}
@@ -284,9 +292,9 @@ def main() -> None:
             "license": "CC BY 4.0",
             "attribution": "Origen de los datos: Ministerio del Interior",
             "resultsWorkbook": RESULTS_SOURCE.name,
-            "resultsWorkbookSha256": hashlib.sha256(RESULTS_SOURCE.read_bytes()).hexdigest(),
+            "resultsWorkbookSha256": results_sha,
             "electedWorkbook": ELECTED_SOURCE.name,
-            "electedWorkbookSha256": hashlib.sha256(ELECTED_SOURCE.read_bytes()).hexdigest(),
+            "electedWorkbookSha256": elected_sha,
             "distributionLastUpdated": "2024-01-01",
             "electionCount": len(elections),
             "provinceCount": 52,

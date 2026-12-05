@@ -122,7 +122,11 @@ describe("historical Senate data", () => {
     if (!isSenateHistoryData(officialData)) throw new Error("Official Senate history is incomplete");
     const election2023 = officialData.elections["2023-07-23"];
     expect(election2023.provinces).toHaveLength(52);
+    expect(election2023.electedSenators.length).toBe(207);
     expect(election2023.electedSenators.length).toBe(election2023.national.electedMemberCount);
+    expect(election2023.national.partySeatTotal).toBe(207);
+    expect(officialData.meta.seatWarningCount).toBe(0);
+    expect(election2023.circumscriptions).toHaveLength(59);
     expect(election2023.circumscriptions.some((district) => district.name === "Eivissa-Formentera")).toBe(true);
     expect(election2023.circumscriptions.some((district) => district.name === "Formentera")).toBe(false);
   });
