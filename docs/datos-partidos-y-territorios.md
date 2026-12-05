@@ -50,7 +50,7 @@ La pantalla Nueva partida carga ahora las tablas CSV de candidaturas y partidos 
 
 El selector de Congreso utiliza las 52 circunscripciones provinciales y de ciudades autónomas. El selector del Senado utiliza 60 circunscripciones: 47 provincias peninsulares, 11 circunscripciones insulares y Ceuta y Melilla. Mallorca, Menorca, Ibiza y Formentera aparecen por separado; también Gran Canaria, Lanzarote, Fuerteventura, Tenerife, La Palma, La Gomera y El Hierro.
 
-La aplicación filtra por circunscripción y cámara, y presenta las denominaciones de papeleta de esa lista, no una oferta nacional genérica. La matriz se descarga de la fuente y se guarda en caché en el navegador para siguientes visitas. Si la descarga o el formato fallan, la interfaz informa del error y no sustituye los datos por una lista aproximada.
+La aplicación filtra por circunscripción y cámara, y presenta las denominaciones de papeleta de esa lista, no una oferta nacional genérica. GitHub Actions descarga las dos tablas CSV de la fuente y las versiona en `public/data/`; la aplicación las lee desde su propio dominio para evitar depender de CORS del proveedor. Después de la primera carga, la matriz completa se guarda también en caché en el navegador. Si faltan archivos, la descarga local falla o el formato no coincide, la interfaz informa del error y no sustituye los datos por una lista aproximada.
 
 La fuente de datos se publica como CSV y SQLite en el sitio de Política Comparada. La base describe 920 candidaturas (555 al Congreso y 365 al Senado), de las cuales 888 aparecen marcadas como proclamadas. La normalización de formaciones sigue siendo interpretativa; por eso se conservan tanto el identificador de la formación como la denominación oficial de cada candidatura.
 
