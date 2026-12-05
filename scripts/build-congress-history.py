@@ -251,6 +251,10 @@ def main() -> None:
                     f"blank={blank}, valid={valid}, delta={candidate_vote_sum + blank - valid}, "
                     f"repeatedLabels={repeated}"
                 )
+                print("REPEATED ROW VALUES: " + "; ".join(
+                    f"{description}={[_values[index] for row_description, _values in rows_for_date if row_description == description]}"
+                    for description in repeated
+                ))
                 print("CANDIDACY VOTES: " + "; ".join(
                     f"{candidate['acronym']}={candidate['votes']}" for candidate in candidates
                 ))
