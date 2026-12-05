@@ -1,42 +1,69 @@
 # Datos territoriales y partidos de Mandato
 
-## Qué contiene el catálogo
+## Catálogo territorial
 
 - 17 comunidades autónomas.
 - 50 provincias, vinculadas a su comunidad autónoma.
 - Ceuta y Melilla como ciudades autónomas.
 - 52 circunscripciones de referencia para configurar una partida de elecciones generales.
 - 52 capitales provinciales/ciudades autónomas como selección municipal inicial.
-- Un catálogo inicial de formaciones políticas estatales y territoriales.
 
 Los datos territoriales describen nombres y relaciones administrativas. No asignan población, participación, escaños ni resultados.
 
-## Límites deliberados
+## Fotografía electoral: Generales del 29 de noviembre de 2026
+
+La pantalla **Nueva partida** utiliza ahora un catálogo específico cuando se elige «Generales» y el año de inicio 2026. No reutiliza la lista genérica anterior como si fuera la papeleta del 29N.
+
+### Fuente oficial y base de datos
+
+La referencia jurídica es la proclamación de candidaturas publicada en el BOE el 3 de noviembre de 2026:
+
+- BOE-A-2026-23103 — candidaturas proclamadas para Congreso y Senado.
+- BOE-A-2026-23383 — corrección publicada el 7 de noviembre de 2026.
+- BOE-A-2026-24503 — corrección publicada el 21 de noviembre de 2026.
+
+Para estructurar las denominaciones y los recuentos se utiliza la base de datos **Candidaturas proclamadas a las Cortes Generales (29N 2026)**, de Samuel Mayordomo Hernández, publicada el 12 de noviembre de 2026 bajo licencia CC BY 4.0:
+
+https://politicacomparada.org/es/datos/candidaturas-29n-2026/
+
+La base deriva del BOE y contiene 65 formaciones normalizadas, 15 marcadas como coalición, y 920 candidaturas entre Congreso y Senado. De esas candidaturas, 888 constan como proclamadas y 32 como no proclamadas. El catálogo de Mandato incorpora las 59 formaciones normalizadas con al menos una lista proclamada registrada en la tabla maestra. Se excluyen las entidades que no llegaron a tener una lista proclamada.
+
+Atribución de los datos: Mayordomo Hernández, S. (2026), *Candidaturas proclamadas a las Cortes Generales, 29N 2026* [base de datos], politicacomparada.org, CC BY 4.0. Fuente jurídica: BOE-A-2026-23103 y correcciones citadas arriba.
+
+### Cómo se representan las candidaturas
+
+- Una coalición que aparece como candidatura electoral se muestra como una opción propia. No se crean papeletas individuales para cada organización integrante.
+- Movimiento Sumar, Izquierda Unida y Más Madrid no aparecen como papeletas independientes del Congreso cuando concurrieron integrados en Frente Amplio. Las organizaciones integrantes se conservan como metadatos cuando la fuente las identifica.
+- Las candidaturas de Senado se incluyen aunque no presentasen lista al Congreso. En el selector aparecen con sus cifras separadas para cada cámara.
+- Los nombres y siglas se muestran con la denominación canónica de la tabla normalizada. La normalización agrupa variantes que aparecen en los BOE provinciales y es una capa interpretativa del dataset, no una identidad jurídica universal entre organizaciones.
+- Los campos «C» y «S» indican número de listas proclamadas registradas para Congreso y Senado, respectivamente. No son votos, porcentajes ni escaños.
+
+### Límite territorial pendiente
+
+La lista disponible en Nueva partida es el repertorio nacional de candidaturas proclamadas, no una validación de la papeleta de cada provincia. El dataset dispone de candidaturas por junta y cámara, pero Mandato todavía no ha incorporado ese cruce provincia-partido al selector. Por tanto, el usuario puede ver una candidatura que no concurrió en la provincia seleccionada. No debe calcularse ni simularse su presencia local hasta conectar la tabla de candidaturas por circunscripción.
+
+La próxima ampliación de esta fase debe importar la relación exacta entre formación, junta electoral, circunscripción y cámara, respetando las dos correcciones del BOE. Esto permitirá que el selector filtre la oferta provincial y no únicamente la oferta nacional.
+
+## Catálogos para otros modos y años
+
+`PARTY_CATALOG` se conserva como repertorio provisional de referencia para partidas municipales, autonómicas y escenarios de otros años que todavía no tienen una fotografía electoral propia. No es una lista oficial de candidaturas y no debe reutilizarse como papeleta del 29N de 2026.
+
+Para incorporar otra convocatoria habrá que crear su propio snapshot fechado, con nombres, coaliciones y presencia territorial comprobados en las candidaturas proclamadas.
+
+## Límites electorales y del motor
 
 ### Elecciones generales
 
-El catálogo identifica las 50 provincias y las dos ciudades autónomas como distritos. Todavía no contiene la asignación legal de escaños de cada convocatoria ni calcula el reparto. La futura implementación deberá aplicar las reglas del Congreso por circunscripción provincial y modelar el Senado por separado.
+El catálogo territorial identifica 50 provincias y las dos ciudades autónomas como distritos de referencia. Todavía no contiene la asignación legal de escaños de cada convocatoria ni implementa el reparto. La futura implementación debe aplicar las reglas del Congreso por circunscripción provincial y modelar el Senado por separado.
 
 ### Elecciones autonómicas
 
-Las comunidades están identificadas, pero no se han incorporado las reglas electorales específicas de cada parlamento autonómico: circunscripciones, umbrales, magnitud de distrito y fórmula de reparto deberán verificarse por comunidad.
+Las comunidades están identificadas, pero no se han incorporado las reglas electorales específicas de cada parlamento autonómico: circunscripciones, umbrales, magnitud de distrito y fórmula de reparto deben verificarse por comunidad.
 
 ### Elecciones municipales
 
 La pantalla ofrece inicialmente capitales provinciales y ciudades autónomas para probar la configuración. No es el censo completo de municipios de España. Antes de presentar el modo municipal como completo habrá que incorporar el catálogo municipal y las reglas aplicables según población y régimen local.
 
-### Formaciones políticas
+### Separación respecto al motor actual
 
-El catálogo es una lista inicial de entidades políticas, no un registro exhaustivo ni una fotografía parlamentaria de una fecha concreta. No asigna automáticamente ideología, programa, liderazgo, financiación, votos ni escaños. Los colores son referencias de interfaz.
-
-## Separación respecto al motor actual
-
-El escenario `espana` que existe en `data.ts` es un mapa simplificado de 17 regiones con 350 escaños ficticios para pruebas del motor. No debe utilizarse como cálculo oficial de elecciones generales. El catálogo nuevo mantiene separada la geografía administrativa de las reglas electorales simuladas.
-
-## Siguientes trabajos de datos
-
-1. Cargar municipios y población desde fuentes oficiales con fecha de referencia.
-2. Modelar distritos y asignación de escaños por convocatoria.
-3. Definir reglas autonómicas individualmente.
-4. Incorporar perfiles de partido fechados y editables.
-5. Añadir fuentes, fecha de actualización y pruebas de integridad a cada conjunto de datos.
+El escenario `espana` que existe en `data.ts` es un mapa simplificado de 17 regiones con 350 escaños ficticios para pruebas del motor. No debe utilizarse como cálculo oficial de elecciones generales. El catálogo electoral 29N se mantiene separado de esas reglas de simulación simplificadas.
