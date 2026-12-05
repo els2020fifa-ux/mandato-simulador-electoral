@@ -83,7 +83,6 @@ def party_key(acronym_value: str, election_date: str, ballot_label: str) -> str:
     normalized = acronym_value.upper()
     normalized = re.sub(r"[^A-Z0-9]+", "-", normalized, flags=re.UNICODE).strip("-")
     aliases = {
-        "AP": "pp",
         "PP": "pp",
         "PSOE": "psoe",
         "PSC": "psoe",
@@ -128,7 +127,6 @@ def party_key(acronym_value: str, election_date: str, ballot_label: str) -> str:
         "CIU": "ciu",
         "C-I-U": "ciu",
         "CONVERGENCIA-I-UNIO": "ciu",
-        "ALIANZA-POPULAR": "pp",
     }
     return aliases.get(normalized, f"candidatura:{normalized.lower()}")
 
