@@ -244,8 +244,9 @@ def main() -> None:
 
             if date == "1993-06-06" and name == "Huelva":
                 print("DEBUG HUELVA 1993 ROWS:")
+                print(f"METRICS: valid={valid}, blank={blank}, electors={electors}, voters={voters}")
                 for description, values in rows_for_date:
-                    if description.startswith("Votos (") and index < len(values) and number(values[index]):
+                    if ("Votos (" in description or "CERA" in description) and index < len(values) and number(values[index]):
                         print(f"{description}: {number(values[index])}")
             candidate_vote_sum = sum(candidate["votes"] for candidate in candidates)
             reconciliation_delta = candidate_vote_sum + blank - valid
