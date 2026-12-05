@@ -93,6 +93,15 @@ function NewGamePage() {
   const [electionDataError, setElectionDataError] = useState("");
 
   useEffect(() => {
+    if (setup.startMode === "existing" && uses29NCatalog && !electionData) {
+      setError("No se puede guardar una candidatura del 29N sin cargar la matriz oficial por circunscripción.");
+      return;
+    }
+    if (setup.startMode === "existing" && uses29NCatalog && availableParties.length === 0) {
+      setError("No hay una candidatura proclamada para esta circunscripción y cámara.");
+      return;
+    }
+
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -301,12 +310,12 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
                       <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
-                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · ${party.hasCongressCandidacy && party.hasSenateCandidacy ? "Congreso + Senado" : party.hasCongressCandidacy ? "Congreso" : "Solo Senado"}` : ""}</option>)}
+                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · ${setup.chamber === "congress" ? "Congreso" : "Senado"}` : ""}</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
-                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "Catálogo nacional de candidaturas proclamadas para las Generales del 29N de 2026. Las coaliciones aparecen como opciones propias y se indica la cámara en la que concurrieron. La disponibilidad exacta por provincia se incorporará en el módulo de papeletas." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
+                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "La lista se filtra por la circunscripción y la cámara elegidas. Se muestra el nombre de la candidatura que figura en la papeleta, no solo el nombre normalizado del partido." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
                 </div>
               )}
             </section>
@@ -340,15 +349,45 @@ function NewGamePage() {
               <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 03</div>
               <h2 className="mt-2 text-xl font-bold">¿Dónde empieza tu campaña?</h2>
               <p className="mt-2 text-sm text-slate-400">
-                {setup.electionType === "general" ? "Selecciona una circunscripción provincial o ciudad autónoma." : setup.electionType === "regional" ? "Selecciona una comunidad autónoma." : "Selecciona una capital provincial o ciudad autónoma del catálogo inicial."}
+                {setup.electionType === "general" ? (uses29NCatalog && setup.chamber === "senate" ? "Selecciona una circunscripción provincial, insular o ciudad autónoma del Senado." : "Selecciona una circunscripción provincial o ciudad autónoma del Congreso.") : setup.electionType === "regional" ? "Selecciona una comunidad autónoma." : "Selecciona una capital provincial o ciudad autónoma del catálogo inicial."}
               </p>
+              {uses29NCatalog && (
+                <label className="mt-5 block">
+                  <span className="mb-2 block text-xs font-semibold text-slate-300">Cámara</span>
+                  <select value={setup.chamber} onChange={(event) => update("chamber", event.target.value as ElectionChamber)} className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/60">
+                    <option value="congress">Congreso de los Diputados</option>
+                    <option value="senate">Senado</option>
+                  </select>
+                </label>
+              )}
               <label className="mt-5 block">
-                <span className="mb-2 block text-xs font-semibold text-slate-300">Territorio inicial</span>
+                <span className="mb-2 block text-xs font-semibold text-slate-300">Circunscripción</span>
                 <select value={setup.territoryId} onChange={(event) => update("territoryId", event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/60">
                   {territoryOptions.map((territory) => <option key={territory.id} value={territory.id}>{territory.name}</option>)}
                 </select>
               </label>
               {setup.electionType === "municipal" && <p className="mt-3 text-xs leading-5 text-slate-500">Este es un catálogo inicial de capitales provinciales; todavía no contiene los más de 8.000 municipios de España.</p>}
+              {uses29NCatalog && (
+                <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.025] p-4">
+                  {electionDataLoading && <p className="text-xs text-slate-400">Cargando las candidaturas proclamadas del BOE…</p>}
+                  {electionDataError && <p role="alert" className="text-xs leading-5 text-rose-300">{electionDataError}</p>}
+                  {electionData && (
+                    <>
+                      <div className="text-sm font-semibold text-slate-200">{selectedCandidacies.length} candidaturas proclamadas</div>
+                      <p className="mt-1 text-xs text-slate-500">{setup.chamber === "congress" ? "Congreso" : "Senado"} · {selectedTerritory?.name} · Orden oficial de publicación</p>
+                      <ul className="mt-3 space-y-1.5">
+                        {selectedCandidacies.map((item) => (
+                          <li key={item.id} className="flex items-start justify-between gap-3 text-xs">
+                            <span className="text-slate-300">{item.ballotOrder ? `${item.ballotOrder}. ` : ""}{item.ballotName}</span>
+                            <span className="shrink-0 text-slate-500">{item.ballotAcronym}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-[10px] leading-4 text-slate-600">Fuente: BOE-A-2026-23103 · base derivada del BOE con licencia CC BY 4.0. Las candidaturas se filtran por circunscripción y cámara.</p>
+                    </>
+                  )}
+                </div>
+              )}
             </section>
 
             <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
