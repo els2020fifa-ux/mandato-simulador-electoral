@@ -158,7 +158,7 @@ export function advanceCareerMonth(state: CareerState): CareerState {
     { title: "Presión presupuestaria", description: "El equipo económico revisa ingresos, gastos y prioridades.", impact: "La tesorería condiciona las decisiones futuras." },
   ];
   const event = eventPool[Math.floor(random() * eventPool.length)];
-  const next: CareerState = {
+  let next: CareerState = {
     ...state,
     currentDate: date,
     month,
