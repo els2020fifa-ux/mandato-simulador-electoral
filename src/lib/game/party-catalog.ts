@@ -6,6 +6,8 @@
  * referencias visuales aproximadas, no una declaración de identidad oficial.
  */
 
+import { getCommunityForProvince } from "./spain-data";
+
 export type PartyScope = "estatal" | "territorial";
 export type PoliticalEntityType = "partido" | "coalicion" | "federacion";
 
@@ -218,7 +220,8 @@ export function getPartyById(id: string): PartyCatalogEntry | undefined {
 }
 
 export function getPartiesForTerritory(territoryId: string): PartyCatalogEntry[] {
+  const communityId = getCommunityForProvince(territoryId)?.id ?? territoryId;
   return PARTY_CATALOG.filter(
-    (party) => party.scope === "estatal" || party.territories.includes(territoryId),
+    (party) => party.scope === "estatal" || party.territories.includes(communityId),
   );
 }
