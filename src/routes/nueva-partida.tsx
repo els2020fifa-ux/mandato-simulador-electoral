@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
-import { getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
+import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
@@ -215,7 +215,7 @@ function NewGamePage() {
       ? AUTONOMOUS_COMMUNITIES.map((community) => ({ id: community.id, name: community.name }))
       : PROVINCIAL_CAPITALS.map((capital) => ({ id: capital.id, name: capital.name, provinceName: capital.provinceName }));
   const selectedTerritory = territoryOptions.find((territory) => territory.id === setup.territoryId);
-  const selectedCandidacies = uses29NCatalog && electionData ? electionData.candidacies.filter((item) => item.districtId === setup.territoryId && item.chamber === setup.chamber) : [];
+  const selectedCandidacies = uses29NCatalog && electionData ? getCandidaciesForDistrict(electionData, setup.territoryId, setup.chamber) : [];
 
   return (
     <main className="min-h-screen bg-[#080b12] text-slate-100">
