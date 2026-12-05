@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveCampaignActivities, scheduleCampaignActivity } from "./campaign-engine";
+import { resolveCampaignActivities, resolveDebate, scheduleCampaignActivity } from "./campaign-engine";
 
 describe("campaign engine", () => {
   const input = { type: "debate" as const, title: "Debate a tres", date: "2026-03-01", territory: "Madrid", participants: "Tres candidaturas", quality: 5 };
@@ -13,7 +13,7 @@ describe("campaign engine", () => {
     expect(() => scheduleCampaignActivity([], { ...input, date: "2026-05-01" }, "2026-01-01", "2026-04-01", 20)).toThrow();
     expect(() => scheduleCampaignActivity([], input, "2026-01-01", "2026-04-01", 2)).toThrow();
   });
-  it("applies impact only when the scheduled date arrives", () => {
+  it("keeps debates pending until the player chooses a strategy", () => {\n    const scheduled = scheduleCampaignActivity([], input, "2026-01-01", "2026-04-01", 20, "debate-play").activities;\n    const due = resolveCampaignActivities(scheduled, "2026-03-01");\n    expect(due.completed).toHaveLength(0);\n    const played = resolveDebate(due.activities, "debate-play", "proposals");\n    expect(played.activities[0].status).toBe("completed");\n    expect(played.result.candidateScore).toBe(5);\n    expect(played.popularityImpact).toBeGreaterThan(0);\n  });\n  it("applies impact only when the scheduled date arrives", () => {
     const scheduled = scheduleCampaignActivity([], input, "2026-01-01", "2026-04-01", 20, "debate-2").activities;
     const early = resolveCampaignActivities(scheduled, "2026-02-01");
     expect(early.completed).toHaveLength(0);
