@@ -136,6 +136,39 @@ function CareerPage() {
           <Metric label="ESTABILIDAD" value={career.governmentStability} detail="Solidez del escenario institucional" />
         </section>
 
+        {career.elections.some((election) => election.result) && (
+          <section className="mt-7 rounded-2xl border border-white/10 bg-[#101722] p-6">
+            <div className="text-[10px] font-bold tracking-[0.18em] text-amber-300">RESULTADOS ELECTORALES</div>
+            <h2 className="mt-2 text-xl font-black">Historial de las urnas</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {career.elections.filter((election) => election.result).map((election) => {
+                const result = election.result!;
+                return (
+                  <article key={election.id} className="rounded-xl border border-white/10 bg-black/20 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-bold text-slate-300">{electionLabel(election.type)}</span>
+                      <span className="text-[10px] text-slate-500">{formatDate(election.date)}</span>
+                    </div>
+                    <div className="mt-3 flex items-end justify-between gap-4">
+                      <div><div className="text-2xl font-black">{result.playerVoteShare}%</div><div className="text-xs text-slate-400">Tu candidatura · puesto {result.playerRank}º</div></div>
+                      <div className="text-right"><div className="text-lg font-bold">{result.turnout}%</div><div className="text-xs text-slate-500">Participación</div></div>
+                    </div>
+                    <div className="mt-4 space-y-2">
+                      {result.partyResults.map((party) => (
+                        <div key={party.partyId}>
+                          <div className="mb-1 flex justify-between text-[11px]"><span className={party.partyId === result.playerPartyId ? "font-bold text-amber-200" : "text-slate-400"}>{party.partyId === result.playerPartyId ? career.name : party.partyId.replace("RIVAL-", "Rival ")}</span><span className="tabular-nums text-slate-300">{party.voteShare}%</span></div>
+                          <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className={party.partyId === result.playerPartyId ? "h-full rounded-full bg-amber-300" : "h-full rounded-full bg-slate-500"} style={{ width: `${party.voteShare}%` }} /></div>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-[10px] leading-5 text-slate-500">Los porcentajes se generan mediante un modelo competitivo simplificado. El reparto de escaños y la formación de gobierno todavía requieren motores específicos por tipo de elección.</p>
+          </section>
+        )}
+
         <section className="mt-7 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <article className="rounded-2xl border border-white/10 bg-[#101722] p-6">
             <div className="flex items-center gap-2 text-amber-300"><CalendarDays size={18} /><span className="text-[10px] font-bold tracking-[0.18em]">PRÓXIMA CITA ELECTORAL</span></div>
