@@ -4,6 +4,7 @@ import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS
 import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, mapDistrictBetweenChambers, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import { PartyLogoEditor, PartyMark, makeDefaultPartyLogo } from "../components/party-logo-editor";
+import { PartyIdentityCard } from "../components/party-identity-card";
 import {
   ArrowLeft,
   ArrowRight,
@@ -330,7 +331,7 @@ function NewGamePage() {
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
-                  {selectedParty && <div className="mt-4 flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.025] p-3"><PartyMark acronym={selectedParty.acronym} color={selectedParty.color} /><div><div className="text-sm font-semibold text-slate-200">{selectedParty.name}</div><div className="text-xs text-slate-500">{selectedParty.acronym} · identificador visual provisional</div></div></div>}
+                  {selectedParty && <PartyIdentityCard party={selectedParty} />}
                   {uses29NCatalog && electionDataLoading && <p className="mt-2 text-xs text-slate-400">Cargando las candidaturas por circunscripción y cámara…</p>}
                   {uses29NCatalog && electionDataError && <p role="alert" className="mt-2 text-xs text-rose-300">{electionDataError}</p>}
                   {uses29NCatalog && electionData && availableParties.length === 0 && <p className="mt-2 text-xs text-amber-200">No consta ninguna candidatura proclamada para esta circunscripción y cámara.</p>}
@@ -452,7 +453,7 @@ function NewGamePage() {
             <div className="mt-6 space-y-5">
               <div>
                 <div className="text-[10px] font-bold tracking-wider text-slate-500">LIDERAZGO</div>
-                <div className="mb-3 mt-2">{setup.startMode === "create" ? <PartyMark acronym={setup.acronym || "PARTIDO"} color="#1769aa" imageUrl={setup.logoDataUrl || makeDefaultPartyLogo(setup.acronym || "PARTIDO", "#1769aa")} /> : selectedParty ? <PartyMark acronym={selectedParty.acronym} color={selectedParty.color} /> : null}</div>
+                <div className="mb-3 mt-2">{setup.startMode === "create" ? <PartyMark acronym={setup.acronym || "PARTIDO"} color="#1769aa" imageUrl={setup.logoDataUrl || makeDefaultPartyLogo(setup.acronym || "PARTIDO", "#1769aa")} /> : selectedParty ? <PartyMark acronym={selectedParty.acronym} color={selectedParty.color} partyId={selectedParty.id} /> : null}</div>
                 <div className="mt-1 text-sm font-semibold">{setup.startMode === "create" ? (setup.partyName || "Tu nuevo partido") : (selectedParty?.name ?? "Partido sin identificar")}</div>
                 <div className="mt-1 text-xs text-slate-500">{setup.startMode === "create" ? (setup.acronym ? `Siglas: ${setup.acronym}` : "Partido por definir") : (selectedParty?.acronym ?? "Partido existente")}</div>
               </div>
