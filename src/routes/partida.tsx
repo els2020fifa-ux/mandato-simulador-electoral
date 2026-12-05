@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, Clock3, Landmark, Megaphone, Play, TrendingUp } from "lucide-react";
 import { getPartyById } from "../lib/game/party-catalog";
 import { CampaignPlanner } from "../components/campaign-planner";
+import { InvestiturePanel } from "../components/investiture-panel";
 import {
   advanceCareerMonth,
   callEarlyElection,
@@ -128,6 +129,7 @@ function CareerPage() {
         </section>
 
         <CampaignPlanner career={career} onUpdate={commit} />
+        <InvestiturePanel career={career} onUpdate={commit} />
 
         <section className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Metric label="POPULARIDAD" value={career.popularity} detail="Apoyo estimado a tu formación" />
