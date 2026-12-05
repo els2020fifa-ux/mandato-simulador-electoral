@@ -283,7 +283,7 @@ function resolveDueElections(state: CareerState): CareerState {
     const playerVoteShare = partyResults.find((item) => item.partyId === playerPartyId)?.voteShare ?? 0;
     const winner = partyResults[0];
     const turnout = Math.round(Math.max(50, Math.min(85, 68 + (state.economy - 50) * 0.08 + (state.governmentStability - 50) * 0.1 + (random() - 0.5) * 8)) * 10) / 10;
-    const congress = election.type === "general"
+    const congress = election.type === "general" && state.setup.chamber === "congress"
       ? allocateSimulatedCongress(partyResults, `${state.id}:${election.id}`)
       : undefined;
     const result: ElectionResult = {
