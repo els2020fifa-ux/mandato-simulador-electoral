@@ -55,9 +55,16 @@ jobs:
           git add public/data/candidaturas_29n_2026.csv public/data/partidos_29n_2026.csv public/data/congreso-historico.json
           if ! git diff --cached --quiet; then
             git commit -m "Update official election history data snapshots"
-            git fetch origin main
-            git merge --no-edit origin/main
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git merge --no-edit origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed because main moved; retrying."
+            done
+            echo "Could not publish refreshed data after three attempts."
+            exit 1
           fi
       - name: Run tests
         run: bun run test
