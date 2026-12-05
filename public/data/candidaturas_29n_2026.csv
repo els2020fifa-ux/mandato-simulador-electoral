@@ -1,0 +1,921 @@
+﻿id;partido_siglas;partido_nombre;es_coalicion;junta_electoral;circunscripcion;camara;orden_boe;siglas_boe;nombre_boe;proclamada
+290;PSOE;Partido Socialista Obrero Español;0;A CORUÑA;A Coruña;Congreso;1;PSdeG-PSOE;Partido dos Socialistas de Galicia-PSOE;1
+291;VOX;Vox;0;A CORUÑA;A Coruña;Congreso;2;VOX;VOX;1
+292;PP;Partido Popular;0;A CORUÑA;A Coruña;Congreso;3;PP;PARTIDO POPULAR;1
+293;SALF;Se Acabó La Fiesta;0;A CORUÑA;A Coruña;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+294;PACMA;Partido Animalista Con el Medio Ambiente;0;A CORUÑA;A Coruña;Congreso;5;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+295;PCTE;Partido Comunista de los Trabajadores de España;0;A CORUÑA;A Coruña;Congreso;6;PCTG;PARTIDO COMUNISTA DOS TRABALLADORES DA GALIZA;1
+296;BNG;Bloque Nacionalista Galego;0;A CORUÑA;A Coruña;Congreso;7;B.N.G.;BLOQUE NACIONALISTA GALEGO;1
+297;FO;Frente Obrero;0;A CORUÑA;A Coruña;Congreso;8;FO;FRENTE OBRERO;1
+298;PODEMOS;Podemos;0;A CORUÑA;A Coruña;Congreso;9;PODEMOS;PODEMOS;1
+299;FA;Frente Amplio;1;A CORUÑA;A Coruña;Congreso;10;FRENTE AMPLIO-FRONTE AMPLA;Frente Amplio-Fronte Ampla;1
+1;PSOE;Partido Socialista Obrero Español;0;ALBACETE;Albacete;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+2;FO;Frente Obrero;0;ALBACETE;Albacete;Congreso;2;FO;FRENTE OBRERO;1
+3;SALF;Se Acabó La Fiesta;0;ALBACETE;Albacete;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+4;MUNDO+JUSTO;Por un Mundo Más Justo;0;ALBACETE;Albacete;Congreso;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+5;VOX;Vox;0;ALBACETE;Albacete;Congreso;5;VOX;VOX;1
+6;PODEMOS;Podemos;0;ALBACETE;Albacete;Congreso;6;PODEMOS;PODEMOS;1
+7;PACMA;Partido Animalista Con el Medio Ambiente;0;ALBACETE;Albacete;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+8;PP;Partido Popular;0;ALBACETE;Albacete;Congreso;8;PP;PARTIDO POPULAR;1
+9;FA;Frente Amplio;1;ALBACETE;Albacete;Congreso;9;FA;Frente Amplio;1
+15;PSOE;Partido Socialista Obrero Español;0;ALICANTE;Alicante;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+16;FO;Frente Obrero;0;ALICANTE;Alicante;Congreso;2;FO;FRENTE OBRERO;1
+17;PARTIDO AUTÓNOMOS;Partido Autónomos;0;ALICANTE;Alicante;Congreso;3;PARTIDO AUTÓNOMOS;PARTIDO AUTÓNOMOS;1
+18;SALF;Se Acabó La Fiesta;0;ALICANTE;Alicante;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+19;PCTE;Partido Comunista de los Trabajadores de España;0;ALICANTE;Alicante;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+20;COMPROMÍS-FRONT VALENCIÀ;Compromís: Front Valencià;1;ALICANTE;Alicante;Congreso;6;COMPROMIS-EUPV-PODEM-ERPV;COMPROMÍS: FRONT VALENCIÀ;1
+21;VOX;Vox;0;ALICANTE;Alicante;Congreso;7;VOX;VOX;1
+22;PACMA;Partido Animalista Con el Medio Ambiente;0;ALICANTE;Alicante;Congreso;8;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+23;FE de las JONS;Falange Española de las JONS;0;ALICANTE;Alicante;Congreso;9;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;0
+24;PP;Partido Popular;0;ALICANTE;Alicante;Congreso;10;PP;PARTIDO POPULAR;1
+30;PSOE;Partido Socialista Obrero Español;0;ALMERÍA;Almería;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+31;FO;Frente Obrero;0;ALMERÍA;Almería;Congreso;2;FO;FRENTE OBRERO;1
+32;SALF;Se Acabó La Fiesta;0;ALMERÍA;Almería;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+33;ADELANTE ANDALUCÍA;Adelante Andalucía;0;ALMERÍA;Almería;Congreso;4;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+34;PACMA;Partido Animalista Con el Medio Ambiente;0;ALMERÍA;Almería;Congreso;5;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+35;VOX;Vox;0;ALMERÍA;Almería;Congreso;6;VOX;VOX;1
+36;PP;Partido Popular;0;ALMERÍA;Almería;Congreso;7;PP;PARTIDO POPULAR;1
+37;I.P.A.L.;Izquierda por Almería;0;ALMERÍA;Almería;Congreso;8;I.P.A.L.;IZQUIERDA POR ALMERÍA;0
+38;MUNDO+JUSTO;Por un Mundo Más Justo;0;ALMERÍA;Almería;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+39;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;ALMERÍA;Almería;Congreso;10;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+40;PCTE;Partido Comunista de los Trabajadores de España;0;ALMERÍA;Almería;Congreso;11;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+41;PODEMOS;Podemos;0;ALMERÍA;Almería;Congreso;12;PODEMOS;PODEMOS;1
+42;FA;Frente Amplio;1;ALMERÍA;Almería;Congreso;13;FA;Frente Amplio;1
+75;FO;Frente Obrero;0;ASTURIAS;Asturias;Congreso;1;FO;FRENTE OBRERO;1
+76;PSOE;Partido Socialista Obrero Español;0;ASTURIAS;Asturias;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+77;SALF;Se Acabó La Fiesta;0;ASTURIAS;Asturias;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+78;VOX;Vox;0;ASTURIAS;Asturias;Congreso;4;VOX;VOX;1
+79;MUNDO+JUSTO;Por un Mundo Más Justo;0;ASTURIAS;Asturias;Congreso;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+80;PCTE;Partido Comunista de los Trabajadores de España;0;ASTURIAS;Asturias;Congreso;6;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+81;PODEMOS;Podemos;0;ASTURIAS;Asturias;Congreso;7;PODEMOS;PODEMOS;1
+82;PUEDE;Partido Unionista Estado de España;0;ASTURIAS;Asturias;Congreso;8;PUEDE;PARTIDO UNIONISTA ESTADO DE ESPAÑA;1
+83;PP;Partido Popular;0;ASTURIAS;Asturias;Congreso;9;PP;PARTIDO POPULAR;1
+84;PACMA;Partido Animalista Con el Medio Ambiente;0;ASTURIAS;Asturias;Congreso;10;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+85;FA;Frente Amplio;1;ASTURIAS;Asturias;Congreso;11;FA;FRENTE AMPLIU POR ASTURIES;1
+109;PSOE;Partido Socialista Obrero Español;0;BADAJOZ;Badajoz;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+110;SALF;Se Acabó La Fiesta;0;BADAJOZ;Badajoz;Congreso;2;SALF;SE ACABÓ LA FIESTA;1
+111;VOX;Vox;0;BADAJOZ;Badajoz;Congreso;3;VOX;VOX;1
+112;FO;Frente Obrero;0;BADAJOZ;Badajoz;Congreso;4;FO;FRENTE OBRERO;1
+113;NEX;Nuevo Extremeñismo - Adelante Extremadura;1;BADAJOZ;Badajoz;Congreso;5;NEX;NUEVO EXTREMEÑISMO - ADELANTE EXTREMADURA;1
+114;PP;Partido Popular;0;BADAJOZ;Badajoz;Congreso;6;PP;PARTIDO POPULAR;1
+115;FA;Frente Amplio;1;BADAJOZ;Badajoz;Congreso;7;FA;Frente Amplio;1
+116;J.U.E.X.;Juntos por Extremadura;0;BADAJOZ;Badajoz;Congreso;8;J.U.E.X.;JUNTOS POR EXTREMADURA;0
+117;MUNDO+JUSTO;Por un Mundo Más Justo;0;BADAJOZ;Badajoz;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+118;PODEMOS;Podemos;0;BADAJOZ;Badajoz;Congreso;10;PODEMOS;PODEMOS;1
+144;PSOE;Partido Socialista Obrero Español;0;BARCELONA;Barcelona;Congreso;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+145;JxCat;Junts per Catalunya;0;BARCELONA;Barcelona;Congreso;2;JxCat;JUNTS PER CATALUNYA;1
+146;ERC;Esquerra Republicana de Catalunya;0;BARCELONA;Barcelona;Congreso;3;ERC;ESQUERRA REPUBLICANA DE CATALUNYA;1
+147;FO;Frente Obrero;0;BARCELONA;Barcelona;Congreso;4;FO;FRENTE OBRERO;1
+148;SALF;Se Acabó La Fiesta;0;BARCELONA;Barcelona;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+149;PCTE;Partido Comunista de los Trabajadores de España;0;BARCELONA;Barcelona;Congreso;6;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+150;VOX;Vox;0;BARCELONA;Barcelona;Congreso;7;VOX;VOX;1
+151;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;BARCELONA;Barcelona;Congreso;8;COMUNS-FRONT AMPLI;Comuns-Front Ampli;1
+152;PP;Partido Popular;0;BARCELONA;Barcelona;Congreso;9;PP;PARTIT POPULAR / PARTIDO POPULAR;1
+153;MUNDO+JUSTO;Por un Mundo Más Justo;0;BARCELONA;Barcelona;Congreso;10;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;0
+154;D21;Democracia para el Siglo 21;0;BARCELONA;Barcelona;Congreso;11;D21;DEMOCRACIA para el siglo 21;1
+155;PACMA;Partido Animalista Con el Medio Ambiente;0;BARCELONA;Barcelona;Congreso;12;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+156;ALHORA;Alhora;0;BARCELONA;Barcelona;Congreso;13;ALHORA;ALHORA;1
+165;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;BIZKAIA;Bizkaia;Congreso;1;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+166;PSOE;Partido Socialista Obrero Español;0;BIZKAIA;Bizkaia;Congreso;2;PSOE;PARTIDO SOCIALISTA DE EUSKADI-EUSKADIKO EZKERRA (PSOE) PSE-EE;1
+167;EH BILDU;Euskal Herria Bildu;1;BIZKAIA;Bizkaia;Congreso;3;EH Bildu;EUSKAL HERRIA BILDU;1
+168;PCTE;Partido Comunista de los Trabajadores de España;0;BIZKAIA;Bizkaia;Congreso;4;PCTE/ELAK;PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI/EUSKADIKO LANGILEEN ALDERDI KOMUNISTA;1
+169;VOX;Vox;0;BIZKAIA;Bizkaia;Congreso;5;VOX;VOX;1
+170;FA;Frente Amplio;1;BIZKAIA;Bizkaia;Congreso;6;FA;FRENTE AMPLIO;1
+171;PODEMOS;Podemos;0;BIZKAIA;Bizkaia;Congreso;7;PODEMOS;PODEMOS;1
+172;PACMA;Partido Animalista Con el Medio Ambiente;0;BIZKAIA;Bizkaia;Congreso;8;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+173;FO;Frente Obrero;0;BIZKAIA;Bizkaia;Congreso;9;FO;FRENTE OBRERO;1
+174;PP;Partido Popular;0;BIZKAIA;Bizkaia;Congreso;10;PP;PARTIDO POPULAR;1
+175;MUNDO+JUSTO;Por un Mundo Más Justo;0;BIZKAIA;Bizkaia;Congreso;11;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+176;PFAC;Feministas al Congreso;0;BIZKAIA;Bizkaia;Congreso;12;PFAC;FEMINISTAS AL CONGRESO;0
+185;FO;Frente Obrero;0;BURGOS;Burgos;Congreso;1;FO;FRENTE OBRERO;1
+186;PSOE;Partido Socialista Obrero Español;0;BURGOS;Burgos;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+187;SALF;Se Acabó La Fiesta;0;BURGOS;Burgos;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+188;PODEMOS;Podemos;0;BURGOS;Burgos;Congreso;4;PODEMOS;PODEMOS;1
+189;VOX;Vox;0;BURGOS;Burgos;Congreso;5;VOX;VOX;1
+190;MUNDO+JUSTO;Por un Mundo Más Justo;0;BURGOS;Burgos;Congreso;6;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+191;PCTE;Partido Comunista de los Trabajadores de España;0;BURGOS;Burgos;Congreso;7;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+192;PP;Partido Popular;0;BURGOS;Burgos;Congreso;8;PP;PARTIDO POPULAR;1
+193;FA;Frente Amplio;1;BURGOS;Burgos;Congreso;9;FA;Frente Amplio;1
+234;PSOE;Partido Socialista Obrero Español;0;CANTABRIA;Cantabria;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+235;FO;Frente Obrero;0;CANTABRIA;Cantabria;Congreso;2;FO;FRENTE OBRERO;1
+236;PODEMOS;Podemos;0;CANTABRIA;Cantabria;Congreso;3;PODEMOS;PODEMOS;1
+237;VOX;Vox;0;CANTABRIA;Cantabria;Congreso;4;VOX;VOX;1
+238;PCTE;Partido Comunista de los Trabajadores de España;0;CANTABRIA;Cantabria;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+239;PP;Partido Popular;0;CANTABRIA;Cantabria;Congreso;6;PP;PARTIDO POPULAR;1
+240;FA;Frente Amplio;1;CANTABRIA;Cantabria;Congreso;7;FA;FRENTE AMPLIO;1
+246;PSOE;Partido Socialista Obrero Español;0;CASTELLÓN;Castellón;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+247;PARTIDO AUTÓNOMOS;Partido Autónomos;0;CASTELLÓN;Castellón;Congreso;2;PARTIDO AUTÓNOMOS;PARTIDO AUTÓNOMOS;1
+248;FO;Frente Obrero;0;CASTELLÓN;Castellón;Congreso;3;FO;FRENTE OBRERO;1
+249;SALF;Se Acabó La Fiesta;0;CASTELLÓN;Castellón;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+250;PCTE;Partido Comunista de los Trabajadores de España;0;CASTELLÓN;Castellón;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+251;VOX;Vox;0;CASTELLÓN;Castellón;Congreso;6;VOX;VOX;1
+252;FE de las JONS;Falange Española de las JONS;0;CASTELLÓN;Castellón;Congreso;7;FE de las JONS;FALANGE ESPAÑOLA DE LAS JONS;1
+253;COMPROMÍS-FRONT VALENCIÀ;Compromís: Front Valencià;1;CASTELLÓN;Castellón;Congreso;8;COMPROMIS-EUPV-PODEM-ERPV;COMPROMÍS: FRONT VALENCIÀ;1
+254;PACMA;Partido Animalista Con el Medio Ambiente;0;CASTELLÓN;Castellón;Congreso;9;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+255;PP;Partido Popular;0;CASTELLÓN;Castellón;Congreso;10;PP;PARTIDO POPULAR;1
+901;PP;Partido Popular;0;CEUTA;Ceuta;Congreso;1;PP;PARTIDO POPULAR;1
+902;PSOE;Partido Socialista Obrero Español;0;CEUTA;Ceuta;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+903;VOX;Vox;0;CEUTA;Ceuta;Congreso;3;VOX;VOX;1
+904;PODEMOS;Podemos;0;CEUTA;Ceuta;Congreso;4;PAZ,CASA Y TRABAJO;PODEMOS;1
+905;SALF;Se Acabó La Fiesta;0;CEUTA;Ceuta;Congreso;5;SALF;SE ACABO LA FIESTA;1
+906;FO;Frente Obrero;0;CEUTA;Ceuta;Congreso;6;FRENTE OBRERO;FRENTE OBRERO;1
+260;PSOE;Partido Socialista Obrero Español;0;CIUDAD REAL;Ciudad Real;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+261;FO;Frente Obrero;0;CIUDAD REAL;Ciudad Real;Congreso;2;FO;FRENTE OBRERO;1
+262;VOX;Vox;0;CIUDAD REAL;Ciudad Real;Congreso;3;VOX;VOX;1
+263;PODEMOS;Podemos;0;CIUDAD REAL;Ciudad Real;Congreso;4;PODEMOS;PODEMOS;1
+264;PP;Partido Popular;0;CIUDAD REAL;Ciudad Real;Congreso;5;PP;PARTIDO POPULAR;1
+265;FA;Frente Amplio;1;CIUDAD REAL;Ciudad Real;Congreso;6;FA;Frente Amplio;1
+306;FO;Frente Obrero;0;CUENCA;Cuenca;Congreso;1;FO;FRENTE OBRERO;1
+307;PSOE;Partido Socialista Obrero Español;0;CUENCA;Cuenca;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+308;SALF;Se Acabó La Fiesta;0;CUENCA;Cuenca;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+309;VOX;Vox;0;CUENCA;Cuenca;Congreso;4;VOX;VOX;1
+310;PCTE;Partido Comunista de los Trabajadores de España;0;CUENCA;Cuenca;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+311;PODEMOS;Podemos;0;CUENCA;Cuenca;Congreso;6;PODEMOS;PODEMOS;1
+312;PP;Partido Popular;0;CUENCA;Cuenca;Congreso;7;PP;PARTIDO POPULAR;1
+313;MUNDO+JUSTO;Por un Mundo Más Justo;0;CUENCA;Cuenca;Congreso;8;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+314;PACMA;Partido Animalista Con el Medio Ambiente;0;CUENCA;Cuenca;Congreso;9;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+315;FA;Frente Amplio;1;CUENCA;Cuenca;Congreso;10;FA;FRENTE AMPLIO;1
+200;PSOE;Partido Socialista Obrero Español;0;CÁCERES;Cáceres;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+201;SALF;Se Acabó La Fiesta;0;CÁCERES;Cáceres;Congreso;2;SALF;SE ACABÓ LA FIESTA;1
+202;PCTE;Partido Comunista de los Trabajadores de España;0;CÁCERES;Cáceres;Congreso;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+203;VOX;Vox;0;CÁCERES;Cáceres;Congreso;4;VOX;VOX;1
+204;FO;Frente Obrero;0;CÁCERES;Cáceres;Congreso;5;FO;FRENTE OBRERO;1
+205;PP;Partido Popular;0;CÁCERES;Cáceres;Congreso;6;PP;PARTIDO POPULAR;1
+206;J.U.E.X.;Juntos por Extremadura;0;CÁCERES;Cáceres;Congreso;7;J.U.E.X.;JUNTOS POR EXTREMADURA;0
+207;PODEMOS;Podemos;0;CÁCERES;Cáceres;Congreso;8;PODEMOS;PODEMOS;1
+208;FA;Frente Amplio;1;CÁCERES;Cáceres;Congreso;9;FA;Frente Amplio;1
+209;NEX;Nuevo Extremeñismo - Adelante Extremadura;1;CÁCERES;Cáceres;Congreso;10;NEX;NUEVO EXTREMEÑISMO - ADELANTE EXTREMADURA;1
+216;PSOE;Partido Socialista Obrero Español;0;CÁDIZ;Cádiz;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+217;FO;Frente Obrero;0;CÁDIZ;Cádiz;Congreso;2;FO;FRENTE OBRERO;1
+218;ADELANTE ANDALUCÍA;Adelante Andalucía;0;CÁDIZ;Cádiz;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+219;SALF;Se Acabó La Fiesta;0;CÁDIZ;Cádiz;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+220;PCTE;Partido Comunista de los Trabajadores de España;0;CÁDIZ;Cádiz;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+221;VOX;Vox;0;CÁDIZ;Cádiz;Congreso;6;VOX;VOX;1
+222;PACMA;Partido Animalista Con el Medio Ambiente;0;CÁDIZ;Cádiz;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+223;FA;Frente Amplio;1;CÁDIZ;Cádiz;Congreso;8;FA;Frente Amplio Andaluz;1
+224;PODEMOS;Podemos;0;CÁDIZ;Cádiz;Congreso;9;PODEMOS;PODEMOS;1
+225;MUNDO+JUSTO;Por un Mundo Más Justo;0;CÁDIZ;Cádiz;Congreso;10;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+226;PP;Partido Popular;0;CÁDIZ;Cádiz;Congreso;11;PP;PARTIDO POPULAR;1
+270;PSOE;Partido Socialista Obrero Español;0;CÓRDOBA;Córdoba;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+271;FO;Frente Obrero;0;CÓRDOBA;Córdoba;Congreso;2;FO;FRENTE OBRERO;1
+272;ADELANTE ANDALUCÍA;Adelante Andalucía;0;CÓRDOBA;Córdoba;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+273;SALF;Se Acabó La Fiesta;0;CÓRDOBA;Córdoba;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+274;VOX;Vox;0;CÓRDOBA;Córdoba;Congreso;5;VOX;VOX;1
+275;PCTE;Partido Comunista de los Trabajadores de España;0;CÓRDOBA;Córdoba;Congreso;6;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+276;PACMA;Partido Animalista Con el Medio Ambiente;0;CÓRDOBA;Córdoba;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+277;FE de las JONS;Falange Española de las JONS;0;CÓRDOBA;Córdoba;Congreso;8;FE de las JONS;FALANGE ESPAÑOLA DE LAS JONS;1
+278;PP;Partido Popular;0;CÓRDOBA;Córdoba;Congreso;9;PP;PARTIDO POPULAR;1
+279;FA;Frente Amplio;1;CÓRDOBA;Córdoba;Congreso;10;FA;FRENTE AMPLIO ANDALUZ;1
+280;PODEMOS;Podemos;0;CÓRDOBA;Córdoba;Congreso;11;PODEMOS;PODEMOS;1
+281;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;CÓRDOBA;Córdoba;Congreso;12;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+321;EH BILDU;Euskal Herria Bildu;1;GIPUZKOA;Gipuzkoa;Congreso;1;EH BILDU;EUSKAL HERRIA BILDU;1
+322;PSOE;Partido Socialista Obrero Español;0;GIPUZKOA;Gipuzkoa;Congreso;2;PSOE;PARTIDO SOCIALISTA DE EUSKADI-EUSKADIKO EZKERRA (PSOE) PSE-EE;1
+323;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;GIPUZKOA;Gipuzkoa;Congreso;3;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+324;PACMA;Partido Animalista Con el Medio Ambiente;0;GIPUZKOA;Gipuzkoa;Congreso;4;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+325;FO;Frente Obrero;0;GIPUZKOA;Gipuzkoa;Congreso;5;FO;FRENTE OBRERO;1
+326;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;GIPUZKOA;Gipuzkoa;Congreso;6;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+327;VOX;Vox;0;GIPUZKOA;Gipuzkoa;Congreso;7;VOX;VOX;1
+328;PODEMOS;Podemos;0;GIPUZKOA;Gipuzkoa;Congreso;8;PODEMOS;PODEMOS;1
+329;PP;Partido Popular;0;GIPUZKOA;Gipuzkoa;Congreso;9;PP;PARTIDO POPULAR;1
+330;PCTE;Partido Comunista de los Trabajadores de España;0;GIPUZKOA;Gipuzkoa;Congreso;10;ELAK/PCTE;EUSKADIKO LANGILEEN ALDERDI KOMUNISTA/PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI;1
+331;FA;Frente Amplio;1;GIPUZKOA;Gipuzkoa;Congreso;11;FA;Frente Amplio;1
+340;PSOE;Partido Socialista Obrero Español;0;GIRONA;Girona;Congreso;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+341;FO;Frente Obrero;0;GIRONA;Girona;Congreso;2;FO;FRENTE OBRERO;1
+342;JxCat;Junts per Catalunya;0;GIRONA;Girona;Congreso;3;JxCat;JUNTS PER CATALUNYA;1
+343;ERC;Esquerra Republicana de Catalunya;0;GIRONA;Girona;Congreso;4;ERC;ESQUERRA REPUBLICANA DE CATALUNYA;1
+344;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;GIRONA;Girona;Congreso;5;COMUNS-FRONT AMPLI;Comuns-Front Ampli;1
+345;PCTE;Partido Comunista de los Trabajadores de España;0;GIRONA;Girona;Congreso;6;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+346;PACMA;Partido Animalista Con el Medio Ambiente;0;GIRONA;Girona;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+347;VOX;Vox;0;GIRONA;Girona;Congreso;8;VOX;VOX;1
+348;ALHORA;Alhora;0;GIRONA;Girona;Congreso;9;ALHORA;ALHORA;1
+349;PP;Partido Popular;0;GIRONA;Girona;Congreso;10;PP;PARTIT POPULAR / PARTIDO POPULAR;1
+356;FO;Frente Obrero;0;GRANADA;Granada;Congreso;1;FO;FRENTE OBRERO;1
+357;PSOE;Partido Socialista Obrero Español;0;GRANADA;Granada;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+358;ADELANTE ANDALUCÍA;Adelante Andalucía;0;GRANADA;Granada;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+359;PCTE;Partido Comunista de los Trabajadores de España;0;GRANADA;Granada;Congreso;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+360;SALF;Se Acabó La Fiesta;0;GRANADA;Granada;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+361;VOX;Vox;0;GRANADA;Granada;Congreso;6;VOX;VOX;1
+362;PACMA;Partido Animalista Con el Medio Ambiente;0;GRANADA;Granada;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+363;PODEMOS;Podemos;0;GRANADA;Granada;Congreso;8;PODEMOS;PODEMOS;1
+364;MUNDO+JUSTO;Por un Mundo Más Justo;0;GRANADA;Granada;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+365;PP;Partido Popular;0;GRANADA;Granada;Congreso;10;PP;PARTIDO POPULAR;1
+366;FA;Frente Amplio;1;GRANADA;Granada;Congreso;11;FA;Frente Amplio Andaluz;1
+374;FO;Frente Obrero;0;GUADALAJARA;Guadalajara;Congreso;1;FO;FRENTE OBRERO;1
+375;PCTE;Partido Comunista de los Trabajadores de España;0;GUADALAJARA;Guadalajara;Congreso;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+376;SALF;Se Acabó La Fiesta;0;GUADALAJARA;Guadalajara;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+377;VOX;Vox;0;GUADALAJARA;Guadalajara;Congreso;4;VOX;VOX;1
+378;PSOE;Partido Socialista Obrero Español;0;GUADALAJARA;Guadalajara;Congreso;5;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+379;FA;Frente Amplio;1;GUADALAJARA;Guadalajara;Congreso;6;FA;FRENTE AMPLIO;1
+380;PODEMOS;Podemos;0;GUADALAJARA;Guadalajara;Congreso;7;PODEMOS;PODEMOS;1
+381;PP;Partido Popular;0;GUADALAJARA;Guadalajara;Congreso;8;PP;PARTIDO POPULAR;1
+382;MUNDO+JUSTO;Por un Mundo Más Justo;0;GUADALAJARA;Guadalajara;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+383;FE de las JONS;Falange Española de las JONS;0;GUADALAJARA;Guadalajara;Congreso;10;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+391;FO;Frente Obrero;0;HUELVA;Huelva;Congreso;1;FO;FRENTE OBRERO;1
+392;PSOE;Partido Socialista Obrero Español;0;HUELVA;Huelva;Congreso;2;PSOE;PARTIDO SOCIALISTA DE HUELVA;1
+393;ADELANTE ANDALUCÍA;Adelante Andalucía;0;HUELVA;Huelva;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+394;VOX;Vox;0;HUELVA;Huelva;Congreso;4;VOX;VOX;1
+395;PCTE;Partido Comunista de los Trabajadores de España;0;HUELVA;Huelva;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+396;PP;Partido Popular;0;HUELVA;Huelva;Congreso;6;PP;PARTIDO POPULAR;1
+397;FA;Frente Amplio;1;HUELVA;Huelva;Congreso;7;FA;Frente Amplio Andaluz;1
+398;SALF;Se Acabó La Fiesta;0;HUELVA;Huelva;Congreso;8;SALF;SE ACABÓ LA FIESTA;1
+399;PACMA;Partido Animalista Con el Medio Ambiente;0;HUELVA;Huelva;Congreso;9;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+400;PODEMOS;Podemos;0;HUELVA;Huelva;Congreso;10;PODEMOS;PODEMOS;1
+407;PSOE;Partido Socialista Obrero Español;0;HUESCA;Huesca;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+408;FO;Frente Obrero;0;HUESCA;Huesca;Congreso;2;FO;FRENTE OBRERO;1
+409;PCTE;Partido Comunista de los Trabajadores de España;0;HUESCA;Huesca;Congreso;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+410;VOX;Vox;0;HUESCA;Huesca;Congreso;4;VOX;VOX;1
+411;SALF;Se Acabó La Fiesta;0;HUESCA;Huesca;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+412;PACMA;Partido Animalista Con el Medio Ambiente;0;HUESCA;Huesca;Congreso;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+413;MUNDO+JUSTO;Por un Mundo Más Justo;0;HUESCA;Huesca;Congreso;7;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+414;PODEMOS;Podemos;0;HUESCA;Huesca;Congreso;8;PODEMOS;PODEMOS;1
+415;PP;Partido Popular;0;HUESCA;Huesca;Congreso;9;PP;PARTIDO POPULAR;1
+416;CHA-FRENTE AMPLIO;Chunta Aragonesista - Frente Amplio Aragón;1;HUESCA;Huesca;Congreso;10;CHA-IU-MS-FRENTE AMPLIO;CHUNTA ARAGONESISTA-FRENTE AMPLIO ARAGÓN;1
+417;FIA;Federación de los Independientes de Aragón;0;HUESCA;Huesca;Congreso;11;FIA;FEDERACION DE LOS INDEPENDIENTES DE ARAGON;1
+126;FO;Frente Obrero;0;ILLES BALEARS;Illes Balears;Congreso;1;FO;FRENTE OBRERO;1
+127;PSOE;Partido Socialista Obrero Español;0;ILLES BALEARS;Illes Balears;Congreso;2;PSIB-PSOE;PARTIDO SOCIALISTA DE LAS ISLAS BALEARES;1
+128;VOX;Vox;0;ILLES BALEARS;Illes Balears;Congreso;3;VOX;VOX;1
+129;PACMA;Partido Animalista Con el Medio Ambiente;0;ILLES BALEARS;Illes Balears;Congreso;4;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+130;PCTE;Partido Comunista de los Trabajadores de España;0;ILLES BALEARS;Illes Balears;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+131;SALF;Se Acabó La Fiesta;0;ILLES BALEARS;Illes Balears;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+132;PP;Partido Popular;0;ILLES BALEARS;Illes Balears;Congreso;7;PP;PARTIDO POPULAR;1
+133;ARAMÉS-FRONT AMPLI;Aramés - Front Ampli;1;ILLES BALEARS;Illes Balears;Congreso;8;ARAMÉS-EU-MS;ARAMÉS-FRONT AMPLI;1
+426;FO;Frente Obrero;0;JAÉN;Jaén;Congreso;1;FO;FRENTE OBRERO;1
+427;PSOE;Partido Socialista Obrero Español;0;JAÉN;Jaén;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+428;ADELANTE ANDALUCÍA;Adelante Andalucía;0;JAÉN;Jaén;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+429;PCTE;Partido Comunista de los Trabajadores de España;0;JAÉN;Jaén;Congreso;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+430;SALF;Se Acabó La Fiesta;0;JAÉN;Jaén;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+431;VOX;Vox;0;JAÉN;Jaén;Congreso;6;VOX;VOX;1
+432;PACMA;Partido Animalista Con el Medio Ambiente;0;JAÉN;Jaén;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+433;PP;Partido Popular;0;JAÉN;Jaén;Congreso;8;PP;PARTIDO POPULAR;1
+434;PODEMOS;Podemos;0;JAÉN;Jaén;Congreso;9;PODEMOS;PODEMOS;1
+435;MUNDO+JUSTO;Por un Mundo Más Justo;0;JAÉN;Jaén;Congreso;10;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+436;FA;Frente Amplio;1;JAÉN;Jaén;Congreso;11;FA;FRENTE AMPLIO;1
+663;PSOE;Partido Socialista Obrero Español;0;LA RIOJA;La Rioja;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+664;FO;Frente Obrero;0;LA RIOJA;La Rioja;Congreso;2;FO;FRENTE OBRERO;1
+665;SALF;Se Acabó La Fiesta;0;LA RIOJA;La Rioja;Congreso;3;SALF;SE ACABO LA FIESTA;1
+666;FA;Frente Amplio;1;LA RIOJA;La Rioja;Congreso;4;FA;FRENTE AMPLIO;1
+667;PCTE;Partido Comunista de los Trabajadores de España;0;LA RIOJA;La Rioja;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+668;VOX;Vox;0;LA RIOJA;La Rioja;Congreso;6;VOX;VOX;1
+669;PODEMOS;Podemos;0;LA RIOJA;La Rioja;Congreso;7;PODEMOS;PODEMOS;1
+670;PP;Partido Popular;0;LA RIOJA;La Rioja;Congreso;8;PP;PARTIDO POPULAR;1
+671;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LA RIOJA;La Rioja;Congreso;9;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACIOS;1
+672;PACMA;Partido Animalista Con el Medio Ambiente;0;LA RIOJA;La Rioja;Congreso;10;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+616;PSOE;Partido Socialista Obrero Español;0;LAS PALMAS;Las Palmas;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+617;LIB;Liberación Canaria;0;LAS PALMAS;Las Palmas;Congreso;2;LIB;LIBERACIÓN CANARIA;1
+618;PP;Partido Popular;0;LAS PALMAS;Las Palmas;Congreso;3;PP;PARTIDO POPULAR;1
+619;D.R.G;Partido Drago Canarias;0;LAS PALMAS;Las Palmas;Congreso;4;D.R.G;PARTIDO DRAGO CANARIAS;1
+620;FO;Frente Obrero;0;LAS PALMAS;Las Palmas;Congreso;5;FO;FRENTE OBRERO;1
+621;VOX;Vox;0;LAS PALMAS;Las Palmas;Congreso;6;VOX;VOX;1
+622;PCTE;Partido Comunista de los Trabajadores de España;0;LAS PALMAS;Las Palmas;Congreso;7;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+623;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;LAS PALMAS;Las Palmas;Congreso;8;1.ºCAN-CCa;MUNICIPALISTAS PRIMERO CANARIAS-COALICIÓN CANARIA;1
+624;SALF;Se Acabó La Fiesta;0;LAS PALMAS;Las Palmas;Congreso;9;SALF;SE ACABÓ LA FIESTA;1
+625;MUNDO+JUSTO;Por un Mundo Más Justo;0;LAS PALMAS;Las Palmas;Congreso;10;MUNDO+JUSTO;POR UN MUNDO MÁS JUSTO;1
+626;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;LAS PALMAS;Las Palmas;Congreso;11;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+627;PACMA;Partido Animalista Con el Medio Ambiente;0;LAS PALMAS;Las Palmas;Congreso;12;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+628;PCPC;Partido Comunista del Pueblo Canario;0;LAS PALMAS;Las Palmas;Congreso;13;PCPC;PARTIDO COMUNISTA DEL PUEBLO CANARIO;1
+629;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LAS PALMAS;Las Palmas;Congreso;14;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+445;PSOE;Partido Socialista Obrero Español;0;LEÓN;León;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+446;FO;Frente Obrero;0;LEÓN;León;Congreso;2;FO;FRENTE OBRERO;1
+447;PACMA;Partido Animalista Con el Medio Ambiente;0;LEÓN;León;Congreso;3;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+448;SALF;Se Acabó La Fiesta;0;LEÓN;León;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+449;P. ALANTRE;Proyecto Alantre;0;LEÓN;León;Congreso;5;P. ALANTRE;PROYECTO ALANTRE;1
+450;VOX;Vox;0;LEÓN;León;Congreso;6;VOX;VOX;1
+451;PREPAL;Partido Regionalista del País Leonés;0;LEÓN;León;Congreso;7;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+452;PCTE;Partido Comunista de los Trabajadores de España;0;LEÓN;León;Congreso;8;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+453;PODEMOS;Podemos;0;LEÓN;León;Congreso;9;PODEMOS;PODEMOS;1
+454;PP;Partido Popular;0;LEÓN;León;Congreso;10;PP;PARTIDO POPULAR;1
+455;MUNDO+JUSTO;Por un Mundo Más Justo;0;LEÓN;León;Congreso;11;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;0
+456;FA;Frente Amplio;1;LEÓN;León;Congreso;12;FA;Frente Amplio;1
+457;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LEÓN;León;Congreso;13;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+467;PSOE;Partido Socialista Obrero Español;0;LLEIDA;Lleida;Congreso;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+468;JxCat;Junts per Catalunya;0;LLEIDA;Lleida;Congreso;2;JxCat;JUNTS PER CATALUNYA;1
+469;FO;Frente Obrero;0;LLEIDA;Lleida;Congreso;3;FO;FRENTE OBRERO;1
+470;ERC;Esquerra Republicana de Catalunya;0;LLEIDA;Lleida;Congreso;4;ERC;ESQUERRA REPUBLICANA DE CATALUNYA;1
+471;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;LLEIDA;Lleida;Congreso;5;COMUNS-FRONT AMPLI;Comuns-Front Ampli;1
+472;PCTE;Partido Comunista de los Trabajadores de España;0;LLEIDA;Lleida;Congreso;6;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+473;VOX;Vox;0;LLEIDA;Lleida;Congreso;7;VOX;VOX;1
+474;PACMA;Partido Animalista Con el Medio Ambiente;0;LLEIDA;Lleida;Congreso;8;PACMA;PARTIT ANIMALISTA AMB EL MEDI AMBIENT;1
+475;PP;Partido Popular;0;LLEIDA;Lleida;Congreso;9;PP;PARTIDO POPULAR;1
+476;ALHORA;Alhora;0;LLEIDA;Lleida;Congreso;10;ALHORA;ALHORA;1
+484;PSOE;Partido Socialista Obrero Español;0;LUGO;Lugo;Congreso;1;PSdeG-PSOE;PARTIDO DOS SOCIALISTAS DE GALICIA-PSOE;1
+485;PODEMOS;Podemos;0;LUGO;Lugo;Congreso;2;PODEMOS;PODEMOS;1
+486;VOX;Vox;0;LUGO;Lugo;Congreso;3;VOX;VOX;1
+487;FO;Frente Obrero;0;LUGO;Lugo;Congreso;4;FO;FRENTE OBRERO;1
+488;BNG;Bloque Nacionalista Galego;0;LUGO;Lugo;Congreso;5;BNG;BLOQUE NACIONALISTA GALEGO;1
+489;PP;Partido Popular;0;LUGO;Lugo;Congreso;6;PP;PARTIDO POPULAR;1
+490;FA;Frente Amplio;1;LUGO;Lugo;Congreso;7;FRENTE AMPLIO-FRONTE AMPLA;FRENTE AMPLIO-FRONTE AMPLA;1
+491;SALF;Se Acabó La Fiesta;0;LUGO;Lugo;Congreso;8;SALF;SE ACABÓ LA FIESTA;1
+497;FO;Frente Obrero;0;MADRID;Madrid;Congreso;1;FO;FRENTE OBRERO;1
+498;PSOE;Partido Socialista Obrero Español;0;MADRID;Madrid;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+499;FE de las JONS;Falange Española de las JONS;0;MADRID;Madrid;Congreso;3;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+500;VOX;Vox;0;MADRID;Madrid;Congreso;4;VOX;VOX;1
+501;PCTE;Partido Comunista de los Trabajadores de España;0;MADRID;Madrid;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+502;PH;Partido Humanista;0;MADRID;Madrid;Congreso;6;PH;PARTIDO HUMANISTA;1
+503;D21;Democracia para el Siglo 21;0;MADRID;Madrid;Congreso;7;D21;DEMOCRACIA PARA EL SIGLO 21;1
+504;IE;Iustitia Europa;0;MADRID;Madrid;Congreso;8;IE;IUSTITIA EUROPA;1
+505;MUNDO+JUSTO;Por un Mundo Más Justo;0;MADRID;Madrid;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+506;SALF;Se Acabó La Fiesta;0;MADRID;Madrid;Congreso;10;SALF;SE ACABÓ LA FIESTA;1
+507;PP;Partido Popular;0;MADRID;Madrid;Congreso;11;PP;PARTIDO POPULAR;1
+508;PACMA;Partido Animalista Con el Medio Ambiente;0;MADRID;Madrid;Congreso;12;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+509;FA;Frente Amplio;1;MADRID;Madrid;Congreso;13;FA;Frente Amplio;1
+510;PODEMOS;Podemos;0;MADRID;Madrid;Congreso;14;PODEMOS;PODEMOS;1
+911;PSOE;Partido Socialista Obrero Español;0;MELILLA;Melilla;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+912;FO;Frente Obrero;0;MELILLA;Melilla;Congreso;2;FO;FRENTE OBRERO;1
+913;SALF;Se Acabó La Fiesta;0;MELILLA;Melilla;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+914;VOX;Vox;0;MELILLA;Melilla;Congreso;4;VOX;VOX;1
+915;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;MELILLA;Melilla;Congreso;5;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;0
+916;PP;Partido Popular;0;MELILLA;Melilla;Congreso;6;PP;PARTIDO POPULAR;1
+540;FO;Frente Obrero;0;MURCIA;Murcia;Congreso;1;FO;FRENTE OBRERO;1
+541;PSOE;Partido Socialista Obrero Español;0;MURCIA;Murcia;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+542;3e;Tercera Edad en Acción;0;MURCIA;Murcia;Congreso;3;3e;TERCERA EDAD EN ACCIÓN;1
+543;PCTE;Partido Comunista de los Trabajadores de España;0;MURCIA;Murcia;Congreso;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+544;VOX;Vox;0;MURCIA;Murcia;Congreso;5;VOX;VOX;1
+545;SALF;Se Acabó La Fiesta;0;MURCIA;Murcia;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+546;PP;Partido Popular;0;MURCIA;Murcia;Congreso;7;PP;PARTIDO POPULAR;1
+547;PODEMOS;Podemos;0;MURCIA;Murcia;Congreso;8;PODEMOS;PODEMOS;1
+548;UC;Unión Cartaginense;0;MURCIA;Murcia;Congreso;9;UC;UNION CARTAGINENSE;0
+549;FA;Frente Amplio;1;MURCIA;Murcia;Congreso;10;FA;Frente Amplio;1
+550;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;MURCIA;Murcia;Congreso;11;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+551;PACMA;Partido Animalista Con el Medio Ambiente;0;MURCIA;Murcia;Congreso;12;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+520;FO;Frente Obrero;0;MÁLAGA;Málaga;Congreso;1;FO;FRENTE OBRERO;1
+521;PSOE;Partido Socialista Obrero Español;0;MÁLAGA;Málaga;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+522;ADELANTE ANDALUCÍA;Adelante Andalucía;0;MÁLAGA;Málaga;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+523;PACMA;Partido Animalista Con el Medio Ambiente;0;MÁLAGA;Málaga;Congreso;4;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+524;VOX;Vox;0;MÁLAGA;Málaga;Congreso;5;VOX;VOX;1
+525;SALF;Se Acabó La Fiesta;0;MÁLAGA;Málaga;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+526;PP;Partido Popular;0;MÁLAGA;Málaga;Congreso;7;PP;PARTIDO POPULAR;1
+527;29;Alternativa Malagueña;0;MÁLAGA;Málaga;Congreso;8;29;ALTERNATIVA MALAGUEÑA;1
+528;AGRUP. ELECTORES J.M. CALVO;Agrupación de Electores José María Calvo Guerra;0;MÁLAGA;Málaga;Congreso;9;José María Calvo Guerra;José María Calvo Guerra;0
+529;PCTE;Partido Comunista de los Trabajadores de España;0;MÁLAGA;Málaga;Congreso;10;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+530;PODEMOS;Podemos;0;MÁLAGA;Málaga;Congreso;11;PODEMOS;PODEMOS;1
+531;FA;Frente Amplio;1;MÁLAGA;Málaga;Congreso;12;FA;Frente Amplio;1
+558;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;NAVARRA;Navarra;Congreso;1;EH BILDU-ERC;EUSKAL HERRIA BILDU-ESQUERRA REPUBLICANA DE CATALUNYA;1
+559;FO;Frente Obrero;0;NAVARRA;Navarra;Congreso;2;FO;FRENTE OBRERO;1
+560;PSOE;Partido Socialista Obrero Español;0;NAVARRA;Navarra;Congreso;3;PSN-PSOE;PARTIDO SOCIALISTA DE NAVARRA-PSOE;1
+561;EGUZKILORE;Eguzkilore;0;NAVARRA;Navarra;Congreso;4;EGUZKILORE;EGUZKILORE;1
+562;GBAI;Geroa Bai;1;NAVARRA;Navarra;Congreso;5;GBAI;GEROA BAI;1
+563;MUNDO+JUSTO;Por un Mundo Más Justo;0;NAVARRA;Navarra;Congreso;6;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+564;UPN-PP;Unión del Pueblo Navarro - Partido Popular;1;NAVARRA;Navarra;Congreso;7;UPN-PP;UNIÓN DEL PUEBLO NAVARRO EN COALICIÓN CON EL PARTIDO POPULAR;1
+565;SALF;Se Acabó La Fiesta;0;NAVARRA;Navarra;Congreso;8;SALF;SE ACABÓ LA FIESTA;1
+566;VOX;Vox;0;NAVARRA;Navarra;Congreso;9;VOX;VOX;1
+567;PODEMOS;Podemos;0;NAVARRA;Navarra;Congreso;10;PODEMOS;PODEMOS;1
+568;FA;Frente Amplio;1;NAVARRA;Navarra;Congreso;11;FRENTE AMPLIO-FRONTE ZABALA;Frente Amplio-Fronte Zabala;1
+569;PACMA;Partido Animalista Con el Medio Ambiente;0;NAVARRA;Navarra;Congreso;12;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+570;PCTE;Partido Comunista de los Trabajadores de España;0;NAVARRA;Navarra;Congreso;13;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+580;PSOE;Partido Socialista Obrero Español;0;OURENSE;Ourense;Congreso;1;PSdeG-PSOE;Partido dos Socialistas de Galicia-PSOE;1
+581;FO;Frente Obrero;0;OURENSE;Ourense;Congreso;2;FO;FRENTE OBRERO;1
+582;PCTE;Partido Comunista de los Trabajadores de España;0;OURENSE;Ourense;Congreso;3;PCTG;PARTIDO COMUNISTA DOS TRABALLADORES DA GALIZA;1
+583;PODEMOS;Podemos;0;OURENSE;Ourense;Congreso;4;PODEMOS;PODEMOS;1
+584;VOX;Vox;0;OURENSE;Ourense;Congreso;5;VOX;VOX;1
+585;SALF;Se Acabó La Fiesta;0;OURENSE;Ourense;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+586;PP;Partido Popular;0;OURENSE;Ourense;Congreso;7;PP;PARTIDO POPULAR;1
+587;BNG;Bloque Nacionalista Galego;0;OURENSE;Ourense;Congreso;8;BNG;BLOQUE NACIONALISTA GALEGO;1
+588;MUNDO+JUSTO;Por un Mundo Más Justo;0;OURENSE;Ourense;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAIS XUSTO;1
+589;FA;Frente Amplio;1;OURENSE;Ourense;Congreso;10;FRENTE AMPLIO-FRONTE AMPLA;Frente Amplio-Fronte Ampla;1
+590;PACMA;Partido Animalista Con el Medio Ambiente;0;OURENSE;Ourense;Congreso;11;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+598;PSOE;Partido Socialista Obrero Español;0;PALENCIA;Palencia;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+599;SALF;Se Acabó La Fiesta;0;PALENCIA;Palencia;Congreso;2;SALF;SE ACABÓ LA FIESTA;1
+600;VOX;Vox;0;PALENCIA;Palencia;Congreso;3;VOX;VOX;1
+601;PODEMOS;Podemos;0;PALENCIA;Palencia;Congreso;4;PODEMOS;PODEMOS;1
+602;FE de las JONS;Falange Española de las JONS;0;PALENCIA;Palencia;Congreso;5;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+603;PCTE;Partido Comunista de los Trabajadores de España;0;PALENCIA;Palencia;Congreso;6;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+604;FO;Frente Obrero;0;PALENCIA;Palencia;Congreso;7;FO;FRENTE OBRERO;1
+605;PP;Partido Popular;0;PALENCIA;Palencia;Congreso;8;PP;PARTIDO POPULAR;1
+606;MUNDO+JUSTO;Por un Mundo Más Justo;0;PALENCIA;Palencia;Congreso;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+607;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;PALENCIA;Palencia;Congreso;10;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+608;FA;Frente Amplio;1;PALENCIA;Palencia;Congreso;11;FA;Frente Amplio;1
+646;FO;Frente Obrero;0;PONTEVEDRA;Pontevedra;Congreso;1;FO;Frente Obrero;1
+647;VOX;Vox;0;PONTEVEDRA;Pontevedra;Congreso;2;VOX;VOX;1
+648;PCTE;Partido Comunista de los Trabajadores de España;0;PONTEVEDRA;Pontevedra;Congreso;3;PCTG;Partido Comunista dos Traballadores da Galiza;1
+649;PSOE;Partido Socialista Obrero Español;0;PONTEVEDRA;Pontevedra;Congreso;4;PSdeG-PSOE;Partido dos Socialistas de Galicia-PSOE;1
+650;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;PONTEVEDRA;Pontevedra;Congreso;5;ESCAÑOS EN BLANCO;Escanos en Branco para deixar Escanos Baleiros;1
+651;PP;Partido Popular;0;PONTEVEDRA;Pontevedra;Congreso;6;PP;Partido Popular;1
+652;FA;Frente Amplio;1;PONTEVEDRA;Pontevedra;Congreso;7;FRENTE AMPLIO - FRONTE AMPLA;Frente Amplio - Fronte Ampla;1
+653;BNG;Bloque Nacionalista Galego;0;PONTEVEDRA;Pontevedra;Congreso;8;BNG;BLOQUE NACIONALISTA GALEGO;1
+654;SALF;Se Acabó La Fiesta;0;PONTEVEDRA;Pontevedra;Congreso;9;SALF;SE ACABÓ LA FIESTA;1
+655;PODEMOS;Podemos;0;PONTEVEDRA;Pontevedra;Congreso;10;PODEMOS;PODEMOS;1
+679;FO;Frente Obrero;0;SALAMANCA;Salamanca;Congreso;1;FO;FRENTE OBRERO;1
+680;PSOE;Partido Socialista Obrero Español;0;SALAMANCA;Salamanca;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+681;PODEMOS;Podemos;0;SALAMANCA;Salamanca;Congreso;3;PODEMOS;PODEMOS;1
+682;SALF;Se Acabó La Fiesta;0;SALAMANCA;Salamanca;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+683;VOX;Vox;0;SALAMANCA;Salamanca;Congreso;5;VOX;VOX;1
+684;PACMA;Partido Animalista Con el Medio Ambiente;0;SALAMANCA;Salamanca;Congreso;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+685;PREPAL;Partido Regionalista del País Leonés;0;SALAMANCA;Salamanca;Congreso;7;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+686;PCTE;Partido Comunista de los Trabajadores de España;0;SALAMANCA;Salamanca;Congreso;8;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+687;PP;Partido Popular;0;SALAMANCA;Salamanca;Congreso;9;PP;PARTIDO POPULAR;1
+688;FA;Frente Amplio;1;SALAMANCA;Salamanca;Congreso;10;FA;Frente Amplio;1
+695;PSOE;Partido Socialista Obrero Español;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+696;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;2;CCa-1.ºCAN;Coalición Canaria-Municipalistas Primero Canarias;1
+697;PP;Partido Popular;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;3;PP;PARTIDO POPULAR;1
+698;D.R.G;Partido Drago Canarias;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;4;D.R.G;PARTIDO DRAGO CANARIAS;1
+699;SALF;Se Acabó La Fiesta;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+700;PACMA;Partido Animalista Con el Medio Ambiente;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+701;FO;Frente Obrero;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;7;FO;FRENTE OBRERO;1
+702;VOX;Vox;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;8;VOX;VOX;1
+703;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;9;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+704;LIB;Liberación Canaria;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;10;LIB;LIBERACIÓN CANARIA;1
+705;PCTE;Partido Comunista de los Trabajadores de España;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;11;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+706;PARTIDO AUTÓNOMOS;Partido Autónomos;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;12;PARTIDO AUTÓNOMOS;PARTIDO AUTÓNOMOS;1
+707;F8;Feminism8;0;SANTA CRUZ DE TENERIFE;Santa Cruz de Tenerife;Congreso;13;F8;FEMINISM8;0
+727;FO;Frente Obrero;0;SEGOVIA;Segovia;Congreso;1;FO;FRENTE OBRERO;1
+728;PSOE;Partido Socialista Obrero Español;0;SEGOVIA;Segovia;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+729;MUNDO+JUSTO;Por un Mundo Más Justo;0;SEGOVIA;Segovia;Congreso;3;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+730;SALF;Se Acabó La Fiesta;0;SEGOVIA;Segovia;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+731;VOX;Vox;0;SEGOVIA;Segovia;Congreso;5;VOX;VOX;1
+732;PACMA;Partido Animalista Con el Medio Ambiente;0;SEGOVIA;Segovia;Congreso;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+733;PODEMOS;Podemos;0;SEGOVIA;Segovia;Congreso;7;PODEMOS;PODEMOS;1
+734;PCTE;Partido Comunista de los Trabajadores de España;0;SEGOVIA;Segovia;Congreso;8;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+735;FA;Frente Amplio;1;SEGOVIA;Segovia;Congreso;9;FA;Frente Amplio;1
+736;PP;Partido Popular;0;SEGOVIA;Segovia;Congreso;10;PP;PARTIDO POPULAR;1
+742;FO;Frente Obrero;0;SEVILLA;Sevilla;Congreso;1;FO;FRENTE OBRERO;1
+743;PSOE;Partido Socialista Obrero Español;0;SEVILLA;Sevilla;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+744;ADELANTE ANDALUCÍA;Adelante Andalucía;0;SEVILLA;Sevilla;Congreso;3;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+745;SALF;Se Acabó La Fiesta;0;SEVILLA;Sevilla;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+746;VOX;Vox;0;SEVILLA;Sevilla;Congreso;5;VOX;VOX;1
+747;PCTE;Partido Comunista de los Trabajadores de España;0;SEVILLA;Sevilla;Congreso;6;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+748;PACMA;Partido Animalista Con el Medio Ambiente;0;SEVILLA;Sevilla;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+749;PODEMOS;Podemos;0;SEVILLA;Sevilla;Congreso;8;PODEMOS;PODEMOS;1
+750;FA;Frente Amplio;1;SEVILLA;Sevilla;Congreso;9;FA;Frente Amplio Andaluz;1
+751;PP;Partido Popular;0;SEVILLA;Sevilla;Congreso;10;PP;PARTIDO POPULAR;1
+752;MUNDO+JUSTO;Por un Mundo Más Justo;0;SEVILLA;Sevilla;Congreso;11;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+761;FO;Frente Obrero;0;SORIA;Soria;Congreso;1;FO;FRENTE OBRERO;1
+762;PCTE;Partido Comunista de los Trabajadores de España;0;SORIA;Soria;Congreso;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+763;MUNDO+JUSTO;Por un Mundo Más Justo;0;SORIA;Soria;Congreso;3;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+764;PSOE;Partido Socialista Obrero Español;0;SORIA;Soria;Congreso;4;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+765;SALF;Se Acabó La Fiesta;0;SORIA;Soria;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+766;VOX;Vox;0;SORIA;Soria;Congreso;6;VOX;VOX;1
+767;SY;Soria ¡Ya!;0;SORIA;Soria;Congreso;7;SY;SORIA ¡YA!;1
+768;FA;Frente Amplio;1;SORIA;Soria;Congreso;8;FA;Frente Amplio;1
+769;PP;Partido Popular;0;SORIA;Soria;Congreso;9;PP;PARTIDO POPULAR;1
+770;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;SORIA;Soria;Congreso;10;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+771;PODEMOS;Podemos;0;SORIA;Soria;Congreso;11;PODEMOS;PODEMOS;1
+779;PSOE;Partido Socialista Obrero Español;0;TARRAGONA;Tarragona;Congreso;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+780;ERC;Esquerra Republicana de Catalunya;0;TARRAGONA;Tarragona;Congreso;2;ERC;ESQUERRA REPUBLICANA DE CATALUNYA;1
+781;FO;Frente Obrero;0;TARRAGONA;Tarragona;Congreso;3;FO;FRENTE OBRERO;1
+782;JxCat;Junts per Catalunya;0;TARRAGONA;Tarragona;Congreso;4;JxCat;JUNTS PER CATALUNYA;1
+783;PCTE;Partido Comunista de los Trabajadores de España;0;TARRAGONA;Tarragona;Congreso;5;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+784;SALF;Se Acabó La Fiesta;0;TARRAGONA;Tarragona;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+785;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;TARRAGONA;Tarragona;Congreso;7;COMUNS-FRONT AMPLI;Comuns-Front Ampli;1
+786;VOX;Vox;0;TARRAGONA;Tarragona;Congreso;8;VOX;VOX;1
+787;PACMA;Partido Animalista Con el Medio Ambiente;0;TARRAGONA;Tarragona;Congreso;9;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+788;CNV;Convergents;0;TARRAGONA;Tarragona;Congreso;10;CNV;CONVERGENTS;1
+789;MUNDO+JUSTO;Por un Mundo Más Justo;0;TARRAGONA;Tarragona;Congreso;11;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+790;PP;Partido Popular;0;TARRAGONA;Tarragona;Congreso;12;PP;PARTIT POPULAR / PARTIDO POPULAR;1
+791;ALHORA;Alhora;0;TARRAGONA;Tarragona;Congreso;13;ALHORA;ALHORA;1
+799;PSOE;Partido Socialista Obrero Español;0;TERUEL;Teruel;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+800;FO;Frente Obrero;0;TERUEL;Teruel;Congreso;2;FO;FRENTE OBRERO;1
+801;VOX;Vox;0;TERUEL;Teruel;Congreso;3;VOX;VOX;1
+802;PCTE;Partido Comunista de los Trabajadores de España;0;TERUEL;Teruel;Congreso;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+803;SALF;Se Acabó La Fiesta;0;TERUEL;Teruel;Congreso;5;SALF;SE ACABÓ LA FIESTA;1
+804;TERUEL EXISTE;Teruel Existe;0;TERUEL;Teruel;Congreso;6;TERUEL EXISTE;TERUEL EXISTE;1
+805;FE de las JONS;Falange Española de las JONS;0;TERUEL;Teruel;Congreso;7;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+806;PACMA;Partido Animalista Con el Medio Ambiente;0;TERUEL;Teruel;Congreso;8;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+807;PP;Partido Popular;0;TERUEL;Teruel;Congreso;9;PP;PARTIDO POPULAR;1
+808;PODEMOS;Podemos;0;TERUEL;Teruel;Congreso;10;PODEMOS;PODEMOS;1
+816;PSOE;Partido Socialista Obrero Español;0;TOLEDO;Toledo;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+817;FO;Frente Obrero;0;TOLEDO;Toledo;Congreso;2;FO;FRENTE OBRERO;1
+818;SALF;Se Acabó La Fiesta;0;TOLEDO;Toledo;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+819;VOX;Vox;0;TOLEDO;Toledo;Congreso;4;VOX;VOX;1
+820;FE de las JONS;Falange Española de las JONS;0;TOLEDO;Toledo;Congreso;5;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+821;PP;Partido Popular;0;TOLEDO;Toledo;Congreso;6;PP;PARTIDO POPULAR;1
+822;PODEMOS;Podemos;0;TOLEDO;Toledo;Congreso;7;PODEMOS;PODEMOS;1
+823;FA;Frente Amplio;1;TOLEDO;Toledo;Congreso;8;FA;Frente Amplio;1
+824;PCTE;Partido Comunista de los Trabajadores de España;0;TOLEDO;Toledo;Congreso;9;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+831;PSOE;Partido Socialista Obrero Español;0;VALENCIA;Valencia;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+832;FO;Frente Obrero;0;VALENCIA;Valencia;Congreso;2;FO;FRENTE OBRERO;1
+833;PCTE;Partido Comunista de los Trabajadores de España;0;VALENCIA;Valencia;Congreso;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+834;VOX;Vox;0;VALENCIA;Valencia;Congreso;4;VOX;VOX;1
+835;COMPROMÍS-FRONT VALENCIÀ;Compromís: Front Valencià;1;VALENCIA;Valencia;Congreso;5;COMPROMIS-EUPV-PODEM-ERPV;COMPROMÍS: FRONT VALENCIÀ;1
+836;SALF;Se Acabó La Fiesta;0;VALENCIA;Valencia;Congreso;6;SALF;SE ACABÓ LA FIESTA;1
+837;PACMA;Partido Animalista Con el Medio Ambiente;0;VALENCIA;Valencia;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+838;PARTIDO AUTÓNOMOS;Partido Autónomos;0;VALENCIA;Valencia;Congreso;8;PARTIDO AUTÓNOMOS;PARTIDO AUTÓNOMOS;0
+839;VLC;Valencia Unida;0;VALENCIA;Valencia;Congreso;9;VLC;VALENCIA UNIDA;1
+840;RRB;Renacer Renaixer;0;VALENCIA;Valencia;Congreso;10;RRB;RENACER RENAIXER;1
+841;FE de las JONS;Falange Española de las JONS;0;VALENCIA;Valencia;Congreso;11;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+842;PP;Partido Popular;0;VALENCIA;Valencia;Congreso;12;PP;PARTIDO POPULAR;1
+843;MUNDO+JUSTO;Por un Mundo Más Justo;0;VALENCIA;Valencia;Congreso;13;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+844;AGENDA VALENCIANA;Agenda Valenciana;0;VALENCIA;Valencia;Congreso;14;AGENDA VALENCIANA;AGENDA VALENCIANA;1
+851;PSOE;Partido Socialista Obrero Español;0;VALLADOLID;Valladolid;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+852;FO;Frente Obrero;0;VALLADOLID;Valladolid;Congreso;2;FO;FRENTE OBRERO;1
+853;SALF;Se Acabó La Fiesta;0;VALLADOLID;Valladolid;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+854;PANCAL-URCI;Partido Nacionalista de Castilla y León - Unión Reformista Ciudadana;1;VALLADOLID;Valladolid;Congreso;4;PANCAL-URCI;PARTIDO NACIONALISTA DE CASTILLA Y LEÓN - UNION REFORMISTA CIUDADANA;1
+855;MUNDO+JUSTO;Por un Mundo Más Justo;0;VALLADOLID;Valladolid;Congreso;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+856;VOX;Vox;0;VALLADOLID;Valladolid;Congreso;6;VOX;VOX;1
+857;PACMA;Partido Animalista Con el Medio Ambiente;0;VALLADOLID;Valladolid;Congreso;7;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+858;FE de las JONS;Falange Española de las JONS;0;VALLADOLID;Valladolid;Congreso;8;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+859;PODEMOS;Podemos;0;VALLADOLID;Valladolid;Congreso;9;PODEMOS;PODEMOS;1
+860;PCTE;Partido Comunista de los Trabajadores de España;0;VALLADOLID;Valladolid;Congreso;10;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+861;PP;Partido Popular;0;VALLADOLID;Valladolid;Congreso;11;PP;PARTIDO POPULAR;1
+862;FA;Frente Amplio;1;VALLADOLID;Valladolid;Congreso;12;FA;Frente Amplio;1
+863;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;VALLADOLID;Valladolid;Congreso;13;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+867;PSOE;Partido Socialista Obrero Español;0;ZAMORA;Zamora;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+868;PCTE;Partido Comunista de los Trabajadores de España;0;ZAMORA;Zamora;Congreso;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+869;PREPAL;Partido Regionalista del País Leonés;0;ZAMORA;Zamora;Congreso;3;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+870;SALF;Se Acabó La Fiesta;0;ZAMORA;Zamora;Congreso;4;SALF;SE ACABÓ LA FIESTA;1
+871;VOX;Vox;0;ZAMORA;Zamora;Congreso;5;VOX;VOX;1
+872;PODEMOS;Podemos;0;ZAMORA;Zamora;Congreso;6;PODEMOS;PODEMOS;1
+873;PP;Partido Popular;0;ZAMORA;Zamora;Congreso;7;PP;PARTIDO POPULAR;1
+874;FO;Frente Obrero;0;ZAMORA;Zamora;Congreso;8;FO;FRENTE OBRERO;1
+875;FA;Frente Amplio;1;ZAMORA;Zamora;Congreso;9;FA;Frente Amplio;1
+881;FO;Frente Obrero;0;ZARAGOZA;Zaragoza;Congreso;1;FO;FRENTE OBRERO;1
+882;PSOE;Partido Socialista Obrero Español;0;ZARAGOZA;Zaragoza;Congreso;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+883;PCTE;Partido Comunista de los Trabajadores de España;0;ZARAGOZA;Zaragoza;Congreso;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+884;MUNDO+JUSTO;Por un Mundo Más Justo;0;ZARAGOZA;Zaragoza;Congreso;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+885;VOX;Vox;0;ZARAGOZA;Zaragoza;Congreso;5;VOX;VOX;1
+886;PODEMOS;Podemos;0;ZARAGOZA;Zaragoza;Congreso;6;PODEMOS;PODEMOS;1
+887;FIA;Federación de los Independientes de Aragón;0;ZARAGOZA;Zaragoza;Congreso;7;F.I.A.;FEDERACION DE LOS INDEPENDIENTES DE ARAGON;1
+888;PP;Partido Popular;0;ZARAGOZA;Zaragoza;Congreso;8;PP;PARTIDO POPULAR;1
+889;PACMA;Partido Animalista Con el Medio Ambiente;0;ZARAGOZA;Zaragoza;Congreso;9;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;0
+890;CHA-FRENTE AMPLIO;Chunta Aragonesista - Frente Amplio Aragón;1;ZARAGOZA;Zaragoza;Congreso;10;CHA-IU-MS-FRENTE AMPLIO;Chunta Aragonesista-Frente Amplio Aragón;1
+891;SALF;Se Acabó La Fiesta;0;ZARAGOZA;Zaragoza;Congreso;11;SALF;SE ACABÓ LA FIESTA;1
+892;FE de las JONS;Falange Española de las JONS;0;ZARAGOZA;Zaragoza;Congreso;12;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;0
+51;PSOE;Partido Socialista Obrero Español;0;ÁLAVA;Álava;Congreso;1;PSOE;PARTIDO SOCIALISTA DE EUSKADI-EUSKADIKO EZKERRA (PSOE) PSE-EE;1
+52;EH BILDU;Euskal Herria Bildu;1;ÁLAVA;Álava;Congreso;2;EH BILDU;EUSKAL HERRIA BILDU;1
+53;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;ÁLAVA;Álava;Congreso;3;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+54;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;ÁLAVA;Álava;Congreso;4;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+55;VOX;Vox;0;ÁLAVA;Álava;Congreso;5;VOX;VOX;1
+56;PACMA;Partido Animalista Con el Medio Ambiente;0;ÁLAVA;Álava;Congreso;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+57;PODEMOS;Podemos;0;ÁLAVA;Álava;Congreso;7;PODEMOS;PODEMOS;1
+58;PCTE;Partido Comunista de los Trabajadores de España;0;ÁLAVA;Álava;Congreso;8;PCTE/ELAK;PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI/EUSKADIKO LANGILEEN ALDERDI KOMUNISTA;1
+59;SALF;Se Acabó La Fiesta;0;ÁLAVA;Álava;Congreso;9;SALF;SE ACABÓ LA FIESTA;1
+60;FO;Frente Obrero;0;ÁLAVA;Álava;Congreso;10;FO;FRENTE OBRERO;1
+61;PP;Partido Popular;0;ÁLAVA;Álava;Congreso;11;PP;PARTIDO POPULAR;1
+62;FA;Frente Amplio;1;ÁLAVA;Álava;Congreso;12;FRENTE AMPLIO-FRONTE ZABALA;FRENTE AMPLIO-FRONTE ZABALA;1
+63;PFAC;Feministas al Congreso;0;ÁLAVA;Álava;Congreso;13;PFAC;FEMINISTAS AL CONGRESO;1
+64;MUNDO+JUSTO;Por un Mundo Más Justo;0;ÁLAVA;Álava;Congreso;14;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+65;JL;Justicia y Ley;0;ÁLAVA;Álava;Congreso;15;JL;JUSTICIA Y LEY;0
+93;PSOE;Partido Socialista Obrero Español;0;ÁVILA;Ávila;Congreso;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+94;MUNDO+JUSTO;Por un Mundo Más Justo;0;ÁVILA;Ávila;Congreso;2;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+95;SALF;Se Acabó La Fiesta;0;ÁVILA;Ávila;Congreso;3;SALF;SE ACABÓ LA FIESTA;1
+96;FO;Frente Obrero;0;ÁVILA;Ávila;Congreso;4;FO;FRENTE OBRERO;1
+97;PCTE;Partido Comunista de los Trabajadores de España;0;ÁVILA;Ávila;Congreso;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+98;VOX;Vox;0;ÁVILA;Ávila;Congreso;6;VOX;VOX;1
+99;PODEMOS;Podemos;0;ÁVILA;Ávila;Congreso;7;PODEMOS;PODEMOS;1
+100;PP;Partido Popular;0;ÁVILA;Ávila;Congreso;8;PP;PARTIDO POPULAR;1
+101;P.D.S.J.E.;Partido Demócrata Social Jubilados Europeos;0;ÁVILA;Ávila;Congreso;9;P.D.S.J.E.;PARTIDO DEMÓCRATA SOCIAL JUBILADOS EUROPEOS;1
+102;FA;Frente Amplio;1;ÁVILA;Ávila;Congreso;10;FA;Frente Amplio;1
+300;PP;Partido Popular;0;A CORUÑA;A Coruña;Senado;1;PP;PARTIDO POPULAR;1
+301;PCTE;Partido Comunista de los Trabajadores de España;0;A CORUÑA;A Coruña;Senado;2;PCTG;PARTIDO COMUNISTA DOS TRABALLADORES DA GALIZA;1
+302;BNG;Bloque Nacionalista Galego;0;A CORUÑA;A Coruña;Senado;3;B.N.G.;BLOQUE NACIONALISTA GALEGO;1
+303;PODEMOS;Podemos;0;A CORUÑA;A Coruña;Senado;4;PODEMOS;PODEMOS;1
+304;VOX;Vox;0;A CORUÑA;A Coruña;Senado;5;VOX;VOX;1
+305;SDP;Senado de Progreso (Coalición);1;A CORUÑA;A Coruña;Senado;6;SDP (PSOE-MS);SENADO DE PROGRESO;1
+10;MUNDO+JUSTO;Por un Mundo Más Justo;0;ALBACETE;Albacete;Senado;1;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+11;PODEMOS;Podemos;0;ALBACETE;Albacete;Senado;2;PODEMOS;PODEMOS;1
+12;SDP;Senado de Progreso (Coalición);1;ALBACETE;Albacete;Senado;3;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+13;VOX;Vox;0;ALBACETE;Albacete;Senado;4;VOX;VOX;1
+14;PP;Partido Popular;0;ALBACETE;Albacete;Senado;5;PP;PARTIDO POPULAR;1
+25;PCTE;Partido Comunista de los Trabajadores de España;0;ALICANTE;Alicante;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+26;SDP;Senado de Progreso (Coalición);1;ALICANTE;Alicante;Senado;2;SDP (PSOE-COMPROMIS-EUPV);SENADO DE PROGRESO;1
+27;PP;Partido Popular;0;ALICANTE;Alicante;Senado;3;PP;PARTIDO POPULAR;1
+28;VOX;Vox;0;ALICANTE;Alicante;Senado;4;VOX;VOX;1
+29;FE de las JONS;Falange Española de las JONS;0;ALICANTE;Alicante;Senado;5;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;0
+43;PP;Partido Popular;0;ALMERÍA;Almería;Senado;1;PP;PARTIDO POPULAR;1
+44;SDP;Senado de Progreso (Coalición);1;ALMERÍA;Almería;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+45;VOX;Vox;0;ALMERÍA;Almería;Senado;3;VOX;VOX;1
+46;PODEMOS;Podemos;0;ALMERÍA;Almería;Senado;4;PODEMOS;PODEMOS;1
+47;MUNDO+JUSTO;Por un Mundo Más Justo;0;ALMERÍA;Almería;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+48;ADELANTE ANDALUCÍA;Adelante Andalucía;0;ALMERÍA;Almería;Senado;6;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+49;PCTE;Partido Comunista de los Trabajadores de España;0;ALMERÍA;Almería;Senado;7;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+50;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;ALMERÍA;Almería;Senado;8;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+86;MUNDO+JUSTO;Por un Mundo Más Justo;0;ASTURIAS;Asturias;Senado;1;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+87;PCTE;Partido Comunista de los Trabajadores de España;0;ASTURIAS;Asturias;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+88;PODEMOS;Podemos;0;ASTURIAS;Asturias;Senado;3;PODEMOS;PODEMOS;1
+89;PUEDE;Partido Unionista Estado de España;0;ASTURIAS;Asturias;Senado;4;PUEDE;PARTIDO UNIONISTA ESTADO DE ESPAÑA;1
+90;VOX;Vox;0;ASTURIAS;Asturias;Senado;5;VOX;VOX;1
+91;PP;Partido Popular;0;ASTURIAS;Asturias;Senado;6;PP;PARTIDO POPULAR;1
+92;SDP;Senado de Progreso (Coalición);1;ASTURIAS;Asturias;Senado;7;SENADO DE PROGRESO [SDP (PSOE-IU-MS)];SENADO DE PROGRESO [SDP (PSOE-IU-MS)];1
+119;SDP;Senado de Progreso (Coalición);1;BADAJOZ;Badajoz;Senado;1;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+120;NEX;Nuevo Extremeñismo - Adelante Extremadura;1;BADAJOZ;Badajoz;Senado;2;NEX;NUEVO EXTREMEÑISMO - ADELANTE EXTREMADURA;1
+121;PP;Partido Popular;0;BADAJOZ;Badajoz;Senado;3;PP;PARTIDO POPULAR;1
+122;J.U.E.X.;Juntos por Extremadura;0;BADAJOZ;Badajoz;Senado;4;J.U.E.X.;JUNTOS POR EXTREMADURA;0
+123;MUNDO+JUSTO;Por un Mundo Más Justo;0;BADAJOZ;Badajoz;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+124;PODEMOS;Podemos;0;BADAJOZ;Badajoz;Senado;6;PODEMOS;PODEMOS;1
+125;VOX;Vox;0;BADAJOZ;Badajoz;Senado;7;VOX;VOX;1
+157;PSOE;Partido Socialista Obrero Español;0;BARCELONA;Barcelona;Senado;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+158;JxCat;Junts per Catalunya;0;BARCELONA;Barcelona;Senado;2;JxCat;JUNTS PER CATALUNYA;1
+159;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;BARCELONA;Barcelona;Senado;3;ERC-EH BILDU;ESQUERRA REPUBLICANA DE CATALUNYA-EUSKAL HERRIA BILDU;1
+160;PCTE;Partido Comunista de los Trabajadores de España;0;BARCELONA;Barcelona;Senado;4;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+161;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;BARCELONA;Barcelona;Senado;5;C-DEM;Comuns-Front Ampli per la democràcia;1
+162;VOX;Vox;0;BARCELONA;Barcelona;Senado;6;VOX;VOX;1
+163;PP;Partido Popular;0;BARCELONA;Barcelona;Senado;7;PP;PARTIT POPULAR / PARTIDO POPULAR;1
+164;MUNDO+JUSTO;Por un Mundo Más Justo;0;BARCELONA;Barcelona;Senado;8;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;0
+177;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;BIZKAIA;Bizkaia;Senado;1;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+178;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;BIZKAIA;Bizkaia;Senado;2;EH BILDU- ERC;EUSKAL HERRIA BILDU-ESQUERRA REPUBLICANA DE CATALUNYA;1
+179;PCTE;Partido Comunista de los Trabajadores de España;0;BIZKAIA;Bizkaia;Senado;3;PCTE/ELAK;PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI/EUSKADIKO LANGILEEN ALDERDI KOMUNISTA;1
+180;PODEMOS;Podemos;0;BIZKAIA;Bizkaia;Senado;4;PODEMOS;PODEMOS;1
+181;VOX;Vox;0;BIZKAIA;Bizkaia;Senado;5;VOX;VOX;1
+182;PP;Partido Popular;0;BIZKAIA;Bizkaia;Senado;6;PP;PARTIDO POPULAR;1
+183;MUNDO+JUSTO;Por un Mundo Más Justo;0;BIZKAIA;Bizkaia;Senado;7;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+184;SDP;Senado de Progreso (Coalición);1;BIZKAIA;Bizkaia;Senado;8;PSOE-EZAN IU-MS;SENADO DE PROGRESO/AURRERA DOAN SENATUA SDP;1
+194;PODEMOS;Podemos;0;BURGOS;Burgos;Senado;1;PODEMOS;PODEMOS;1
+195;MUNDO+JUSTO;Por un Mundo Más Justo;0;BURGOS;Burgos;Senado;2;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+196;PCTE;Partido Comunista de los Trabajadores de España;0;BURGOS;Burgos;Senado;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+197;SDP;Senado de Progreso (Coalición);1;BURGOS;Burgos;Senado;4;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+198;VOX;Vox;0;BURGOS;Burgos;Senado;5;VOX;VOX;1
+199;PP;Partido Popular;0;BURGOS;Burgos;Senado;6;PP;PARTIDO POPULAR;1
+241;PODEMOS;Podemos;0;CANTABRIA;Cantabria;Senado;1;PODEMOS;PODEMOS;1
+242;VOX;Vox;0;CANTABRIA;Cantabria;Senado;2;VOX;VOX;1
+243;SDP;Senado de Progreso (Coalición);1;CANTABRIA;Cantabria;Senado;3;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+244;PCTE;Partido Comunista de los Trabajadores de España;0;CANTABRIA;Cantabria;Senado;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+245;PP;Partido Popular;0;CANTABRIA;Cantabria;Senado;5;PP;PARTIDO POPULAR;1
+256;PCTE;Partido Comunista de los Trabajadores de España;0;CASTELLÓN;Castellón;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+257;FE de las JONS;Falange Española de las JONS;0;CASTELLÓN;Castellón;Senado;2;FE de las JONS;FALANGE ESPAÑOLA DE LAS JONS;1
+258;SDP;Senado de Progreso (Coalición);1;CASTELLÓN;Castellón;Senado;3;SENADO DE PROGRESO [SDP (PSOE-COMPROMIS-EUPV)];SENADO DE PROGRESO [SDP (PSOE-COMPROMIS-EUPV)];1
+259;PP;Partido Popular;0;CASTELLÓN;Castellón;Senado;4;PP;PARTIDO POPULAR;1
+907;PP;Partido Popular;0;CEUTA;Ceuta;Senado;1;PP;PARTIDO POPULAR;1
+908;SDP;Senado de Progreso (Coalición);1;CEUTA;Ceuta;Senado;2;SENADO DE PROGRESO;SENADO DE PROGRESO;1
+909;VOX;Vox;0;CEUTA;Ceuta;Senado;3;VOX;VOX;1
+910;PODEMOS;Podemos;0;CEUTA;Ceuta;Senado;4;PAZ,CASA Y TRABAJO;PODEMOS;1
+266;PODEMOS;Podemos;0;CIUDAD REAL;Ciudad Real;Senado;1;PODEMOS;PODEMOS;1
+267;PP;Partido Popular;0;CIUDAD REAL;Ciudad Real;Senado;2;PP;PARTIDO POPULAR;1
+268;VOX;Vox;0;CIUDAD REAL;Ciudad Real;Senado;3;VOX;VOX;1
+269;SDP;Senado de Progreso (Coalición);1;CIUDAD REAL;Ciudad Real;Senado;4;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+316;PP;Partido Popular;0;CUENCA;Cuenca;Senado;1;PP;PARTIDO POPULAR;1
+317;SDP;Senado de Progreso (Coalición);1;CUENCA;Cuenca;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+318;VOX;Vox;0;CUENCA;Cuenca;Senado;3;VOX;VOX;1
+319;MUNDO+JUSTO;Por un Mundo Más Justo;0;CUENCA;Cuenca;Senado;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+320;PODEMOS;Podemos;0;CUENCA;Cuenca;Senado;5;PODEMOS;PODEMOS;1
+210;PP;Partido Popular;0;CÁCERES;Cáceres;Senado;1;PP;PARTIDO POPULAR;1
+211;J.U.E.X.;Juntos por Extremadura;0;CÁCERES;Cáceres;Senado;2;J.U.E.X.;JUNTOS POR EXTREMADURA;0
+212;SDP;Senado de Progreso (Coalición);1;CÁCERES;Cáceres;Senado;3;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+213;PODEMOS;Podemos;0;CÁCERES;Cáceres;Senado;4;PODEMOS;PODEMOS;1
+214;VOX;Vox;0;CÁCERES;Cáceres;Senado;5;VOX;VOX;1
+215;NEX;Nuevo Extremeñismo - Adelante Extremadura;1;CÁCERES;Cáceres;Senado;6;NEX;NUEVO EXTREMEÑISMO - ADELANTE EXTREMADURA;1
+227;ADELANTE ANDALUCÍA;Adelante Andalucía;0;CÁDIZ;Cádiz;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+228;PCTE;Partido Comunista de los Trabajadores de España;0;CÁDIZ;Cádiz;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+229;PACMA;Partido Animalista Con el Medio Ambiente;0;CÁDIZ;Cádiz;Senado;3;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+230;SDP;Senado de Progreso (Coalición);1;CÁDIZ;Cádiz;Senado;4;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+231;PODEMOS;Podemos;0;CÁDIZ;Cádiz;Senado;5;PODEMOS;PODEMOS;1
+232;MUNDO+JUSTO;Por un Mundo Más Justo;0;CÁDIZ;Cádiz;Senado;6;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+233;PP;Partido Popular;0;CÁDIZ;Cádiz;Senado;7;PP;PARTIDO POPULAR;1
+282;ADELANTE ANDALUCÍA;Adelante Andalucía;0;CÓRDOBA;Córdoba;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+283;PCTE;Partido Comunista de los Trabajadores de España;0;CÓRDOBA;Córdoba;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+284;FE de las JONS;Falange Española de las JONS;0;CÓRDOBA;Córdoba;Senado;3;FE de las JONS;FALANGE ESPAÑOLA DE LAS JONS;1
+285;PP;Partido Popular;0;CÓRDOBA;Córdoba;Senado;4;PP;PARTIDO POPULAR;1
+286;SDP;Senado de Progreso (Coalición);1;CÓRDOBA;Córdoba;Senado;5;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+287;PODEMOS;Podemos;0;CÓRDOBA;Córdoba;Senado;6;PODEMOS;PODEMOS;1
+288;VOX;Vox;0;CÓRDOBA;Córdoba;Senado;7;VOX;VOX;1
+289;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;CÓRDOBA;Córdoba;Senado;8;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+332;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;GIPUZKOA;Gipuzkoa;Senado;1;EH BILDU-ERC;EUSKAL HERRIA BILDU-ESQUERRA REPUBLICANA DE CATALUNYA;1
+333;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;GIPUZKOA;Gipuzkoa;Senado;2;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+334;PACMA;Partido Animalista Con el Medio Ambiente;0;GIPUZKOA;Gipuzkoa;Senado;3;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+335;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;GIPUZKOA;Gipuzkoa;Senado;4;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+336;PODEMOS;Podemos;0;GIPUZKOA;Gipuzkoa;Senado;5;PODEMOS;PODEMOS;1
+337;PCTE;Partido Comunista de los Trabajadores de España;0;GIPUZKOA;Gipuzkoa;Senado;6;ELAK/PCTE;EUSKADIKO LANGILEEN ALDERDI KOMUNISTA/PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI;1
+338;SDP;Senado de Progreso (Coalición);1;GIPUZKOA;Gipuzkoa;Senado;7;PSOE-EZAN IU-MS;SENADO DE PROGRESO/AURRERA DOAN SENATUA SDP;1
+339;VOX;Vox;0;GIPUZKOA;Gipuzkoa;Senado;8;VOX;VOX;1
+350;PSOE;Partido Socialista Obrero Español;0;GIRONA;Girona;Senado;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+351;JxCat;Junts per Catalunya;0;GIRONA;Girona;Senado;2;JxCat;JUNTS PER CATALUNYA;1
+352;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;GIRONA;Girona;Senado;3;ERC-EH BILDU;ESQUERRA REPUBLICANA DE CATALUNYA-EUSKAL HERRIA BILDU;1
+353;PCTE;Partido Comunista de los Trabajadores de España;0;GIRONA;Girona;Senado;4;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+354;VOX;Vox;0;GIRONA;Girona;Senado;5;VOX;VOX;1
+355;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;GIRONA;Girona;Senado;6;C-DEM;Comuns-Front Ampli per la democràcia;0
+367;ADELANTE ANDALUCÍA;Adelante Andalucía;0;GRANADA;Granada;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+368;PCTE;Partido Comunista de los Trabajadores de España;0;GRANADA;Granada;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+369;PODEMOS;Podemos;0;GRANADA;Granada;Senado;3;PODEMOS;PODEMOS;1
+370;MUNDO+JUSTO;Por un Mundo Más Justo;0;GRANADA;Granada;Senado;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+371;PP;Partido Popular;0;GRANADA;Granada;Senado;5;PP;PARTIDO POPULAR;1
+372;VOX;Vox;0;GRANADA;Granada;Senado;6;VOX;VOX;1
+373;SDP;Senado de Progreso (Coalición);1;GRANADA;Granada;Senado;7;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+384;PCTE;Partido Comunista de los Trabajadores de España;0;GUADALAJARA;Guadalajara;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+385;VOX;Vox;0;GUADALAJARA;Guadalajara;Senado;2;VOX;VOX;1
+386;PODEMOS;Podemos;0;GUADALAJARA;Guadalajara;Senado;3;PODEMOS;PODEMOS;1
+387;PP;Partido Popular;0;GUADALAJARA;Guadalajara;Senado;4;PP;PARTIDO POPULAR;1
+388;MUNDO+JUSTO;Por un Mundo Más Justo;0;GUADALAJARA;Guadalajara;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+389;SDP;Senado de Progreso (Coalición);1;GUADALAJARA;Guadalajara;Senado;6;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+390;FE de las JONS;Falange Española de las JONS;0;GUADALAJARA;Guadalajara;Senado;7;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+401;ADELANTE ANDALUCÍA;Adelante Andalucía;0;HUELVA;Huelva;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+402;SDP;Senado de Progreso (Coalición);1;HUELVA;Huelva;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+403;PCTE;Partido Comunista de los Trabajadores de España;0;HUELVA;Huelva;Senado;3;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+404;PP;Partido Popular;0;HUELVA;Huelva;Senado;4;PP;PARTIDO POPULAR;1
+405;VOX;Vox;0;HUELVA;Huelva;Senado;5;VOX;VOX;1
+406;PODEMOS;Podemos;0;HUELVA;Huelva;Senado;6;PODEMOS;PODEMOS;1
+418;PCTE;Partido Comunista de los Trabajadores de España;0;HUESCA;Huesca;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+419;PACMA;Partido Animalista Con el Medio Ambiente;0;HUESCA;Huesca;Senado;2;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+420;SDP;Senado de Progreso (Coalición);1;HUESCA;Huesca;Senado;3;SENADO DE PROGRESO DE ARAGÓN [SDP (PSOE-CHA-IU-MS)];SENADO DE PROGRESO DE ARAGÓN [SDP (PSOE-CHA-IU-MS)];1
+421;MUNDO+JUSTO;Por un Mundo Más Justo;0;HUESCA;Huesca;Senado;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+422;PODEMOS;Podemos;0;HUESCA;Huesca;Senado;5;PODEMOS;PODEMOS;1
+423;PP;Partido Popular;0;HUESCA;Huesca;Senado;6;PP;PARTIDO POPULAR;1
+424;FIA;Federación de los Independientes de Aragón;0;HUESCA;Huesca;Senado;7;FIA;FEDERACION DE LOS INDEPENDIENTES DE ARAGON;1
+425;VOX;Vox;0;HUESCA;Huesca;Senado;8;VOX;VOX;1
+139;SDP;Senado de Progreso (Coalición);1;ILLES BALEARS;Eivissa;Senado;1;PSOE-SUMAR-EUIB-ARA EIVISSA-PODEM;EIVISSA AL SENAT;1
+140;PP;Partido Popular;0;ILLES BALEARS;Eivissa;Senado;2;PP;PARTIDO POPULAR;1
+141;SDP;Senado de Progreso (Coalición);1;ILLES BALEARS;Formentera;Senado;1;PSOE-GxF-M.SUMAR;FORMENTERA AL SENAT;1
+142;FV;Formentera Viva;0;ILLES BALEARS;Formentera;Senado;2;FV;Formentera Viva;1
+143;SA UNIÓ;Sa Unió de Formentera (PP - Compromís);1;ILLES BALEARS;Formentera;Senado;3;SA UNIÓ;SA UNIÓ DE FORMENTERA (PP-COMPROMÍS);1
+134;PCTE;Partido Comunista de los Trabajadores de España;0;ILLES BALEARS;Mallorca;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+135;PP;Partido Popular;0;ILLES BALEARS;Mallorca;Senado;2;PP;PARTIDO POPULAR;1
+136;SDP;Senado de Progreso (Coalición);1;ILLES BALEARS;Mallorca;Senado;3;PSIB-PSOE-MÉS PER MALLORCA-SUMAR-EUIB;ACORD DE PROGRÉS PER MALLORCA;1
+137;SDP;Senado de Progreso (Coalición);1;ILLES BALEARS;Menorca;Senado;1;PSOE-MÉS PER MENORCA-EM-EU-PODEMOS;MENORCA AL SENAT;1
+138;PP;Partido Popular;0;ILLES BALEARS;Menorca;Senado;2;PP;PARTIDO POPULAR;1
+437;ADELANTE ANDALUCÍA;Adelante Andalucía;0;JAÉN;Jaén;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+438;SDP;Senado de Progreso (Coalición);1;JAÉN;Jaén;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+439;PACMA;Partido Animalista Con el Medio Ambiente;0;JAÉN;Jaén;Senado;3;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+440;PP;Partido Popular;0;JAÉN;Jaén;Senado;4;PP;PARTIDO POPULAR;1
+441;PODEMOS;Podemos;0;JAÉN;Jaén;Senado;5;PODEMOS;PODEMOS;1
+442;MUNDO+JUSTO;Por un Mundo Más Justo;0;JAÉN;Jaén;Senado;6;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+443;PCTE;Partido Comunista de los Trabajadores de España;0;JAÉN;Jaén;Senado;7;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+444;VOX;Vox;0;JAÉN;Jaén;Senado;8;VOX;VOX;1
+673;PCTE;Partido Comunista de los Trabajadores de España;0;LA RIOJA;La Rioja;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+674;SDP;Senado de Progreso (Coalición);1;LA RIOJA;La Rioja;Senado;2;PSOE-IU-MS;SENADO DE PROGRESO SDP;1
+675;PODEMOS;Podemos;0;LA RIOJA;La Rioja;Senado;3;PODEMOS;PODEMOS;1
+676;VOX;Vox;0;LA RIOJA;La Rioja;Senado;4;VOX;VOX;1
+677;PP;Partido Popular;0;LA RIOJA;La Rioja;Senado;5;PP;PARTIDO POPULAR;1
+678;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LA RIOJA;La Rioja;Senado;6;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACIOS;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACIOS;1
+630;PSOE;Partido Socialista Obrero Español;0;LAS PALMAS;Fuerteventura;Senado;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+631;PP;Partido Popular;0;LAS PALMAS;Fuerteventura;Senado;2;PP;PARTIDO POPULAR;1
+632;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;LAS PALMAS;Fuerteventura;Senado;3;CCa-1.ºCAN;COALICIÓN CANARIA-MUNICIPALISTAS PRIMERO CANARIAS;1
+633;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;LAS PALMAS;Fuerteventura;Senado;4;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+634;PSOE;Partido Socialista Obrero Español;0;LAS PALMAS;Gran Canaria;Senado;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+635;PP;Partido Popular;0;LAS PALMAS;Gran Canaria;Senado;2;PP;PARTIDO POPULAR;1
+636;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;LAS PALMAS;Gran Canaria;Senado;3;1.ºCAN-CCa;MUNICIPALISTAS PRIMERO CANARIAS-COALICIÓN CANARIA;1
+637;MUNDO+JUSTO;Por un Mundo Más Justo;0;LAS PALMAS;Gran Canaria;Senado;4;MUNDO+JUSTO;POR UN MUNDO MÁS JUSTO;1
+638;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;LAS PALMAS;Gran Canaria;Senado;5;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+639;PACMA;Partido Animalista Con el Medio Ambiente;0;LAS PALMAS;Gran Canaria;Senado;6;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+640;PCPC;Partido Comunista del Pueblo Canario;0;LAS PALMAS;Gran Canaria;Senado;7;PCPC;PARTIDO COMUNISTA DEL PUEBLO CANARIO;1
+641;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LAS PALMAS;Gran Canaria;Senado;8;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+642;PSOE;Partido Socialista Obrero Español;0;LAS PALMAS;Lanzarote;Senado;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+643;PP;Partido Popular;0;LAS PALMAS;Lanzarote;Senado;2;PP;PARTIDO POPULAR;1
+644;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;LAS PALMAS;Lanzarote;Senado;3;CCa-1.ºCAN;COALICIÓN CANARIA-MUNICIPALISTAS PRIMERO CANARIAS;1
+645;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;LAS PALMAS;Lanzarote;Senado;4;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+458;PACMA;Partido Animalista Con el Medio Ambiente;0;LEÓN;León;Senado;1;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+459;PREPAL;Partido Regionalista del País Leonés;0;LEÓN;León;Senado;2;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+460;SDP;Senado de Progreso (Coalición);1;LEÓN;León;Senado;3;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+461;PCTE;Partido Comunista de los Trabajadores de España;0;LEÓN;León;Senado;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+462;PODEMOS;Podemos;0;LEÓN;León;Senado;5;PODEMOS;PODEMOS;0
+463;PP;Partido Popular;0;LEÓN;León;Senado;6;PP;PARTIDO POPULAR;1
+464;MUNDO+JUSTO;Por un Mundo Más Justo;0;LEÓN;León;Senado;7;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;0
+465;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;LEÓN;León;Senado;8;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+466;VOX;Vox;0;LEÓN;León;Senado;9;VOX;VOX;1
+477;PSOE;Partido Socialista Obrero Español;0;LLEIDA;Lleida;Senado;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+478;JxCat;Junts per Catalunya;0;LLEIDA;Lleida;Senado;2;JxCat;JUNTS PER CATALUNYA;1
+479;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;LLEIDA;Lleida;Senado;3;ERC-EH BILDU;ESQUERRA REPUBLICANA DE CATALUNYA-EUSKAL HERRIA BILDU;1
+480;PCTE;Partido Comunista de los Trabajadores de España;0;LLEIDA;Lleida;Senado;4;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+481;PP;Partido Popular;0;LLEIDA;Lleida;Senado;5;PP;PARTIT POPULAR / PARTIDO POPULAR;1
+482;VOX;Vox;0;LLEIDA;Lleida;Senado;6;VOX;VOX;1
+483;COMUNS-FRONT AMPLI;Comuns - Front Ampli;1;LLEIDA;Lleida;Senado;7;C-DEM;Comuns-Front Ampli per la democràcia;0
+492;PODEMOS;Podemos;0;LUGO;Lugo;Senado;1;PODEMOS;PODEMOS;1
+493;BNG;Bloque Nacionalista Galego;0;LUGO;Lugo;Senado;2;BNG;BLOQUE NACIONALISTA GALEGO;1
+494;PP;Partido Popular;0;LUGO;Lugo;Senado;3;PP;PARTIDO POPULAR;1
+495;SDP;Senado de Progreso (Coalición);1;LUGO;Lugo;Senado;4;SDP (PSOE-MS);SENADO DE PROGRESO;1
+496;VOX;Vox;0;LUGO;Lugo;Senado;5;VOX;VOX;1
+511;FE de las JONS;Falange Española de las JONS;0;MADRID;Madrid;Senado;1;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+512;PCTE;Partido Comunista de los Trabajadores de España;0;MADRID;Madrid;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+513;PH;Partido Humanista;0;MADRID;Madrid;Senado;3;PH;PARTIDO HUMANISTA;1
+514;IE;Iustitia Europa;0;MADRID;Madrid;Senado;4;IE;IUSTITIA EUROPA;1
+515;MUNDO+JUSTO;Por un Mundo Más Justo;0;MADRID;Madrid;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+516;PP;Partido Popular;0;MADRID;Madrid;Senado;6;PP;PARTIDO POPULAR;1
+517;SDP;Senado de Progreso (Coalición);1;MADRID;Madrid;Senado;7;SDP (PSOE-MM-IU-MS);SENADO DE PROGRESO;1
+518;PODEMOS;Podemos;0;MADRID;Madrid;Senado;8;PODEMOS;PODEMOS;1
+519;VOX;Vox;0;MADRID;Madrid;Senado;9;VOX;VOX;1
+917;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;MELILLA;Melilla;Senado;1;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;0
+918;SDP;Senado de Progreso (Coalición);1;MELILLA;Melilla;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+919;VOX;Vox;0;MELILLA;Melilla;Senado;3;VOX;VOX;1
+920;PP;Partido Popular;0;MELILLA;Melilla;Senado;4;PP;PARTIDO POPULAR;1
+552;3e;Tercera Edad en Acción;0;MURCIA;Murcia;Senado;1;3e;TERCERA EDAD EN ACCIÓN;1
+553;PP;Partido Popular;0;MURCIA;Murcia;Senado;2;PP;PARTIDO POPULAR;1
+554;SDP;Senado de Progreso (Coalición);1;MURCIA;Murcia;Senado;3;SENADO DE PROGRESO [SDP (PSOE-IU-MS)];SENADO DE PROGRESO [SDP (PSOE-IU-MS)];1
+555;VOX;Vox;0;MURCIA;Murcia;Senado;4;VOX;VOX;1
+556;PODEMOS;Podemos;0;MURCIA;Murcia;Senado;5;PODEMOS;PODEMOS;1
+557;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;MURCIA;Murcia;Senado;6;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+532;ADELANTE ANDALUCÍA;Adelante Andalucía;0;MÁLAGA;Málaga;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+533;PACMA;Partido Animalista Con el Medio Ambiente;0;MÁLAGA;Málaga;Senado;2;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+534;PP;Partido Popular;0;MÁLAGA;Málaga;Senado;3;PP;PARTIDO POPULAR;1
+535;29;Alternativa Malagueña;0;MÁLAGA;Málaga;Senado;4;29;ALTERNATIVA MALAGUEÑA;1
+536;PODEMOS;Podemos;0;MÁLAGA;Málaga;Senado;5;PODEMOS;PODEMOS;1
+537;VOX;Vox;0;MÁLAGA;Málaga;Senado;6;VOX;VOX;1
+538;PCTE;Partido Comunista de los Trabajadores de España;0;MÁLAGA;Málaga;Senado;7;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+539;SDP;Senado de Progreso (Coalición);1;MÁLAGA;Málaga;Senado;8;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+571;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;NAVARRA;Navarra;Senado;1;EH BILDU- ERC;EUSKAL HERRIA BILDU-ESQUERRA REPUBLICANA DE CATALUNYA;1
+572;SDP;Senado de Progreso (Coalición);1;NAVARRA;Navarra;Senado;2;SDP (PSOE-IUN NEB-MS-BATZARRE);SENADO DE PROGRESO;1
+573;GBAI;Geroa Bai;1;NAVARRA;Navarra;Senado;3;GBAI;GEROA BAI;1
+574;EGUZKILORE;Eguzkilore;0;NAVARRA;Navarra;Senado;4;EGUZKILORE;EGUZKILORE;0
+575;MUNDO+JUSTO;Por un Mundo Más Justo;0;NAVARRA;Navarra;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+576;UPN-PP;Unión del Pueblo Navarro - Partido Popular;1;NAVARRA;Navarra;Senado;6;UPN-PP;UNIÓN DEL PUEBLO NAVARRO EN COALICIÓN CON EL PARTIDO POPULAR;1
+577;PODEMOS;Podemos;0;NAVARRA;Navarra;Senado;7;PODEMOS;PODEMOS;1
+578;VOX;Vox;0;NAVARRA;Navarra;Senado;8;VOX;VOX;1
+579;PCTE;Partido Comunista de los Trabajadores de España;0;NAVARRA;Navarra;Senado;9;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+591;PCTE;Partido Comunista de los Trabajadores de España;0;OURENSE;Ourense;Senado;1;PCTG;PARTIDO COMUNISTA DOS TRABALLADORES DA GALIZA;1
+592;PODEMOS;Podemos;0;OURENSE;Ourense;Senado;2;PODEMOS;PODEMOS;1
+593;VOX;Vox;0;OURENSE;Ourense;Senado;3;VOX;VOX;1
+594;PP;Partido Popular;0;OURENSE;Ourense;Senado;4;PP;PARTIDO POPULAR;1
+595;MUNDO+JUSTO;Por un Mundo Más Justo;0;OURENSE;Ourense;Senado;5;MUNDO+JUSTO;POR UN MUNDO MAIS XUSTO;1
+596;BNG;Bloque Nacionalista Galego;0;OURENSE;Ourense;Senado;6;BNG;BLOQUE NACIONALISTA GALEGO;1
+597;SDP;Senado de Progreso (Coalición);1;OURENSE;Ourense;Senado;7;SENADO DE PROGRESO [SDP (PSOE-MS)];SENADO DE PROGRESO [SDP (PSOE-MS)];1
+609;PODEMOS;Podemos;0;PALENCIA;Palencia;Senado;1;PODEMOS;PODEMOS;1
+610;FE de las JONS;Falange Española de las JONS;0;PALENCIA;Palencia;Senado;2;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+611;PP;Partido Popular;0;PALENCIA;Palencia;Senado;3;PP;PARTIDO POPULAR;1
+612;MUNDO+JUSTO;Por un Mundo Más Justo;0;PALENCIA;Palencia;Senado;4;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+613;VOX;Vox;0;PALENCIA;Palencia;Senado;5;VOX;VOX;1
+614;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;PALENCIA;Palencia;Senado;6;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+615;SDP;Senado de Progreso (Coalición);1;PALENCIA;Palencia;Senado;7;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+656;PCTE;Partido Comunista de los Trabajadores de España;0;PONTEVEDRA;Pontevedra;Senado;1;PCTG;Partido Comunista dos Traballadores da Galiza;1
+657;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;PONTEVEDRA;Pontevedra;Senado;2;ESCAÑOS EN BLANCO;Escanos en Branco para deixar Escanos Baleiros;1
+658;SDP;Senado de Progreso (Coalición);1;PONTEVEDRA;Pontevedra;Senado;3;PSOE-MS;Coalición electoral Senado de Progreso SDP;1
+659;PP;Partido Popular;0;PONTEVEDRA;Pontevedra;Senado;4;PP;Partido Popular;1
+660;BNG;Bloque Nacionalista Galego;0;PONTEVEDRA;Pontevedra;Senado;5;BNG;BLOQUE NACIONALISTA GALEGO;1
+661;PODEMOS;Podemos;0;PONTEVEDRA;Pontevedra;Senado;6;PODEMOS;PODEMOS;1
+662;VOX;Vox;0;PONTEVEDRA;Pontevedra;Senado;7;VOX;VOX;1
+689;PODEMOS;Podemos;0;SALAMANCA;Salamanca;Senado;1;PODEMOS;PODEMOS;1
+690;PREPAL;Partido Regionalista del País Leonés;0;SALAMANCA;Salamanca;Senado;2;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+691;VOX;Vox;0;SALAMANCA;Salamanca;Senado;3;VOX;VOX;1
+692;PCTE;Partido Comunista de los Trabajadores de España;0;SALAMANCA;Salamanca;Senado;4;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+693;PP;Partido Popular;0;SALAMANCA;Salamanca;Senado;5;PP;PARTIDO POPULAR;1
+694;SDP;Senado de Progreso (Coalición);1;SALAMANCA;Salamanca;Senado;6;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+722;A.H.I.;Agrupación Herreña Independiente;0;SANTA CRUZ DE TENERIFE;El Hierro;Senado;1;A.H.I.;AGRUPACION HERREÑA INDEPENDIENTE;1
+723;PSOE;Partido Socialista Obrero Español;0;SANTA CRUZ DE TENERIFE;El Hierro;Senado;2;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+724;PP;Partido Popular;0;SANTA CRUZ DE TENERIFE;El Hierro;Senado;3;PP;PARTIDO POPULAR;1
+725;ASAMBLEA HERREÑA;Asamblea Herreña;0;SANTA CRUZ DE TENERIFE;El Hierro;Senado;4;ASAMBLEA HERREÑA;ASAMBLEA HERREÑA;1
+726;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;SANTA CRUZ DE TENERIFE;El Hierro;Senado;5;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+717;IxLG;Iniciativa por La Gomera;0;SANTA CRUZ DE TENERIFE;La Gomera;Senado;1;IxLG;INICIATIVA POR LA GOMERA;1
+718;ASG;Agrupación Socialista Gomera;0;SANTA CRUZ DE TENERIFE;La Gomera;Senado;2;ASG;AGRUPACION SOCIALISTA GOMERA;1
+719;PSOE;Partido Socialista Obrero Español;0;SANTA CRUZ DE TENERIFE;La Gomera;Senado;3;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+720;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;SANTA CRUZ DE TENERIFE;La Gomera;Senado;4;CCa-1.ºCAN;Coalición Canaria-Municipalistas Primero Canarias;1
+721;PP;Partido Popular;0;SANTA CRUZ DE TENERIFE;La Gomera;Senado;5;PP;PARTIDO POPULAR;1
+712;PSOE;Partido Socialista Obrero Español;0;SANTA CRUZ DE TENERIFE;La Palma;Senado;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+713;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;SANTA CRUZ DE TENERIFE;La Palma;Senado;2;CCa-1.ºCAN;Coalición Canaria-Municipalistas Primero Canarias;1
+714;PP;Partido Popular;0;SANTA CRUZ DE TENERIFE;La Palma;Senado;3;PP;PARTIDO POPULAR;1
+715;PACMA;Partido Animalista Con el Medio Ambiente;0;SANTA CRUZ DE TENERIFE;La Palma;Senado;4;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+716;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;SANTA CRUZ DE TENERIFE;La Palma;Senado;5;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+708;PSOE;Partido Socialista Obrero Español;0;SANTA CRUZ DE TENERIFE;Tenerife;Senado;1;PSOE;PARTIDO SOCIALISTA OBRERO ESPAÑOL;1
+709;CCa-1.ºCAN;Coalición Canaria - Municipalistas Primero Canarias;1;SANTA CRUZ DE TENERIFE;Tenerife;Senado;2;CCa-1.ºCAN;Coalición Canaria-Municipalistas Primero Canarias;1
+710;PP;Partido Popular;0;SANTA CRUZ DE TENERIFE;Tenerife;Senado;3;PP;PARTIDO POPULAR;1
+711;UPC;Unidad del Pueblo Canario (NC-BC - Podemos - IU - Sumar);1;SANTA CRUZ DE TENERIFE;Tenerife;Senado;4;NC-BC, PODEMOS, IU, SUMAR;UNIDAD DEL PUEBLO CANARIO UPC;1
+737;MUNDO+JUSTO;Por un Mundo Más Justo;0;SEGOVIA;Segovia;Senado;1;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+738;PODEMOS;Podemos;0;SEGOVIA;Segovia;Senado;2;PODEMOS;PODEMOS;1
+739;SDP;Senado de Progreso (Coalición);1;SEGOVIA;Segovia;Senado;3;SENADO DE PROGRESO [SDP (PSOE-IU-MS)];SENADO DE PROGRESO [SDP (PSOE-IU-MS)];1
+740;PP;Partido Popular;0;SEGOVIA;Segovia;Senado;4;PP;PARTIDO POPULAR;1
+741;VOX;Vox;0;SEGOVIA;Segovia;Senado;5;VOX;VOX;1
+753;ADELANTE ANDALUCÍA;Adelante Andalucía;0;SEVILLA;Sevilla;Senado;1;ADELANTE ANDALUCÍA;ADELANTE ANDALUCÍA;1
+754;PCTE;Partido Comunista de los Trabajadores de España;0;SEVILLA;Sevilla;Senado;2;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+755;SDP;Senado de Progreso (Coalición);1;SEVILLA;Sevilla;Senado;3;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+756;PACMA;Partido Animalista Con el Medio Ambiente;0;SEVILLA;Sevilla;Senado;4;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+757;PODEMOS;Podemos;0;SEVILLA;Sevilla;Senado;5;PODEMOS;PODEMOS;1
+758;PP;Partido Popular;0;SEVILLA;Sevilla;Senado;6;PP;PARTIDO POPULAR;1
+759;VOX;Vox;0;SEVILLA;Sevilla;Senado;7;VOX;VOX;1
+760;MUNDO+JUSTO;Por un Mundo Más Justo;0;SEVILLA;Sevilla;Senado;8;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+772;MUNDO+JUSTO;Por un Mundo Más Justo;0;SORIA;Soria;Senado;1;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+773;VOX;Vox;0;SORIA;Soria;Senado;2;VOX;VOX;1
+774;SY;Soria ¡Ya!;0;SORIA;Soria;Senado;3;SY;SORIA ¡YA!;1
+775;PP;Partido Popular;0;SORIA;Soria;Senado;4;PP;PARTIDO POPULAR;1
+776;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;SORIA;Soria;Senado;5;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+777;SDP;Senado de Progreso (Coalición);1;SORIA;Soria;Senado;6;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+778;PODEMOS;Podemos;0;SORIA;Soria;Senado;7;PODEMOS;PODEMOS;1
+792;PSOE;Partido Socialista Obrero Español;0;TARRAGONA;Tarragona;Senado;1;PSC;PARTIT DELS SOCIALISTES DE CATALUNYA (PSC-PSOE);1
+793;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;TARRAGONA;Tarragona;Senado;2;ERC-EH BILDU;ESQUERRA REPUBLICANA DE CATALUNYA-EUSKAL HERRIA BILDU;1
+794;JxCat;Junts per Catalunya;0;TARRAGONA;Tarragona;Senado;3;JxCat;JUNTS PER CATALUNYA;1
+795;PCTE;Partido Comunista de los Trabajadores de España;0;TARRAGONA;Tarragona;Senado;4;PCTC;PARTIT COMUNISTA DELS TREBALLADORS DE CATALUNYA;1
+796;VOX;Vox;0;TARRAGONA;Tarragona;Senado;5;VOX;VOX;1
+797;CNV;Convergents;0;TARRAGONA;Tarragona;Senado;6;CNV;CONVERGENTS;1
+798;MUNDO+JUSTO;Por un Mundo Más Justo;0;TARRAGONA;Tarragona;Senado;7;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+809;PCTE;Partido Comunista de los Trabajadores de España;0;TERUEL;Teruel;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+810;TERUEL EXISTE;Teruel Existe;0;TERUEL;Teruel;Senado;2;TERUEL EXISTE;TERUEL EXISTE;1
+811;SDP;Senado de Progreso (Coalición);1;TERUEL;Teruel;Senado;3;SDP (PSOE-CHA-IU-MS);SENADO DE PROGRESO DE ARAGÓN;1
+812;PP;Partido Popular;0;TERUEL;Teruel;Senado;4;PP;PARTIDO POPULAR;1
+813;PODEMOS;Podemos;0;TERUEL;Teruel;Senado;5;PODEMOS;PODEMOS;1
+814;FE de las JONS;Falange Española de las JONS;0;TERUEL;Teruel;Senado;6;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+815;VOX;Vox;0;TERUEL;Teruel;Senado;7;VOX;VOX;1
+825;FE de las JONS;Falange Española de las JONS;0;TOLEDO;Toledo;Senado;1;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+826;PP;Partido Popular;0;TOLEDO;Toledo;Senado;2;PP;PARTIDO POPULAR;1
+827;PODEMOS;Podemos;0;TOLEDO;Toledo;Senado;3;PODEMOS;PODEMOS;1
+828;VOX;Vox;0;TOLEDO;Toledo;Senado;4;VOX;VOX;1
+829;SDP;Senado de Progreso (Coalición);1;TOLEDO;Toledo;Senado;5;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+830;PCTE;Partido Comunista de los Trabajadores de España;0;TOLEDO;Toledo;Senado;6;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+845;SDP;Senado de Progreso (Coalición);1;VALENCIA;Valencia;Senado;1;SDP (PSOE-COMPROMIS-EUPV);SENADO DE PROGRESO;1
+846;PP;Partido Popular;0;VALENCIA;Valencia;Senado;2;PP;PARTIDO POPULAR;1
+847;MUNDO+JUSTO;Por un Mundo Más Justo;0;VALENCIA;Valencia;Senado;3;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+848;FE de las JONS;Falange Española de las JONS;0;VALENCIA;Valencia;Senado;4;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;1
+849;PCTE;Partido Comunista de los Trabajadores de España;0;VALENCIA;Valencia;Senado;5;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+850;AGENDA VALENCIANA;Agenda Valenciana;0;VALENCIA;Valencia;Senado;6;AGENDA VALENCIANA;AGENDA VALENCIANA;1
+864;PANCAL-URCI;Partido Nacionalista de Castilla y León - Unión Reformista Ciudadana;1;VALLADOLID;Valladolid;Senado;1;PANCAL-URCI;PARTIDO NACIONALISTA DE CASTILLA Y LEÓN - UNION REFORMISTA CIUDADANA;1
+865;MUNDO+JUSTO;Por un Mundo Más Justo;0;VALLADOLID;Valladolid;Senado;2;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+866;PACMA;Partido Animalista Con el Medio Ambiente;0;VALLADOLID;Valladolid;Senado;3;PACMA;PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE;1
+876;PREPAL;Partido Regionalista del País Leonés;0;ZAMORA;Zamora;Senado;1;PREPAL;PARTIDO REGIONALISTA DEL PAIS LEONES;1
+877;SDP;Senado de Progreso (Coalición);1;ZAMORA;Zamora;Senado;2;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+878;PODEMOS;Podemos;0;ZAMORA;Zamora;Senado;3;PODEMOS;PODEMOS;1
+879;PP;Partido Popular;0;ZAMORA;Zamora;Senado;4;PP;PARTIDO POPULAR;1
+880;VOX;Vox;0;ZAMORA;Zamora;Senado;5;VOX;VOX;1
+893;PCTE;Partido Comunista de los Trabajadores de España;0;ZARAGOZA;Zaragoza;Senado;1;PCTE;PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA;1
+894;MUNDO+JUSTO;Por un Mundo Más Justo;0;ZARAGOZA;Zaragoza;Senado;2;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+895;SDP;Senado de Progreso (Coalición);1;ZARAGOZA;Zaragoza;Senado;3;SDP (PSOE-CHA-IU-MS);SENADO DE PROGRESO DE ARAGÓN;1
+896;PODEMOS;Podemos;0;ZARAGOZA;Zaragoza;Senado;4;PODEMOS;PODEMOS;1
+897;FIA;Federación de los Independientes de Aragón;0;ZARAGOZA;Zaragoza;Senado;5;F.I.A.;FEDERACION DE LOS INDEPENDIENTES DE ARAGON;1
+898;PP;Partido Popular;0;ZARAGOZA;Zaragoza;Senado;6;PP;PARTIDO POPULAR;1
+899;VOX;Vox;0;ZARAGOZA;Zaragoza;Senado;7;VOX;VOX;1
+900;FE de las JONS;Falange Española de las JONS;0;ZARAGOZA;Zaragoza;Senado;8;FE de las JONS;FALANGE ESPAÑOLA DE LAS J.O.N.S.;0
+66;SDP;Senado de Progreso (Coalición);1;ÁLAVA;Álava;Senado;1;PSOE-EZAN IU-MS;SENADO DE PROGRESO / AURRERA DOAN SENATUA SDP;1
+67;EH BILDU-ERC;Euskal Herria Bildu - Esquerra Republicana de Catalunya;1;ÁLAVA;Álava;Senado;2;EH BILDU- ERC;EUSKAL HERRIA BILDU-ESQUERRA REPUBLICANA DE CATALUNYA;1
+68;EAJ-PNV;Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco;0;ÁLAVA;Álava;Senado;3;EAJ-PNV;EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO;1
+69;ESCAÑOS EN BLANCO;Escaños en Blanco para dejar Escaños Vacíos;0;ÁLAVA;Álava;Senado;4;ESCAÑOS EN BLANCO;ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS;1
+70;VOX;Vox;0;ÁLAVA;Álava;Senado;5;VOX;VOX;1
+71;PODEMOS;Podemos;0;ÁLAVA;Álava;Senado;6;PODEMOS;PODEMOS;1
+72;PCTE;Partido Comunista de los Trabajadores de España;0;ÁLAVA;Álava;Senado;7;PCTE/ELAK;PARTIDO COMUNISTA DE LOS TRABAJADORES DE EUSKADI/EUSKADIKO LANGILEEN ALDERDI KOMUNISTA;1
+73;PP;Partido Popular;0;ÁLAVA;Álava;Senado;8;PP;PARTIDO POPULAR;1
+74;MUNDO+JUSTO;Por un Mundo Más Justo;0;ÁLAVA;Álava;Senado;9;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+103;MUNDO+JUSTO;Por un Mundo Más Justo;0;ÁVILA;Ávila;Senado;1;MUNDO+JUSTO;POR UN MUNDO MAS JUSTO;1
+104;PODEMOS;Podemos;0;ÁVILA;Ávila;Senado;2;PODEMOS;PODEMOS;1
+105;PP;Partido Popular;0;ÁVILA;Ávila;Senado;3;PP;PARTIDO POPULAR;1
+106;P.D.S.J.E.;Partido Demócrata Social Jubilados Europeos;0;ÁVILA;Ávila;Senado;4;P.D.S.J.E.;PARTIDO DEMÓCRATA SOCIAL JUBILADOS EUROPEOS;1
+107;SDP;Senado de Progreso (Coalición);1;ÁVILA;Ávila;Senado;5;SDP (PSOE-IU-MS);SENADO DE PROGRESO;1
+108;VOX;Vox;0;ÁVILA;Ávila;Senado;6;VOX;VOX;1
