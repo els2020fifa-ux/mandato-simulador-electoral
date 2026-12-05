@@ -243,7 +243,7 @@ function NewGamePage() {
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
-                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />La selección identifica el partido de tu partida. Los datos históricos, líderes y representación se configurarán en una fase posterior.</p>
+                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />Se muestran formaciones estatales y las de ámbito territorial con presencia catalogada en el territorio elegido. Los datos históricos, líderes y representación se configurarán en una fase posterior.</p>
                 </div>
               )}
             </section>
