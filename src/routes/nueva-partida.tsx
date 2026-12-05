@@ -5,6 +5,7 @@ import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForD
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import { PartyLogoEditor, PartyMark, makeDefaultPartyLogo } from "../components/party-logo-editor";
 import { PartyIdentityCard } from "../components/party-identity-card";
+import { createCareer } from "../lib/game/career-engine";
 import {
   ArrowLeft,
   ArrowRight,
@@ -198,21 +199,34 @@ function NewGamePage() {
         return;
       }
     }
+    if (setup.startMode === "existing" && uses29NCatalog && !electionData) {
+      setError("Espera a que se carguen las candidaturas oficiales antes de iniciar la partida.");
+      return;
+    }
+    if (setup.startMode === "existing" && !availableParties.some((party) => party.id === setup.existingParty)) {
+      setError("Selecciona un partido disponible para esta elección y circunscripción.");
+      return;
+    }
 
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      const previous = raw ? (JSON.parse(raw) as GameSetup[]) : [];
-      const entries = Array.isArray(previous) ? previous : [];
       const setupToSave = setup.startMode === "create" && !setup.logoDataUrl
         ? { ...setup, logoDataUrl: makeDefaultPartyLogo(setup.acronym, "#1769aa") }
         : setup;
+      const rawCareers = window.localStorage.getItem("mandato-careers-v1");
+      const careers = rawCareers ? (JSON.parse(rawCareers) as ReturnType<typeof createCareer>[]) : [];
+      const career = createCareer(setupToSave);
+      window.localStorage.setItem("mandato-careers-v1", JSON.stringify([...careers, career]));
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const previous = raw ? (JSON.parse(raw) as GameSetup[]) : [];
+      const entries = Array.isArray(previous) ? previous : [];
       const next = [...entries, setupToSave];
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedCount(next.length);
       setSaved(true);
       setError("");
+      window.location.assign(`/partida?id=${encodeURIComponent(career.id)}`);
     } catch {
-      setError("No se ha podido guardar. Comprueba el espacio disponible en tu navegador.");
+      setError("No se ha podido crear la partida. Comprueba el espacio disponible en tu navegador.");
     }
   }
 
@@ -436,13 +450,13 @@ function NewGamePage() {
             {saved && (
               <div role="status" className="rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] p-5">
                 <div className="flex items-center gap-2 font-bold text-emerald-200"><Check size={18} /> Configuración guardada en este dispositivo</div>
-                <p className="mt-2 text-sm leading-6 text-slate-300">La configuración se ha almacenado en este navegador. La partida todavía no se puede jugar: el motor de simulación se desarrollará en la siguiente fase.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-300">La partida se ha creado y se abrirá en el centro de operaciones. El progreso se guarda en este navegador.</p>
               </div>
             )}
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-slate-500">Podrás crear más de una configuración. Guardadas aquí: {savedCount}</p>
               <button type="button" onClick={saveSetup} className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-300 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-200">
-                <Save size={16} /> Guardar configuración <ArrowRight size={16} />
+                <Save size={16} /> Comenzar carrera <ArrowRight size={16} />
               </button>
             </div>
           </div>
@@ -472,7 +486,7 @@ function NewGamePage() {
             </div>
             <div className="mt-7 rounded-xl border border-amber-300/15 bg-amber-300/[0.06] p-4">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-100"><CircleHelp size={15} /> ¿Qué se guarda?</div>
-              <p className="mt-2 text-xs leading-5 text-slate-400">Tu selección de partido, tipo de elección, escenario y año. Se conserva en este navegador.</p>
+              <p className="mt-2 text-xs leading-5 text-slate-400">Tu partido, fecha, indicadores, calendario y acontecimientos. Se conserva en este navegador.</p>
             </div>
             <p className="mt-5 text-[10px] leading-5 text-slate-600">Versión de desarrollo. Las reglas electorales, los datos de partidos y la simulación se incorporarán progresivamente.</p>
           </aside>
