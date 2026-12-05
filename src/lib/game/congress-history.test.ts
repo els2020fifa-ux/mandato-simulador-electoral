@@ -18,6 +18,7 @@ function fixture(): CongressHistoryData {
       nullVotes: 20,
       blankVotes: 10,
       turnout: 70,
+      voteReconciliationDelta: 0,
       candidacies: [
         { label: "PARTIDO POPULAR - PP", acronym: "PP", partyKey: "pp", votes: 400, voteShare: 58.8235, seats: 1 },
         { label: "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE", acronym: "PSOE", partyKey: "psoe", votes: 270, voteShare: 39.7059, seats: 0 },
@@ -36,6 +37,7 @@ function fixture(): CongressHistoryData {
         blankVotes: 520,
         turnout: 70,
         seats: 350,
+        voteReconciliationDelta: 0,
         candidacies: [
           { label: "PARTIDO POPULAR - PP", acronym: "PP", partyKey: "pp", votes: 20800, voteShare: 58.8235, seats: 200 },
           { label: "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE", acronym: "PSOE", partyKey: "psoe", votes: 14040, voteShare: 39.7059, seats: 150 },
@@ -56,6 +58,8 @@ function fixture(): CongressHistoryData {
       generatedAt: "2026-12-05T00:00:00Z",
       electionCount: 16,
       constituencyCount: 52,
+      reconciliationWarningCount: 0,
+      reconciliationWarnings: [],
       note: "Fixture de pruebas",
     },
     elections,
