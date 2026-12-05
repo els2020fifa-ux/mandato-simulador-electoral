@@ -1,4 +1,5 @@
 import { getPartyById } from "./party-catalog";
+import { resolveCampaignActivities, type CampaignActivity } from "./campaign-engine";
 
 export type CareerElectionType = "municipal" | "regional" | "general";
 export type CareerScenario = "current" | "alternate";
@@ -43,6 +44,7 @@ export interface CareerState {
   month: number;
   elections: CareerElection[];
   events: CareerEvent[];
+  campaignActivities?: CampaignActivity[];
   popularity: number;
   economy: number;
   treasury: number;
@@ -167,6 +169,12 @@ export function advanceCareerMonth(state: CareerState): CareerState {
     events: [{ id: `${state.id}-event-${month}`, date, ...event }, ...state.events].slice(0, 24),
     lastTurnSummary: `Avance de ${date.slice(0, 7)}: ${event.title.toLowerCase()}. Popularidad ${popularity}/100, economía ${economy}/100 y estabilidad ${governmentStability}/100.`,
   };
+  const campaign = resolveCampaignActivities(next.campaignActivities ?? [], date);
+  next = { ...next, campaignActivities: campaign.activities, popularity: clamp(next.popularity + campaign.popularityImpact) };
+  if (campaign.completed.length > 0) {
+    const names = campaign.completed.map((activity) => activity.title).join(", ");
+    next = { ...next, events: [{ id: `${state.id}-campaign-${month}`, date, title: "Actos de campaña celebrados", description: `${names}. La repercusión se incorpora a la popularidad.`, impact: `Impacto total: ${campaign.popularityImpact > 0 ? "+" : ""}${campaign.popularityImpact}.` }, ...next.events].slice(0, 24) };
+  }
   return resolveDueElections(next);
 }
 
