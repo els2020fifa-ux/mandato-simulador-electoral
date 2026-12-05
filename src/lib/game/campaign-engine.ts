@@ -1,5 +1,9 @@
 export type CampaignActivityType = "debate" | "rally" | "launch" | "visit" | "sectorial";
 
+export type DebateApproach = "data" | "proposals" | "contrast" | "dialogue";
+
+export interface DebateResult { approach: DebateApproach; candidateScore: number; rivalScore: number; winner: "candidate" | "rival" | "tie"; summary: string; }
+
 export interface CampaignActivity {
   id: string;
   type: CampaignActivityType;
@@ -44,7 +48,7 @@ export function scheduleCampaignActivity(
     territory: input.territory.trim(),
     status: "scheduled",
     cost: definition.cost,
-    popularityImpact: Math.round(definition.baseImpact + (input.quality - 3) * (input.type === "debate" ? 1.5 : 1)),
+    popularityImpact: input.type === "debate" ? 0 : Math.round(definition.baseImpact + (input.quality - 3)),
     description: definition.description,
   };
   return { activities: [...activities, activity], treasury: treasury - definition.cost };
@@ -55,11 +59,42 @@ export function resolveCampaignActivities(activities: CampaignActivity[], date: 
   popularityImpact: number;
   completed: CampaignActivity[];
 } {
-  const completed = activities.filter((activity) => activity.status === "scheduled" && activity.date <= date);
+  const completed = activities.filter((activity) => activity.status === "scheduled" && activity.type !== "debate" && activity.date <= date);
   const completedIds = new Set(completed.map((activity) => activity.id));
   return {
     activities: activities.map((activity) => completedIds.has(activity.id) ? { ...activity, status: "completed" } : activity),
     popularityImpact: completed.reduce((total, activity) => total + activity.popularityImpact, 0),
     completed,
+  };
+}
+
+export function resolveDebate(activities: CampaignActivity[], activityId: string, approach: DebateApproach): {
+  activities: CampaignActivity[];
+  result: DebateResult;
+  popularityImpact: number;
+} {
+  const activity = activities.find((item) => item.id === activityId);
+  if (!activity || activity.type !== "debate" || activity.status !== "scheduled") throw new Error("Este debate no está disponible.");
+  const strategyScores: Record<DebateApproach, number> = { data: 4, proposals: 5, contrast: 3, dialogue: 4 };
+  const seed = activity.id.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const rivalScore = 2 + (seed % 4);
+  const candidateScore = strategyScores[approach];
+  const winner = candidateScore > rivalScore ? "candidate" : candidateScore < rivalScore ? "rival" : "tie";
+  const popularityImpact = winner === "candidate" ? 3 : winner === "rival" ? -2 : 1;
+  const approachNames: Record<DebateApproach, string> = {
+    data: "datos y cifras", proposals: "propuestas concretas", contrast: "contraste con los rivales", dialogue: "diálogo y tono conciliador",
+  };
+  const summary = winner === "candidate"
+    ? `Tu candidatura se impone con una estrategia basada en ${approachNames[approach]} (${candidateScore}–${rivalScore}).`
+    : winner === "rival"
+      ? `El rival domina el debate. Tu estrategia de ${approachNames[approach]} no consigue imponerse (${candidateScore}–${rivalScore}).`
+      : `El debate termina en empate. Has apostado por ${approachNames[approach]} (${candidateScore}–${rivalScore}).`;
+  const result: DebateResult = { approach, candidateScore, rivalScore, winner, summary };
+  return {
+    activities: activities.map((item) => item.id === activityId
+      ? { ...item, status: "completed", popularityImpact, debateResult: result }
+      : item),
+    result,
+    popularityImpact,
   };
 }
