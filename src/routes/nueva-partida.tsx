@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
 import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, mapDistrictBetweenChambers, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
+import { PartyLogoEditor, PartyMark, makeDefaultPartyLogo } from "../components/party-logo-editor";
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,6 +29,7 @@ type GameSetup = {
   partyName: string;
   acronym: string;
   leader: string;
+  logoDataUrl: string;
   existingParty: string;
   territoryId: string;
   chamber: ElectionChamber;
@@ -64,6 +66,7 @@ const initialSetup: GameSetup = {
   partyName: "",
   acronym: "",
   leader: "",
+  logoDataUrl: "",
   existingParty: "pp",
   territoryId: "madrid",
   chamber: "congress",
@@ -194,7 +197,10 @@ function NewGamePage() {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       const previous = raw ? (JSON.parse(raw) as GameSetup[]) : [];
       const entries = Array.isArray(previous) ? previous : [];
-      const next = [...entries, setup];
+      const setupToSave = setup.startMode === "create" && !setup.logoDataUrl
+        ? { ...setup, logoDataUrl: makeDefaultPartyLogo(setup.acronym, "#1769aa") }
+        : setup;
+      const next = [...entries, setupToSave];
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedCount(next.length);
       setSaved(true);
@@ -304,6 +310,9 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Líder del partido</span>
                     <input value={setup.leader} onChange={(event) => update("leader", event.target.value)} maxLength={60} placeholder="Nombre del líder" className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-amber-300/60" />
                   </label>
+                  <div className="sm:col-span-2">
+                    <PartyLogoEditor acronym={setup.acronym || "PARTIDO"} initialColor="#1769aa" value={setup.logoDataUrl} onChange={(logoDataUrl) => update("logoDataUrl", logoDataUrl)} />
+                  </div>
                 </div>
               ) : (
                 <div className="mt-6">
@@ -316,6 +325,7 @@ function NewGamePage() {
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
+                  {selectedParty && <div className="mt-4 flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.025] p-3"><PartyMark acronym={selectedParty.acronym} color={selectedParty.color} /><div><div className="text-sm font-semibold text-slate-200">{selectedParty.name}</div><div className="text-xs text-slate-500">{selectedParty.acronym} · identificador visual provisional</div></div></div>}
                   {uses29NCatalog && electionDataLoading && <p className="mt-2 text-xs text-slate-400">Cargando las candidaturas por circunscripción y cámara…</p>}
                   {uses29NCatalog && electionDataError && <p role="alert" className="mt-2 text-xs text-rose-300">{electionDataError}</p>}
                   {uses29NCatalog && electionData && availableParties.length === 0 && <p className="mt-2 text-xs text-amber-200">No consta ninguna candidatura proclamada para esta circunscripción y cámara.</p>}
@@ -437,6 +447,7 @@ function NewGamePage() {
             <div className="mt-6 space-y-5">
               <div>
                 <div className="text-[10px] font-bold tracking-wider text-slate-500">LIDERAZGO</div>
+                <div className="mb-3 mt-2">{setup.startMode === "create" ? <PartyMark acronym={setup.acronym || "PARTIDO"} color="#1769aa" imageUrl={setup.logoDataUrl || makeDefaultPartyLogo(setup.acronym || "PARTIDO", "#1769aa")} /> : selectedParty ? <PartyMark acronym={selectedParty.acronym} color={selectedParty.color} /> : null}</div>
                 <div className="mt-1 text-sm font-semibold">{setup.startMode === "create" ? (setup.partyName || "Tu nuevo partido") : (selectedParty?.name ?? "Partido sin identificar")}</div>
                 <div className="mt-1 text-xs text-slate-500">{setup.startMode === "create" ? (setup.acronym ? `Siglas: ${setup.acronym}` : "Partido por definir") : (selectedParty?.acronym ?? "Partido existente")}</div>
               </div>
