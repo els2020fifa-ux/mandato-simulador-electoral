@@ -241,10 +241,20 @@ def main() -> None:
 
             candidate_vote_sum = sum(candidate["votes"] for candidate in candidates)
             if candidate_vote_sum + blank != valid:
-                raise SystemExit(
-                    f"{date} {name}: candidacy votes ({candidate_vote_sum}) + blank ({blank}) "
-                    f"does not equal valid votes ({valid})"
+                duplicate_rows: dict[str, int] = {}
+                for description, _values in rows_for_date:
+                    if description.startswith("Votos ("):
+                        duplicate_rows[description] = duplicate_rows.get(description, 0) + 1
+                repeated = {key: count for key, count in duplicate_rows.items() if count > 1}
+                print(
+                    f"RECONCILIATION DETAIL {date} {name}: candidates={candidate_vote_sum}, "
+                    f"blank={blank}, valid={valid}, delta={candidate_vote_sum + blank - valid}, "
+                    f"repeatedLabels={repeated}"
                 )
+                print("CANDIDACY VOTES: " + "; ".join(
+                    f"{candidate['acronym']}={candidate['votes']}" for candidate in candidates
+                ))
+                raise SystemExit("Official workbook candidate votes do not reconcile with valid votes")
             province_rows.append({
                 "name": name,
                 "electors": electors,
