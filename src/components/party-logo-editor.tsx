@@ -59,7 +59,7 @@ const officialLogoFiles: Record<string, string> = {
 };
 
 export function getPartyLogoUrl(acronym: string) {
-  const key = acronym.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  const key = acronym.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
   const file = officialLogoFiles[key];
   return file ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}` : undefined;
 }
@@ -81,6 +81,8 @@ export function PartyLogoEditor({ acronym, initialColor, value, onChange }: Part
   const [shape, setShape] = useState("shield");
   const [symbol, setSymbol] = useState("star");
   const [importedImage, setImportedImage] = useState(false);
+  const [fit, setFit] = useState<"contain" | "cover">("contain");
+  const [zoom, setZoom] = useState(100);
   const generated = makeLogo(acronym, color, symbol, shape);
   const preview = importedImage && value ? value : generated;
 
@@ -113,7 +115,7 @@ export function PartyLogoEditor({ acronym, initialColor, value, onChange }: Part
     <div className="mt-5 rounded-xl border border-white/10 bg-[#0a1019] p-4">
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex size-24 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-[#101722] p-2">
-          <img src={preview} alt="Vista previa del logotipo del partido" className="h-full w-full object-contain" />
+          <img src={preview} alt="Vista previa del logotipo del partido" className="h-full w-full" style={{ objectFit: importedImage ? fit : "contain", transform: importedImage ? `scale(${zoom / 100})` : undefined }} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-bold text-white">Identidad visual del partido</div>
@@ -123,6 +125,14 @@ export function PartyLogoEditor({ acronym, initialColor, value, onChange }: Part
             <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(event) => handleUpload(event.target.files?.[0])} />
           </label>
           {importedImage && <button type="button" onClick={() => updateDesign()} className="ml-2 text-xs text-slate-400 underline">Volver al creador</button>}
+          {importedImage && <div className="mt-3 flex flex-wrap items-center gap-3">
+            <label className="text-[11px] text-slate-400">Encuadre
+              <select value={fit} onChange={(event) => setFit(event.target.value as "contain" | "cover")} className="ml-2 rounded border border-white/10 bg-[#101722] px-2 py-1 text-xs text-white"><option value="contain">Completo</option><option value="cover">Rellenar</option></select>
+            </label>
+            <label className="text-[11px] text-slate-400">Zoom
+              <input type="range" min="80" max="140" step="5" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} className="ml-2 w-24 align-middle" />
+            </label>
+          </div>}
         </div>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
