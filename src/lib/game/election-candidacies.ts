@@ -207,6 +207,9 @@ export function parseGeneralElection2026Csv(
 
   const rows = parseCsv(candidaciesCsv);
   const candidacies: ElectionCandidacy[] = [];
+  const correctedNavarraEhBildu = [...partyMap.values()].find(
+    (party) => normalize(party.acronym) === "eh bildu",
+  );
   for (const row of rows) {
     if (!isProclaimed(value(row, "proclamada", "esta_proclamada", "proclamado"))) continue;
     const chamber = parseChamber(value(row, "camara", "cámara"));
@@ -219,17 +222,29 @@ export function parseGeneralElection2026Csv(
       value(row, "junta", "junta_electoral", "junta_electoral_provincial");
     const districtId = resolveDistrictId(districtName, chamber);
     if (!districtId) continue;
+    const sourceBallotAcronym = value(row, "siglas_boe", "siglas", "acronimo");
+    const isCorrectedNavarraCongressLabel =
+      chamber === "congress" &&
+      districtId === "navarra" &&
+      normalize(sourceBallotAcronym).includes("eh bildu") &&
+      normalize(sourceBallotAcronym).includes("erc") &&
+      Boolean(correctedNavarraEhBildu);
+    const resolvedParty = isCorrectedNavarraCongressLabel ? correctedNavarraEhBildu! : party;
     const orderRaw = value(row, "orden_boe", "orden", "numero_orden", "numero");
     const order = Number.parseInt(orderRaw, 10);
     candidacies.push({
       id: value(row, "id", "candidatura_id") || `${chamber}-${districtId}-${sourcePartyId}`,
       sourcePartyId,
-      partyId: party.id,
+      partyId: resolvedParty.id,
       chamber,
       districtId,
       districtName,
-      ballotName: value(row, "denominacion_boe", "nombre_candidatura", "nombre", "denominacion") || party.name,
-      ballotAcronym: value(row, "siglas_boe", "siglas", "acronimo") || party.acronym,
+      ballotName: isCorrectedNavarraCongressLabel
+        ? resolvedParty.name
+        : value(row, "denominacion_boe", "nombre_candidatura", "nombre", "denominacion") || party.name,
+      ballotAcronym: isCorrectedNavarraCongressLabel
+        ? resolvedParty.acronym
+        : sourceBallotAcronym || party.acronym,
       ballotOrder: Number.isFinite(order) ? order : null,
     });
   }
