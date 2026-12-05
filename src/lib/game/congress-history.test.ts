@@ -55,7 +55,6 @@ function fixture(): CongressHistoryData {
       workbook: "Elecciones-Congreso.xlsx",
       workbookSha256: "a".repeat(64),
       distributionLastUpdated: "2024-01-01",
-      generatedAt: "2026-12-05T00:00:00Z",
       electionCount: 16,
       constituencyCount: 52,
       reconciliationWarningCount: 0,
