@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, Clock3, Landmark, Megaphone, Play, TrendingUp } from "lucide-react";
 import { getPartyById } from "../lib/game/party-catalog";
+import { CampaignPlanner } from "../components/campaign-planner";
 import {
   advanceCareerMonth,
   callEarlyElection,
@@ -125,6 +126,8 @@ function CareerPage() {
           </div>
           <p className="mt-4 text-xs leading-5 text-slate-500">El tiempo avanza por meses. Las convocatorias anticipadas se celebran tras un periodo de campaña de 60 días.</p>
         </section>
+
+        <CampaignPlanner career={career} onUpdate={commit} />
 
         <section className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Metric label="POPULARIDAD" value={career.popularity} detail="Apoyo estimado a tu formación" />
