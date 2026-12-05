@@ -125,6 +125,7 @@ export function createCareer(setup: CareerSetup, id = `career-${Date.now().toStr
       status: "scheduled",
       reason: "initial",
     }],
+    campaignActivities: [],
     events: [{
       id: `${id}-event-start`,
       date: isoDate(start),
@@ -221,7 +222,7 @@ function resolveDueElections(state: CareerState): CareerState {
     const random = randomFor(`${state.id}:result:${election.id}`);
     const playerPartyId = state.setup.startMode === "create" ? (state.setup.acronym.trim() || state.name) : (state.setup.existingParty || state.name);
     const campaign = (state.campaignActivities ?? []).filter((activity) => activity.status === "completed" && activity.date <= election.date);
-    const campaignQuality = campaign.length === 0 ? 0 : campaign.reduce((sum, activity) => sum + activity.quality, 0) / campaign.length;
+    const campaignQuality = campaign.length === 0 ? 3 : campaign.reduce((sum, activity) => sum + activity.quality, 0) / campaign.length;
     const playerStrength = Math.max(8, 24 + (state.popularity - 50) * 0.42 + (state.economy - 50) * 0.12 + (state.governmentStability - 50) * 0.06 + (campaignQuality - 3) * 1.4);
     const rivalStrengths = [22 + random() * 12, 16 + random() * 10, 9 + random() * 8];
     const strengths = [playerStrength, ...rivalStrengths];
