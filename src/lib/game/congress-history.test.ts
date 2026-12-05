@@ -106,7 +106,7 @@ describe("historical Congress data", () => {
       totals[candidate.partyKey] = (totals[candidate.partyKey] ?? 0) + candidate.seats;
       return totals;
     }, {});
-    expect(seats).toMatchObject({ pp: 137, psoe: 121, vox: 33, sumar: 31 });
+    expect(seats).toMatchObject({ pp: 137, psoe: 121, vox: 33, "coalition:sumar-2023": 31 });
     expect(officialData.elections["2026-11-29"]).toBeUndefined();
   });
 
