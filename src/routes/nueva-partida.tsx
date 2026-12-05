@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
-import { PARTY_CATALOG, getPartyById } from "../lib/game/party-catalog";
+import { getPartiesForTerritory, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
   ArrowRight,
@@ -99,7 +99,16 @@ function NewGamePage() {
   }, []);
 
   function update<K extends keyof GameSetup>(key: K, value: GameSetup[K]) {
-    setSetup((current) => ({ ...current, [key]: value }));
+    setSetup((current) => {
+      const next = { ...current, [key]: value };
+      if (key === "territoryId") {
+        const available = getPartiesForTerritory(String(value));
+        if (!available.some((party) => party.id === next.existingParty)) {
+          next.existingParty = available[0]?.id ?? next.existingParty;
+        }
+      }
+      return next;
+    });
     setSaved(false);
     setError("");
   }
@@ -128,6 +137,7 @@ function NewGamePage() {
 
   const selectedElection = electionOptions.find((option) => option.id === setup.electionType);
   const selectedParty = getPartyById(setup.existingParty);
+  const availableParties = getPartiesForTerritory(setup.territoryId);
   const territoryOptions = setup.electionType === "general"
     ? GENERAL_ELECTION_DISTRICTS
     : setup.electionType === "regional"
@@ -228,7 +238,7 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
                       <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
-                        {PARTY_CATALOG.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym})</option>)}
+                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym})</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
