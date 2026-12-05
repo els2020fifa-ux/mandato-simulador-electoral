@@ -43,7 +43,7 @@ La capa TypeScript está en `src/lib/game/congress-history.ts` y exige un conjun
 
 Se conservan nombre y siglas originales de cada candidatura. El campo `partyKey` permite agrupar algunas variantes de siglas expresamente equivalentes para comparar la trayectoria de una formación. No es una identidad oficial publicada por el Ministerio y no debe usarse para fusionar automáticamente coaliciones con sus partidos integrantes.
 
-Si una formación cambia de marca, se divide, se integra en una coalición o presenta candidaturas distintas por territorio, se conserva la denominación de papeleta. Las equivalencias deben ser conservadoras y revisables.
+Si una formación cambia de marca, se divide, se integra en una coalición o presenta candidaturas distintas por territorio, se conserva la denominación de papeleta. Las equivalencias deben ser conservadoras y revisables. Para las Generales de 2023, las candidaturas territoriales del PSOE (incluido PSC) se agrupan bajo PSOE. Las candidaturas presentadas dentro de la coalición Sumar se agrupan bajo la clave contextual `coalition:sumar-2023`; no se atribuyen automáticamente al partido Compromís, Comuns u otras organizaciones integrantes. Así, los 31 escaños de esa coalición no se confunden con los resultados individuales de sus miembros.
 
 ## Gobiernos y legislaturas
 
