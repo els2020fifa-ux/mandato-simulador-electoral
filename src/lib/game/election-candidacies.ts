@@ -183,6 +183,7 @@ export function parseGeneralElection2026Csv(
 ): GeneralElection2026Data {
   const partyRows = parseCsv(partiesCsv);
   const partyMap = new Map<string, PartyCatalogEntry>();
+  const partyLookup = new Map<string, PartyCatalogEntry>();
 
   for (const row of partyRows) {
     const sourceId = value(row, "id", "partido_id");
@@ -191,7 +192,7 @@ export function parseGeneralElection2026Csv(
     if (!sourceId || !name) continue;
     const coalitionRaw = value(row, "es_coalicion", "coalicion");
     const coalition = parseBoolean(coalitionRaw) || normalize(coalitionRaw) === "coalicion";
-    partyMap.set(sourceId, {
+    const party: PartyCatalogEntry = {
       id: `ge2026-${sourceId}`,
       name,
       acronym: acronym || name,
@@ -200,7 +201,10 @@ export function parseGeneralElection2026Csv(
       color: colorForParty(acronym, name),
       territories: ["ES"],
       description: "Formación normalizada de la base de candidaturas proclamadas del 29N de 2026.",
-    });
+    };
+    partyMap.set(sourceId, party);
+    partyLookup.set(normalize(acronym), party);
+    partyLookup.set(normalize(name), party);
   }
 
   const rows = parseCsv(candidaciesCsv);
@@ -213,8 +217,14 @@ export function parseGeneralElection2026Csv(
     const chamber = parseChamber(value(row, "camara", "cámara"));
     if (!chamber) continue;
     const sourcePartyId = value(row, "partido_id", "id_partido");
-    const party = partyMap.get(sourcePartyId);
+    const sourcePartyAcronym = value(row, "partido_siglas", "siglas_normalizadas", "partido_acronimo");
+    const sourcePartyName = value(row, "partido_nombre", "nombre_canonico");
+    const party =
+      partyMap.get(sourcePartyId) ??
+      partyLookup.get(normalize(sourcePartyAcronym)) ??
+      partyLookup.get(normalize(sourcePartyName));
     if (!party) continue;
+    const sourcePartyReference = sourcePartyId || party.id.replace(/^ge2026-/, "");
     const districtName =
       value(row, "circunscripcion", "circunscripción", "distrito", "isla") ||
       value(row, "junta", "junta_electoral", "junta_electoral_provincial");
@@ -232,14 +242,14 @@ export function parseGeneralElection2026Csv(
     const order = Number.parseInt(orderRaw, 10);
     candidacies.push({
       id: value(row, "id", "candidatura_id") || `${chamber}-${districtId}-${sourcePartyId}`,
-      sourcePartyId,
+      sourcePartyId: sourcePartyReference,
       partyId: resolvedParty.id,
       chamber,
       districtId,
       districtName,
       ballotName: isCorrectedNavarraCongressLabel
         ? resolvedParty.name
-        : value(row, "denominacion_boe", "nombre_candidatura", "nombre", "denominacion") || party.name,
+        : value(row, "nombre_boe", "denominacion_boe", "nombre_candidatura", "nombre", "denominacion") || party.name,
       ballotAcronym: isCorrectedNavarraCongressLabel
         ? resolvedParty.acronym
         : sourceBallotAcronym || party.acronym,
