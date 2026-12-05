@@ -38,9 +38,23 @@ Atribución de los datos: Mayordomo Hernández, S. (2026), *Candidaturas proclam
 - Los nombres y siglas se muestran con la denominación canónica de la tabla normalizada. La normalización agrupa variantes que aparecen en los BOE provinciales y es una capa interpretativa del dataset, no una identidad jurídica universal entre organizaciones.
 - Los campos «C» y «S» indican número de listas proclamadas registradas para Congreso y Senado, respectivamente. No son votos, porcentajes ni escaños.
 
-### Límite territorial pendiente
+### Matriz por circunscripción y cámara
 
-La lista disponible en Nueva partida es el repertorio nacional normalizado, no una validación de la papeleta de cada provincia. Además, la corrección BOE-A-2026-23383 cambia la candidatura de Congreso de Navarra que figuraba como EH Bildu-ERC para que conste como EH Bildu; Mandato aplica ese cambio y excluye la candidatura de Senado de Eguzkilore en Navarra, que EFE identifica entre las no proclamadas. El dataset dispone de candidaturas por junta y cámara, pero Mandato todavía no ha incorporado ese cruce provincia-partido al selector. Por tanto, el usuario puede ver una candidatura que no concurrió en la provincia seleccionada. No debe calcularse ni simularse su presencia local hasta conectar la tabla de candidaturas por circunscripción.
+La pantalla Nueva partida carga ahora las tablas CSV de candidaturas y partidos de la base publicada bajo CC BY 4.0, filtra las filas proclamadas y enlaza cada lista con su formación normalizada. La matriz conserva:
+
+- Identificador de la candidatura y de la formación de origen.
+- Cámara (Congreso o Senado).
+- Circunscripción de la lista.
+- Denominación y siglas tal como aparecen en la papeleta.
+- Orden de publicación de la candidatura.
+
+El selector de Congreso utiliza las 52 circunscripciones provinciales y de ciudades autónomas. El selector del Senado utiliza 60 circunscripciones: 47 provincias peninsulares, 11 circunscripciones insulares y Ceuta y Melilla. Mallorca, Menorca, Ibiza y Formentera aparecen por separado; también Gran Canaria, Lanzarote, Fuerteventura, Tenerife, La Palma, La Gomera y El Hierro.
+
+La aplicación filtra por circunscripción y cámara, y presenta las denominaciones de papeleta de esa lista, no una oferta nacional genérica. La matriz se descarga de la fuente y se guarda en caché en el navegador para siguientes visitas. Si la descarga o el formato fallan, la interfaz informa del error y no sustituye los datos por una lista aproximada.
+
+La fuente de datos se publica como CSV y SQLite en el sitio de Política Comparada. La base describe 920 candidaturas (555 al Congreso y 365 al Senado), de las cuales 888 aparecen marcadas como proclamadas. La normalización de formaciones sigue siendo interpretativa; por eso se conservan tanto el identificador de la formación como la denominación oficial de cada candidatura.
+
+La corrección BOE-A-2026-23383 cambia la candidatura de Congreso de Navarra que figuraba como EH Bildu-ERC para que conste como EH Bildu; la candidatura de Senado se conserva con su propia denominación. La matriz descargada se basa en la publicación BOE-A-2026-23103 y no sustituye la revisión de correcciones posteriores; el dataset de origen advierte expresamente que no incorpora correcciones posteriores de las juntas electorales.
 
 La próxima ampliación de esta fase debe importar la relación exacta entre formación, junta electoral, circunscripción y cámara, respetando las dos correcciones del BOE. Esto permitirá que el selector filtre la oferta provincial y no únicamente la oferta nacional.
 
