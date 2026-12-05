@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { SENATE_CIRCUMSCRIPTIONS } from "./spain-data";
@@ -26,6 +28,19 @@ const candidaciesCsv = [
 ].join("\n");
 
 describe("29N 2026 constituency and chamber matrix", () => {
+  it("imports the complete published 29N snapshot into all 52 Congress and 60 Senate districts", () => {
+    const data = parseGeneralElection2026Csv(
+      readFileSync(resolve(process.cwd(), "public/data/candidaturas_29n_2026.csv"), "utf8"),
+      readFileSync(resolve(process.cwd(), "public/data/partidos_29n_2026.csv"), "utf8"),
+      { expectedCount: 888 },
+    );
+    expect(data.candidacies).toHaveLength(888);
+    expect(new Set(data.candidacies.filter((item) => item.chamber === "congress").map((item) => item.districtId))).toHaveLength(52);
+    expect(new Set(data.candidacies.filter((item) => item.chamber === "senate").map((item) => item.districtId))).toHaveLength(60);
+    const navarra = getCandidaciesForDistrict(data, "navarra", "congress");
+    expect(navarra.some((item) => item.ballotAcronym === "EH BILDU" && item.ballotName === "EUSKAL HERRIA BILDU")).toBe(true);
+  });
+
   it("models 60 Senate constituencies, including the separate Formentera district", () => {
     expect(SENATE_CIRCUMSCRIPTIONS).toHaveLength(60);
     expect(new Set(SENATE_CIRCUMSCRIPTIONS.map((item) => item.id)).size).toBe(60);
