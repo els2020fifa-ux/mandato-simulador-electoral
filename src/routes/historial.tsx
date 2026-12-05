@@ -36,6 +36,9 @@ const numberFormat = new Intl.NumberFormat("es-ES");
 const percentFormat = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function visualForParty(partyKey: string, acronym: string) {
+  if (partyKey === "coalition:sumar-2023") {
+    return { id: "sumar", color: "#e85a9b", acronym: "SUMAR 2023", name: "Coalición Sumar (2023)" };
+  }
   const catalogs = [...PARTY_CATALOG, ...GENERAL_ELECTION_2026_CATALOG];
   const known = catalogs.find((party) => party.id === partyKey || party.acronym.toUpperCase() === acronym.toUpperCase());
   return {
