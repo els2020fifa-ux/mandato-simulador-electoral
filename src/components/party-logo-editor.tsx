@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type PartyLogoEditorProps = {
   acronym: string;
@@ -90,6 +90,9 @@ export function PartyLogoEditor({ acronym, initialColor, value, onChange }: Part
   const [fit, setFit] = useState<"contain" | "cover">("contain");
   const [zoom, setZoom] = useState(100);
   const generated = makeLogo(acronym, color, symbol, shape);
+  useEffect(() => {
+    if (!importedImage) onChange(generated);
+  }, [generated, importedImage, onChange]);
   const preview = importedImage && value ? value : generated;
 
   function updateDesign(nextColor = color, nextSymbol = symbol, nextShape = shape) {
