@@ -60,6 +60,9 @@ describe("Political party catalog", () => {
   it("looks up parties and includes state-wide formations in every territory", () => {
     expect(getPartyById("pp")?.acronym).toBe("PP");
     expect(getPartiesForTerritory("AN").some((party) => party.id === "psoe")).toBe(true);
+    expect(getPartiesForTerritory("AN").some((party) => party.id === "adelante-andalucia")).toBe(true);
+    expect(getPartiesForTerritory("sevilla").some((party) => party.id === "adelante-andalucia")).toBe(true);
+    expect(getPartiesForTerritory("leon").some((party) => party.id === "uyl")).toBe(true);
     expect(getPartiesForTerritory("AN").some((party) => party.id === "pnv")).toBe(false);
   });
 });
