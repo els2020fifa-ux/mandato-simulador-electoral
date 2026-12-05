@@ -181,6 +181,7 @@ function colorForParty(acronym: string, name: string): string {
 export function parseGeneralElection2026Csv(
   candidaciesCsv: string,
   partiesCsv: string,
+  options: { expectedCount?: number } = {},
 ): GeneralElection2026Data {
   const partyRows = parseCsv(partiesCsv);
   const partyMap = new Map<string, PartyCatalogEntry>();
@@ -190,7 +191,8 @@ export function parseGeneralElection2026Csv(
     const acronym = value(row, "siglas_normalizadas", "siglas", "acronimo");
     const name = value(row, "nombre_canonico", "nombre", "denominacion");
     if (!sourceId || !name) continue;
-    const coalition = parseBoolean(value(row, "es_coalicion", "coalicion"));
+    const coalitionRaw = value(row, "es_coalicion", "coalicion");
+    const coalition = parseBoolean(coalitionRaw) || normalize(coalitionRaw) === "coalicion";
     partyMap.set(sourceId, {
       id: `ge2026-${sourceId}`,
       name,
@@ -232,6 +234,12 @@ export function parseGeneralElection2026Csv(
     });
   }
 
+  if (options.expectedCount !== undefined && candidacies.length !== options.expectedCount) {
+    throw new Error(
+      `La matriz se ha importado incompleta (${candidacies.length}/${options.expectedCount} candidaturas proclamadas). Se ha cancelado la carga para no mostrar una papeleta parcial.`,
+    );
+  }
+
   return {
     parties: [...partyMap.values()],
     candidacies,
@@ -262,10 +270,7 @@ export async function loadGeneralElection2026Data(): Promise<GeneralElection2026
     candidaciesResponse.text(),
     partiesResponse.text(),
   ]);
-  const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
-  if (data.candidacies.length === 0) {
-    throw new Error("La fuente respondió, pero no se reconoció su estructura de candidaturas. No se usará una lista aproximada.");
-  }
+  const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv, { expectedCount: 888 });
   try {
     window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
   } catch {
