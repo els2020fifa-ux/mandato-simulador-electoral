@@ -283,6 +283,7 @@ function ElectionHistoryPage() {
               <div className="font-semibold text-slate-200">Fuente y metodología</div>
               <p className="mt-2">Origen de los datos: Ministerio del Interior · Licencia CC BY 4.0 · {data.meta.electionCount} elecciones · {data.meta.constituencyCount} circunscripciones · 1977–2023.</p>
               <p>Los porcentajes se calculan sobre votos válidos, incluidos los votos en blanco y excluidos los nulos. Los votos de candidaturas incluyen el voto CERA; no se suma de nuevo.</p>
+              {data.meta.reconciliationWarningCount > 0 && <p className="mt-2 text-amber-200">El fichero de origen contiene {data.meta.reconciliationWarningCount} diferencias pequeñas entre votos de candidaturas, blancos y votos válidos. Mandato las conserva y documenta; no ajusta cifras para hacerlas cuadrar.</p>}
               <p className="mt-2">Los resultados históricos terminan en 2023 porque esa es la cobertura del fichero oficial consultado. La convocatoria del 29N de 2026 del proyecto se mantiene como conjunto separado y no se presenta como parte de esta serie histórica.</p>
               <a className="mt-2 inline-block text-amber-200 underline underline-offset-4" href={data.meta.sourceUrl} target="_blank" rel="noreferrer">Consultar fichero oficial del Ministerio del Interior</a>
             </footer>
