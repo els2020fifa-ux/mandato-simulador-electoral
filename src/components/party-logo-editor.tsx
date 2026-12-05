@@ -32,7 +32,11 @@ function makeLogo(acronym: string, color: string, symbol: string, shape: string)
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-export function makeDefaultPartyLogo(acronym: string, color: string) {\n  return makeLogo(acronym, color, "star", "shield");\n}\n\nconst officialLogoFiles: Record<string, string> = {
+export function makeDefaultPartyLogo(acronym: string, color: string) {
+  return makeLogo(acronym, color, "star", "shield");
+}
+
+const officialLogoFiles: Record<string, string> = {
   pp: "Logo del PP (2022).svg",
   psoe: "Logotipo del PSOE.svg",
   vox: "VOX logo.svg",
