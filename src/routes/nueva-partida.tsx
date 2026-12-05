@@ -248,12 +248,12 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
                       <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
-                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · C: ${party.congressLists ?? 0} / S: ${party.senateLists ?? 0}` : ""}</option>)}
+                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · ${party.hasCongressCandidacy && party.hasSenateCandidacy ? "Congreso + Senado" : party.hasCongressCandidacy ? "Congreso" : "Solo Senado"}` : ""}</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
-                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "Catálogo de 59 formaciones con al menos una lista proclamada para las Generales del 29N de 2026. Las coaliciones aparecen como candidaturas propias. C y S indican listas proclamadas al Congreso y al Senado; la disponibilidad exacta por provincia se incorporará en el módulo de papeletas." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
+                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "Catálogo nacional de candidaturas proclamadas para las Generales del 29N de 2026. Las coaliciones aparecen como opciones propias y se indica la cámara en la que concurrieron. La disponibilidad exacta por provincia se incorporará en el módulo de papeletas." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
                 </div>
               )}
             </section>
