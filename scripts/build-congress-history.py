@@ -234,7 +234,7 @@ def main() -> None:
                 aggregate = national_votes.setdefault(label, {
                     "label": label,
                     "acronym": candidate_acronym,
-                    "partyKey": party_key(candidate_acronym),
+                    "partyKey": party_key(candidate_acronym, date, label),
                     "votes": 0,
                     "seats": 0,
                 })
