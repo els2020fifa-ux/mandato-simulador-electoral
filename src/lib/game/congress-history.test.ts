@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest";
+import {
+  getPartyHistory,
+  getPartyOptions,
+  isCongressHistoryData,
+  type CongressHistoryData,
+} from "./congress-history";
+
+function fixture(): CongressHistoryData {
+  const elections: CongressHistoryData["elections"] = {};
+  for (let index = 0; index < 16; index += 1) {
+    const date = `${1977 + index}-06-15`;
+    const province = (name: string) => ({
+      name,
+      electors: 1000,
+      voters: 700,
+      validVotes: 680,
+      nullVotes: 20,
+      blankVotes: 10,
+      turnout: 70,
+      candidacies: [
+        { label: "PARTIDO POPULAR - PP", acronym: "PP", partyKey: "pp", votes: 400, voteShare: 58.8235, seats: 1 },
+        { label: "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE", acronym: "PSOE", partyKey: "psoe", votes: 270, voteShare: 39.7059, seats: 0 },
+      ],
+    });
+    const provinces = Array.from({ length: 52 }, (_, provinceIndex) => province(`Provincia ${provinceIndex + 1}`));
+    elections[date] = {
+      date,
+      label: date,
+      year: 1977 + index,
+      national: {
+        electors: 52000,
+        voters: 36400,
+        validVotes: 35360,
+        nullVotes: 1040,
+        blankVotes: 520,
+        turnout: 70,
+        seats: 350,
+        candidacies: [
+          { label: "PARTIDO POPULAR - PP", acronym: "PP", partyKey: "pp", votes: 20800, voteShare: 58.8235, seats: 200 },
+          { label: "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE", acronym: "PSOE", partyKey: "psoe", votes: 14040, voteShare: 39.7059, seats: 150 },
+        ],
+      },
+      provinces,
+    };
+  }
+  return {
+    meta: {
+      source: "Ministerio del Interior",
+      sourceUrl: "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Congreso.xlsx",
+      license: "CC BY 4.0",
+      attribution: "Origen de los datos: Ministerio del Interior",
+      workbook: "Elecciones-Congreso.xlsx",
+      workbookSha256: "a".repeat(64),
+      distributionLastUpdated: "2024-01-01",
+      generatedAt: "2026-12-05T00:00:00Z",
+      electionCount: 16,
+      constituencyCount: 52,
+      note: "Fixture de pruebas",
+    },
+    elections,
+  };
+}
+
+describe("historical Congress data", () => {
+  it("accepts only a complete 16-election, 52-constituency dataset", () => {
+    const data = fixture();
+    expect(isCongressHistoryData(data)).toBe(true);
+    const incomplete = { ...data, meta: { ...data.meta, electionCount: 15 } };
+    expect(isCongressHistoryData(incomplete)).toBe(false);
+  });
+
+  it("builds party history with zeroes for elections not contested", () => {
+    const data = fixture();
+    const history = getPartyHistory(data, "pp");
+    expect(history).toHaveLength(16);
+    expect(history[0]).toMatchObject({ votes: 20800, seats: 200, voteShare: 58.8235 });
+    expect(getPartyHistory(data, "not-present")[0]).toMatchObject({ votes: 0, seats: 0, voteShare: 0 });
+  });
+
+  it("can calculate a party's history in one province", () => {
+    const history = getPartyHistory(fixture(), "pp", "Provincia 1");
+    expect(history[0]).toMatchObject({ votes: 400, seats: 1 });
+  });
+
+  it("returns stable party options without merging distinct ballot labels", () => {
+    const options = getPartyOptions(fixture());
+    expect(options.map((option) => option.key)).toEqual(["pp", "psoe"]);
+  });
+});
