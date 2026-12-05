@@ -311,6 +311,25 @@ export function getPartiesForDistrict(
   return result;
 }
 
+
+export function mapDistrictBetweenChambers(
+  districtId: string,
+  nextChamber: ElectionChamber,
+): string {
+  if (nextChamber === "senate") {
+    const provinceToIsland: Record<string, string> = {
+      "illes-balears": "mallorca",
+      "las-palmas": "gran-canaria",
+      "santa-cruz-tenerife": "tenerife",
+    };
+    return provinceToIsland[districtId] ??
+      (SENATE_CIRCUMSCRIPTIONS.some((item) => item.id === districtId) ? districtId : "madrid");
+  }
+
+  const senateDistrict = SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === districtId);
+  return senateDistrict?.provinceId ?? districtId;
+}
+
 export function getDistrictOptionsForChamber(chamber: ElectionChamber) {
   return chamber === "congress"
     ? GENERAL_ELECTION_DISTRICTS
