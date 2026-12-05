@@ -1,3 +1,5 @@
+import { getPartyById } from "./party-catalog";
+
 export type CareerElectionType = "municipal" | "regional" | "general";
 export type CareerScenario = "current" | "alternate";
 export type CareerElectionStatus = "scheduled" | "called" | "completed";
@@ -83,7 +85,7 @@ function randomFor(seed: string): () => number {
 function partyName(setup: CareerSetup): string {
   return setup.startMode === "create"
     ? setup.partyName.trim()
-    : setup.existingParty.toUpperCase();
+    : getPartyById(setup.existingParty)?.name ?? setup.existingParty;
 }
 
 function firstElectionDate(start: Date): Date {
