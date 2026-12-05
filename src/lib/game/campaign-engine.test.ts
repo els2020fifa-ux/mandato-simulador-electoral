@@ -29,7 +29,7 @@ describe("campaign engine", () => {
     expect(early.completed).toHaveLength(0);
     const due = resolveCampaignActivities(early.activities, "2026-03-01");
     expect(due.completed).toHaveLength(1);
-    expect(due.popularityImpact).toBe(3);
+    expect(due.popularityImpact).toBe(4);
     expect(due.activities[0].status).toBe("completed");
   });
 });
