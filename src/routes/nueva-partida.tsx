@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
+import { PARTY_CATALOG, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
   ArrowRight,
@@ -26,6 +28,7 @@ type GameSetup = {
   acronym: string;
   leader: string;
   existingParty: string;
+  territoryId: string;
   startYear: string;
 };
 
@@ -52,21 +55,6 @@ const electionOptions = [
   },
 ];
 
-const existingParties = [
-  "Partido Popular (PP)",
-  "Partido Socialista Obrero Español (PSOE)",
-  "Vox",
-  "Sumar",
-  "Podemos",
-  "Esquerra Republicana de Catalunya (ERC)",
-  "Junts per Catalunya",
-  "Partido Nacionalista Vasco (PNV)",
-  "EH Bildu",
-  "Bloque Nacionalista Galego (BNG)",
-  "Coalición Canaria (CC)",
-  "Otro partido",
-];
-
 const initialSetup: GameSetup = {
   startMode: "create",
   electionType: "general",
@@ -74,7 +62,8 @@ const initialSetup: GameSetup = {
   partyName: "",
   acronym: "",
   leader: "",
-  existingParty: existingParties[0],
+  existingParty: "pp",
+  territoryId: "madrid",
   startYear: "2026",
 };
 
@@ -138,6 +127,13 @@ function NewGamePage() {
   }
 
   const selectedElection = electionOptions.find((option) => option.id === setup.electionType);
+  const selectedParty = getPartyById(setup.existingParty);
+  const territoryOptions = setup.electionType === "general"
+    ? GENERAL_ELECTION_DISTRICTS
+    : setup.electionType === "regional"
+      ? AUTONOMOUS_COMMUNITIES.map((community) => ({ id: community.id, name: community.name }))
+      : PROVINCIAL_CAPITALS.map((capital) => ({ id: capital.id, name: capital.name, provinceName: capital.provinceName }));
+  const selectedTerritory = territoryOptions.find((territory) => territory.id === setup.territoryId);
 
   return (
     <main className="min-h-screen bg-[#080b12] text-slate-100">
@@ -232,7 +228,7 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
                       <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
-                        {existingParties.map((party) => <option key={party}>{party}</option>)}
+                        {PARTY_CATALOG.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym})</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
@@ -251,7 +247,10 @@ function NewGamePage() {
                   const Icon = option.icon;
                   const active = setup.electionType === option.id;
                   return (
-                    <button key={option.id} type="button" onClick={() => update("electionType", option.id)} aria-pressed={active} className={`rounded-xl border p-4 text-left transition ${active ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
+                    <button key={option.id} type="button" onClick={() => {
+                      update("electionType", option.id);
+                      update("territoryId", option.id === "general" ? "madrid" : option.id === "regional" ? "MD" : "sevilla");
+                    }} aria-pressed={active} className={`rounded-xl border p-4 text-left transition ${active ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
                       <div className="flex items-center justify-between">
                         <Icon size={20} className={active ? "text-amber-300" : "text-slate-500"} />
                         {active && <Check size={16} className="text-amber-300" />}
@@ -266,6 +265,21 @@ function NewGamePage() {
 
             <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
               <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 03</div>
+              <h2 className="mt-2 text-xl font-bold">¿Dónde empieza tu campaña?</h2>
+              <p className="mt-2 text-sm text-slate-400">
+                {setup.electionType === "general" ? "Selecciona una circunscripción provincial o ciudad autónoma." : setup.electionType === "regional" ? "Selecciona una comunidad autónoma." : "Selecciona una capital provincial o ciudad autónoma del catálogo inicial."}
+              </p>
+              <label className="mt-5 block">
+                <span className="mb-2 block text-xs font-semibold text-slate-300">Territorio inicial</span>
+                <select value={setup.territoryId} onChange={(event) => update("territoryId", event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/60">
+                  {territoryOptions.map((territory) => <option key={territory.id} value={territory.id}>{territory.name}</option>)}
+                </select>
+              </label>
+              {setup.electionType === "municipal" && <p className="mt-3 text-xs leading-5 text-slate-500">Este es un catálogo inicial de capitales provinciales; todavía no contiene los más de 8.000 municipios de España.</p>}
+            </section>
+
+            <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
+              <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 04</div>
               <h2 className="mt-2 text-xl font-bold">El contexto de tu partida</h2>
               <p className="mt-2 text-sm text-slate-400">Elige el marco temporal y el tipo de escenario.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -307,8 +321,8 @@ function NewGamePage() {
             <div className="mt-6 space-y-5">
               <div>
                 <div className="text-[10px] font-bold tracking-wider text-slate-500">LIDERAZGO</div>
-                <div className="mt-1 text-sm font-semibold">{setup.startMode === "create" ? (setup.partyName || "Tu nuevo partido") : setup.existingParty}</div>
-                <div className="mt-1 text-xs text-slate-500">{setup.startMode === "create" ? (setup.acronym ? `Siglas: ${setup.acronym}` : "Partido por definir") : "Partido existente"}</div>
+                <div className="mt-1 text-sm font-semibold">{setup.startMode === "create" ? (setup.partyName || "Tu nuevo partido") : (selectedParty?.name ?? "Partido sin identificar")}</div>
+                <div className="mt-1 text-xs text-slate-500">{setup.startMode === "create" ? (setup.acronym ? `Siglas: ${setup.acronym}` : "Partido por definir") : (selectedParty?.acronym ?? "Partido existente")}</div>
               </div>
               <div className="h-px bg-white/[0.08]" />
               <div>
@@ -320,6 +334,7 @@ function NewGamePage() {
                 <div className="text-[10px] font-bold tracking-wider text-slate-500">ESCENARIO</div>
                 <div className="mt-1 text-sm font-semibold">{setup.scenario === "current" ? "Marco realista" : "Historia alternativa"}</div>
                 <div className="mt-1 text-xs text-slate-500">Inicio en {setup.startYear}</div>
+                <div className="mt-1 text-xs text-slate-500">Territorio: {selectedTerritory?.name ?? "Sin seleccionar"}</div>
               </div>
             </div>
             <div className="mt-7 rounded-xl border border-amber-300/15 bg-amber-300/[0.06] p-4">
