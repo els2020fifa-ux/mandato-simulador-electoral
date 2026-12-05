@@ -13,6 +13,8 @@ const partiesCsv = [
   "1,FA,Frente Amplio,1",
   "2,SDP,Senado de Progreso,1",
   "3,FO,Frente Obrero,0",
+  "4,EH BILDU,Euskal Herria Bildu,0",
+  "5,EH BILDU-ERC,Euskal Herria Bildu - Esquerra Republicana de Catalunya,1",
 ].join("\n");
 
 const candidaciesCsv = [
@@ -20,6 +22,7 @@ const candidaciesCsv = [
   "101,1,Congreso de los Diputados,Madrid,1,FA,Frente Amplio,1",
   "102,2,Senado,Formentera,1,SDP,Senado de Progreso,1",
   "103,3,Congreso de los Diputados,Sevilla,2,FO,Frente Obrero,0",
+  "104,5,Congreso de los Diputados,Navarra,1,EH BILDU-ERC,Euskal Herria Bildu - Esquerra Republicana de Catalunya,1",
 ].join("\n");
 
 describe("29N 2026 constituency and chamber matrix", () => {
@@ -40,7 +43,7 @@ describe("29N 2026 constituency and chamber matrix", () => {
 
   it("imports only proclaimed candidacies and resolves province/island names", () => {
     const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
-    expect(data.candidacies).toHaveLength(2);
+    expect(data.candidacies).toHaveLength(3);
     expect(getCandidaciesForDistrict(data, "madrid", "congress")).toHaveLength(1);
     expect(getCandidaciesForDistrict(data, "formentera", "senate")).toHaveLength(1);
     expect(getCandidaciesForDistrict(data, "sevilla", "congress")).toHaveLength(0);
@@ -49,7 +52,16 @@ describe("29N 2026 constituency and chamber matrix", () => {
   it("rejects incomplete production imports instead of silently showing a partial ballot", () => {
     expect(() =>
       parseGeneralElection2026Csv(candidaciesCsv, partiesCsv, { expectedCount: 888 }),
-    ).toThrow("2/888");
+    ).toThrow("3/888");
+  });
+
+  it("applies the BOE correction to the Navarra Congress ballot label", () => {
+    const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
+    const navarra = getCandidaciesForDistrict(data, "navarra", "congress")[0];
+    expect(navarra.sourcePartyId).toBe("5");
+    expect(navarra.partyId).toBe("ge2026-4");
+    expect(navarra.ballotName).toBe("Euskal Herria Bildu");
+    expect(navarra.ballotAcronym).toBe("EH BILDU");
   });
 
   it("keeps the official ballot label and acronym for the selected district", () => {
