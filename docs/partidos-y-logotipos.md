@@ -24,7 +24,12 @@ Los siguientes nombres de archivo se resuelven desde Wikimedia Commons mediante 
 | PACMA | Logo PACMA (2013) large.svg |
 | Adelante Andalucía | Adelante Andalucía Logo.svg |
 | PRC | Imagotipo del PRC (2025).svg |
-| Geroa Bai | Geroa Bai (current isotype).svg |\n| Más Madrid | Más Madrid logo.svg |\n| MÉS per Mallorca | Més per Mallorca logo.svg |\n| Nueva Canarias | Nueva Canarias.svg |\n| Partido Aragonés | Logo del PAR (2023).svg |\n| CUP | Logo_CUP_monocolor_2025.svg |
+| Geroa Bai | Geroa Bai (current isotype).svg |
+| Más Madrid | Más Madrid logo.svg |
+| MÉS per Mallorca | Més per Mallorca logo.svg |
+| Nueva Canarias | Nueva Canarias.svg |
+| Partido Aragonés | Logo del PAR (2023).svg |
+| CUP | Logo_CUP_monocolor_2025.svg |
 
 La procedencia y la identificación de estos archivos se contrastó con la página de fuentes de Generales 2026 y con la categoría de logotipos de partidos de Wikimedia Commons. Las marcas se muestran únicamente para identificar a las formaciones. Antes de una distribución pública amplia conviene revisar individualmente la ficha de cada archivo y conservar su atribución/licencia cuando corresponda.
 
