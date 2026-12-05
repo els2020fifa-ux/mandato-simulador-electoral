@@ -59,6 +59,20 @@ describe("career engine", () => {
     expect(career.events.some((event) => event.title === "Noche electoral")).toBe(true);
   });
 
+  it("calculates a competitive result with turnout and a ranked party table", () => {
+    let career = createCareer(setup, "competitive-result");
+    for (let i = 0; i < 4; i += 1) career = advanceCareerMonth(career);
+    const result = career.elections.find((item) => item.status === "completed")?.result;
+    expect(result).toBeDefined();
+    expect(result?.turnout).toBeGreaterThanOrEqual(50);
+    expect(result?.turnout).toBeLessThanOrEqual(85);
+    expect(result?.playerRank).toBeGreaterThanOrEqual(1);
+    expect(result?.playerRank).toBeLessThanOrEqual(4);
+    expect(result?.partyResults).toHaveLength(4);
+    expect(result?.partyResults.reduce((sum, party) => sum + party.voteShare, 0)).toBeCloseTo(100, 0);
+    expect(result?.partyResults[0].partyId).toBe(result?.winnerPartyId);
+  });
+
   it("keeps all simulated indicators inside the 0–100 range", () => {
     let career = createCareer(setup, "range-test");
     for (let i = 0; i < 80; i += 1) career = advanceCareerMonth(career);
