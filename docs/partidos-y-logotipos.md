@@ -1,44 +1,33 @@
-# Identidad visual de los partidos
+# Identidad visual y fichas de partidos
 
-Mandato muestra los logotipos para identificar visualmente a las formaciones políticas. Los logotipos son marcas de sus titulares y no implican afiliación ni respaldo.
+Mandato utiliza un registro central de identidades políticas. La interfaz no depende de una lista cerrada de logotipos: cualquier formación del catálogo puede mostrarse con su marca oficial cuando existe una referencia incorporada y, en caso contrario, con un identificador tipográfico basado en sus siglas y color.
 
-## Recursos incorporados
+## Registro central de logotipos
 
-Los siguientes nombres de archivo se resuelven desde Wikimedia Commons mediante Special:FilePath:
+El registro está en `src/lib/game/party-identity.ts`. Resuelve primero por ID estable del partido y después por siglas normalizadas. Esto permite reutilizar los mismos recursos en el catálogo general y en las candidaturas fechadas de 2026, aunque estas últimas tengan IDs generados a partir de la fuente.
 
-| Formación | Archivo |
-|---|---|
-| Partido Popular | Logo del PP (2022).svg |
-| PSOE | Logotipo del PSOE.svg |
-| Vox | VOX logo.svg |
-| Movimiento Sumar | Sumar icon.svg |
-| Podemos | Logo de Podemos (2022).svg |
-| ERC | ERC icono 2025.svg |
-| Junts | Junts per Catalunya (2020).svg |
-| EH Bildu | Icono de EH Bildu (2023).svg |
-| EAJ-PNV | Icono EAJ-PNV 2025.svg |
-| BNG | BNG logo.svg |
-| Coalición Canaria | Coalicion Canaria 2017.png |
-| UPN | Logo vertical UPN 2017.png |
-| Compromís | Compromís (isotip).svg |
-| PACMA | Logo PACMA (2013) large.svg |
-| Adelante Andalucía | Adelante Andalucía Logo.svg |
-| PRC | Imagotipo del PRC (2025).svg |
-| Geroa Bai | Geroa Bai (current isotype).svg |
-| Más Madrid | Más Madrid logo.svg |
-| MÉS per Mallorca | Més per Mallorca logo.svg |
-| Nueva Canarias | Nueva Canarias.svg |
-| Partido Aragonés | Logo del PAR (2023).svg |
-| CUP | Logo_CUP_monocolor_2025.svg |
-| Por Andalucía | Isotipo de Por Andalucía.svg |
-| Unión del Pueblo Leonés | Unión del Pueblo Leonés logo.svg |
-| Teruel Existe | Logotipo de Teruel Existe (2022).svg |
+Los recursos actualmente asignados incluyen PP, PSOE, Vox, Sumar, Podemos, ERC, Junts, CUP, EAJ-PNV, EH Bildu, BNG, Coalición Canaria, UPN, Compromís, Más Madrid, Teruel Existe, PRC, Nueva Canarias, Adelante Andalucía, Por Andalucía, MÉS per Mallorca, Partido Aragonés, Unión del Pueblo Leonés, Geroa Bai y PACMA.
 
-La procedencia y la identificación de estos archivos se contrastó con la página de fuentes de Generales 2026 y con la categoría de logotipos de partidos de Wikimedia Commons. Las marcas se muestran únicamente para identificar a las formaciones. Antes de una distribución pública amplia conviene revisar individualmente la ficha de cada archivo y conservar su atribución/licencia cuando corresponda.
+Los nombres de archivo de Wikimedia Commons se resuelven mediante `Special:FilePath`. La interfaz tiene una alternativa de siglas si el recurso no existe o no carga. La presencia de una referencia en el registro no sustituye la revisión individual de la ficha y licencia del archivo antes de una distribución pública.
 
-## Formaciones sin recurso verificado
+## Cobertura completa sin inventar marcas
 
-Cuando no hay un archivo identificado de forma fiable, la interfaz muestra un identificador tipográfico con las siglas y el color de catálogo. Ese identificador es provisional y no debe confundirse con el logotipo oficial.
+El catálogo contiene más formaciones que las que tienen un recurso gráfico asignado. Para no atribuir a un partido un logo ajeno ni inventar uno como si fuera oficial:
+- Los partidos con referencia asignada muestran ese recurso.
+- Los partidos sin referencia muestran un monograma con sus siglas y color.
+- La ficha identifica expresamente cuándo el logotipo oficial está pendiente.
+- Se puede ampliar el registro sin modificar los componentes de interfaz.
+
+## Ficha de partido
+
+El componente reutilizable `src/components/party-identity-card.tsx` muestra:
+- Nombre, siglas e identidad visual.
+- Tipo de organización: partido, coalición o federación.
+- Ámbito estatal o territorial.
+- Descripción disponible en el catálogo.
+- Participación en Congreso y/o Senado en la convocatoria 29N 2026 cuando esos datos constan.
+
+No se inventan resultados históricos. Si no hay datos electorales cargados, la ficha lo indica expresamente. La siguiente fase de datos históricos podrá incorporar elecciones, votos y escaños con sus fuentes.
 
 ## Partidos creados por el jugador
 
@@ -49,3 +38,7 @@ El editor permite:
 - Guardar el diseño como dato de la configuración local de partida.
 
 Las imágenes importadas se guardan en el almacenamiento local del navegador junto con la configuración; no se suben a un servidor.
+
+## Pruebas
+
+`src/lib/game/party-identity.test.ts` comprueba la resolución por ID y siglas, la alternativa para partidos sin logo y la generación de URLs.
