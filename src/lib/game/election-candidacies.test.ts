@@ -35,8 +35,8 @@ describe("29N 2026 constituency and chamber matrix", () => {
       { expectedCount: 888 },
     );
     expect(data.candidacies).toHaveLength(888);
-    expect(new Set(data.candidacies.filter((item) => item.chamber === "congress").map((item) => item.districtId))).toHaveLength(52);
-    expect(new Set(data.candidacies.filter((item) => item.chamber === "senate").map((item) => item.districtId))).toHaveLength(60);
+    expect(new Set(data.candidacies.filter((item) => item.chamber === "congress").map((item) => item.districtId)).size).toBe(52);
+    expect(new Set(data.candidacies.filter((item) => item.chamber === "senate").map((item) => item.districtId)).size).toBe(60);
     const navarra = getCandidaciesForDistrict(data, "navarra", "congress");
     expect(navarra.some((item) => item.ballotAcronym === "EH BILDU" && item.ballotName === "EUSKAL HERRIA BILDU")).toBe(true);
   });
