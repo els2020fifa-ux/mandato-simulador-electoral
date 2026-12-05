@@ -32,7 +32,7 @@ function makeLogo(acronym: string, color: string, symbol: string, shape: string)
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-export function PartyMark({ acronym, color, imageUrl }: { acronym: string; color: string; imageUrl?: string }) {
+export function makeDefaultPartyLogo(acronym: string, color: string) {\n  return makeLogo(acronym, color, "star", "shield");\n}\n\nexport function PartyMark({ acronym, color, imageUrl }: { acronym: string; color: string; imageUrl?: string }) {
   return (
     <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0a1019]" aria-label={`Identificador de ${acronym}`}>
       {imageUrl ? (
