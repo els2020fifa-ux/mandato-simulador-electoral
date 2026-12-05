@@ -180,7 +180,7 @@ export const PARTY_CATALOG: PartyCatalogEntry[] = [
     scope: "territorial",
     entityType: "partido",
     color: "#e3a72f",
-    territories: ["AR"],
+    territories: ["teruel"],
     description: "Formación política de ámbito provincial en Teruel.",
   },
   {
@@ -230,7 +230,7 @@ export const PARTY_CATALOG: PartyCatalogEntry[] = [
     scope: "territorial",
     entityType: "coalicion",
     color: "#70a83b",
-    territories: ["IB"],
+    territories: ["illes-balears"],
     description: "Espacio político con implantación en Mallorca.",
   },
   {
