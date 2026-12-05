@@ -103,7 +103,6 @@ function SenateHistoryPage() {
     votesMillions: Number((point.votes / 1_000_000).toFixed(2)),
     electedMembers: point.electedMembers,
   }));
-  const selectedPartyResult = candidacies.find((item) => item.partyKey === selectedParty);
   const topElected = [...senators].sort((a, b) => b.votes - a.votes).slice(0, 12);
   const provinceMetrics = province ?? election?.national;
 
@@ -227,7 +226,6 @@ function SenateHistoryPage() {
                 </div>
                 <div className="mt-4 max-h-[520px] space-y-2 overflow-y-auto pr-1">
                   {senators.map((senator, index) => {
-                    const senatorVisual = partyVisual(senator.partyKey, senator.acronym);
                     return (
                       <div key={`${senator.province}-${senator.name}-${index}`} className="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-3">
                         <div className="min-w-0 flex-1">
@@ -297,7 +295,7 @@ function SenateHistoryPage() {
                         <CartesianGrid stroke="#ffffff14" strokeDasharray="3 3" />
                         <XAxis dataKey="year" tick={{ fill: "#94a3b8", fontSize: 9 }} />
                         <YAxis tick={{ fill: "#94a3b8", fontSize: 9 }} />
-                        <Tooltip contentStyle={{ background: "#111925", border: "1px solid #ffffff20", borderRadius: 10, color: "#fff" }} formatter={(value) => [numberFormat.format(Number(value)), "Votos personales sumados"]} />
+                        <Tooltip contentStyle={{ background: "#111925", border: "1px solid #ffffff20", borderRadius: 10, color: "#fff" }} formatter={(value) => [`${Number(value).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} millones`, "Votos personales sumados"]} />
                         <Bar dataKey="votesMillions" name="Millones de votos personales" fill={visual.color} radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>

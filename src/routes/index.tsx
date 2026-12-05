@@ -94,6 +94,7 @@ function HomePage() {
             <a className="transition hover:text-white" href="#modos">Elecciones</a>
             <a className="transition hover:text-white" href="#sistemas">El simulador</a>
             <a className="transition hover:text-white" href="/historial">Historial electoral</a>
+            <a className="transition hover:text-white" href="/historial-senado">Historial del Senado</a>
             <a className="transition hover:text-white" href="#filosofia">La experiencia</a>
           </div>
           <a

@@ -122,6 +122,7 @@ function ElectionHistoryPage() {
         <div className="max-w-3xl">
           <div className="text-[10px] font-bold tracking-[0.22em] text-amber-300">DATOS HISTÓRICOS · ESPAÑA</div>
           <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Historial electoral</h1>
+          <Link to="/historial-senado" className="mt-5 inline-flex rounded-lg border border-amber-300/30 px-4 py-2 text-sm font-semibold text-amber-100 transition hover:bg-amber-300/10">Consultar también el historial del Senado</Link>
           <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
             Sigue la evolución de cada candidatura en las elecciones generales al Congreso: votos, porcentaje, escaños y contexto de gobierno.
           </p>
