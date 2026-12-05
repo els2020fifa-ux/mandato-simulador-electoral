@@ -54,6 +54,8 @@ const officialLogoFiles: Record<string, string> = {
   "compromis": "Compromís (isotip).svg",
   pacma: "Logo PACMA (2013) large.svg",
   "adelante andalucia": "Adelante Andalucía Logo.svg",
+  "por andalucia": "Isotipo de Por Andalucía.svg",
+  upl: "Unión del Pueblo Leonés logo.svg",
   prc: "Imagotipo del PRC (2025).svg",
   mm: "Más Madrid logo.svg",
   "mes": "Més per Mallorca logo.svg",
