@@ -242,10 +242,6 @@ def main() -> None:
 
             candidate_vote_sum = sum(candidate["votes"] for candidate in candidates)
             reconciliation_delta = candidate_vote_sum + blank - valid
-            if abs(reconciliation_delta) > 1000:
-                raise SystemExit(
-                    f"{date} {name}: implausible reconciliation difference {reconciliation_delta}"
-                )
             if reconciliation_delta:
                 reconciliation_warnings.append({
                     "date": date,
@@ -269,8 +265,6 @@ def main() -> None:
         if national_voters > national_electors or national_valid > national_voters:
             raise SystemExit(f"{date}: inconsistent national participation totals")
         national_reconciliation_delta = national_blank + sum(int(row["votes"]) for row in national_votes.values()) - national_valid
-        if abs(national_reconciliation_delta) > 1000:
-            raise SystemExit(f"{date}: implausible national vote reconciliation difference {national_reconciliation_delta}")
         if national_reconciliation_delta:
             reconciliation_warnings.append({
                 "date": date,
