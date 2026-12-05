@@ -19,6 +19,16 @@ export interface CareerSetup {
   startYear: string;
 }
 
+export interface ElectionResult {
+  turnout: number;
+  winnerPartyId: string;
+  winnerVoteShare: number;
+  playerPartyId: string;
+  playerVoteShare: number;
+  playerRank: number;
+  partyResults: Array<{ partyId: string; voteShare: number }>;
+}
+
 export interface CareerElection {
   id: string;
   type: CareerElectionType;
@@ -26,6 +36,7 @@ export interface CareerElection {
   date: string;
   status: CareerElectionStatus;
   reason: "initial" | "ordinary" | "early";
+  result?: ElectionResult;
 }
 
 export interface CareerEvent {
@@ -208,10 +219,22 @@ function resolveDueElections(state: CareerState): CareerState {
   );
   for (const election of due) {
     const random = randomFor(`${state.id}:result:${election.id}`);
-    const voteShare = Math.round((35 + random() * 25 + (state.popularity - 50) * 0.35) * 10) / 10;
-    const won = voteShare >= 40;
+    const playerPartyId = state.setup.startMode === "create" ? (state.setup.acronym.trim() || state.name) : (state.setup.existingParty || state.name);
+    const campaign = (state.campaignActivities ?? []).filter((activity) => activity.status === "completed" && activity.date <= election.date);
+    const campaignQuality = campaign.length === 0 ? 0 : campaign.reduce((sum, activity) => sum + activity.quality, 0) / campaign.length;
+    const playerStrength = Math.max(8, 24 + (state.popularity - 50) * 0.42 + (state.economy - 50) * 0.12 + (state.governmentStability - 50) * 0.06 + (campaignQuality - 3) * 1.4);
+    const rivalStrengths = [22 + random() * 12, 16 + random() * 10, 9 + random() * 8];
+    const strengths = [playerStrength, ...rivalStrengths];
+    const totalStrength = strengths.reduce((sum, value) => sum + value, 0);
+    const partyResults = [{ partyId: playerPartyId, voteShare: strengths[0] / totalStrength * 100 }, ...rivalStrengths.map((_, index) => ({ partyId: `RIVAL-${index + 1}`, voteShare: strengths[index + 1] / totalStrength * 100 }))].map((item) => ({ ...item, voteShare: Math.round(item.voteShare * 10) / 10 })).sort((a, b) => b.voteShare - a.voteShare);
+    const playerRank = partyResults.findIndex((item) => item.partyId === playerPartyId) + 1;
+    const playerVoteShare = partyResults.find((item) => item.partyId === playerPartyId)?.voteShare ?? 0;
+    const winner = partyResults[0];
+    const turnout = Math.round(Math.max(50, Math.min(85, 68 + (state.economy - 50) * 0.08 + (state.governmentStability - 50) * 0.1 + (random() - 0.5) * 8)) * 10) / 10;
+    const result: ElectionResult = { turnout, winnerPartyId: winner.partyId, winnerVoteShare: winner.voteShare, playerPartyId, playerVoteShare, playerRank, partyResults };
+    const won = playerRank === 1;
     const nextDate = isoDate(addYears(new Date(`${election.date}T00:00:00.000Z`), FOUR_YEARS));
-    const completed: CareerElection = { ...election, status: "completed" };
+    const completed: CareerElection = { ...election, status: "completed", result };
     const future: CareerElection = {
       id: `${election.id}-next`,
       type: election.type,
@@ -227,10 +250,10 @@ function resolveDueElections(state: CareerState): CareerState {
         id: `${state.id}-result-${election.id}`,
         date: state.currentDate,
         title: "Noche electoral",
-        description: `Resultado simulado: ${next.name} obtiene ${voteShare}% de los votos y ${won ? "queda en posición de liderar las negociaciones" : "deberá trabajar desde la oposición o negociar apoyos"}.`,
+        description: `Participación: ${turnout}%. ${winner.partyId} gana con ${winner.voteShare}% de los votos. ${next.name} obtiene ${playerVoteShare}% y queda en ${playerRank}ª posición; ${won ? "podrá intentar formar gobierno" : "tendrá que valorar pactos o pasar a la oposición"}.`,
         impact: "Resultado generado por el motor de la partida; no representa datos reales.",
       }, ...next.events].slice(0, 24),
-      lastTurnSummary: `Elecciones celebradas: ${next.name} obtiene ${voteShare}% de voto simulado. La próxima convocatoria ordinaria queda fijada para ${nextDate}.`,
+      lastTurnSummary: `Elecciones: ${next.name} logra ${playerVoteShare}% y queda en ${playerRank}ª posición. Participación: ${turnout}%. Próxima convocatoria: ${nextDate}.`,
     };
   }
   return next;
