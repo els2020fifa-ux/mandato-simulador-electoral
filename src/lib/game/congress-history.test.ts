@@ -102,7 +102,10 @@ describe("historical Congress data", () => {
     const election = officialData.elections["2023-07-23"];
     expect(election.provinces).toHaveLength(52);
     expect(election.national.seats).toBe(350);
-    const seats = Object.fromEntries(election.national.candidacies.map((candidate) => [candidate.partyKey, candidate.seats]));
+    const seats = election.national.candidacies.reduce<Record<string, number>>((totals, candidate) => {
+      totals[candidate.partyKey] = (totals[candidate.partyKey] ?? 0) + candidate.seats;
+      return totals;
+    }, {});
     expect(seats).toMatchObject({ pp: 137, psoe: 121, vox: 33, sumar: 31 });
     expect(officialData.elections["2026-11-29"]).toBeUndefined();
   });
