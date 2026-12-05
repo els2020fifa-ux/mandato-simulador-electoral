@@ -116,10 +116,8 @@ describe("29N 2026 general-election catalogue", () => {
     expect(salf?.hasSenateCandidacy).toBe(false);
   });
 
-  it("uses the dated catalogue only for the 2026 general-election setup", () => {
-    expect(getPartiesForElection("general", "2026", "sevilla")).toBe(
-      GENERAL_ELECTION_2026_CATALOG,
-    );
+  it("prevents a national fallback from being used as a 2026 general-election ballot", () => {
+    expect(getPartiesForElection("general", "2026", "sevilla")).toEqual([]);
     expect(getPartiesForElection("general", "2027", "sevilla")).not.toBe(
       GENERAL_ELECTION_2026_CATALOG,
     );
