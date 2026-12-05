@@ -93,4 +93,18 @@ describe("historical Congress data", () => {
     const options = getPartyOptions(fixture());
     expect(options.map((option) => option.key)).toEqual(["pp", "psoe"]);
   });
+  it("validates the committed Ministry dataset and its 2023 seat totals", () => {
+    const raw = readFileSync(resolve(process.cwd(), "public/data/congreso-historico.json"), "utf8");
+    const officialData: unknown = JSON.parse(raw);
+    expect(isCongressHistoryData(officialData)).toBe(true);
+    if (!isCongressHistoryData(officialData)) throw new Error("Official history fixture is incomplete");
+
+    const election = officialData.elections["2023-07-23"];
+    expect(election.provinces).toHaveLength(52);
+    expect(election.national.seats).toBe(350);
+    const seats = Object.fromEntries(election.national.candidacies.map((candidate) => [candidate.partyKey, candidate.seats]));
+    expect(seats).toMatchObject({ pp: 137, psoe: 121, vox: 33, sumar: 31 });
+    expect(officialData.elections["2026-11-29"]).toBeUndefined();
+  });
+
 });
