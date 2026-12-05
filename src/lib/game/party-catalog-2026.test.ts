@@ -12,7 +12,7 @@ describe("29N 2026 general-election catalogue", () => {
     expect(GENERAL_ELECTION_2026_CATALOG).toHaveLength(59);
     expect(
       GENERAL_ELECTION_2026_CATALOG.every(
-        (party) => (party.congressLists ?? 0) + (party.senateLists ?? 0) > 0,
+        (party) => party.hasCongressCandidacy === true || party.hasSenateCandidacy === true,
       ),
     ).toBe(true);
   });
@@ -55,6 +55,20 @@ describe("29N 2026 general-election catalogue", () => {
     ]) {
       expect(ids).toContain(id);
     }
+  });
+
+  it("applies the BOE correction that changes the Navarra Congress label to EH Bildu", () => {
+    const ehBildu = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "eh-bildu");
+    const ehBilduErc = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "eh-bildu-erc");
+    expect(ehBildu?.hasCongressCandidacy).toBe(true);
+    expect(ehBilduErc?.hasCongressCandidacy).toBe(false);
+    expect(ehBilduErc?.hasSenateCandidacy).toBe(true);
+  });
+
+  it("does not mark the non-proclaimed Eguzkilore Senate list as a valid candidacy", () => {
+    const eguzkilore = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "eguzkilore");
+    expect(eguzkilore?.hasCongressCandidacy).toBe(true);
+    expect(eguzkilore?.hasSenateCandidacy).toBe(false);
   });
 
   it("uses the dated catalogue only for the 2026 general-election setup", () => {
