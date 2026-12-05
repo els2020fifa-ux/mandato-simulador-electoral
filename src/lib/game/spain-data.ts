@@ -141,6 +141,49 @@ export const PROVINCIAL_CAPITALS = [
   })),
 ];
 
+
+/**
+ * Circunscripciones específicas del Senado (60).
+ * Las tres provincias insulares se desglosan en islas; Formentera tiene
+ * circunscripción propia en esta convocatoria.
+ */
+export interface SenateCircumscription {
+  id: string;
+  name: string;
+  provinceId: string;
+  kind: "province" | "island" | "autonomous-city";
+}
+
+const MAINLAND_PROVINCES = PROVINCES.filter(
+  (province) => !["illes-balears", "las-palmas", "santa-cruz-tenerife"].includes(province.id),
+);
+
+export const SENATE_CIRCUMSCRIPTIONS: SenateCircumscription[] = [
+  ...MAINLAND_PROVINCES.map((province) => ({
+    id: province.id,
+    name: province.name,
+    provinceId: province.id,
+    kind: "province" as const,
+  })),
+  { id: "mallorca", name: "Mallorca", provinceId: "illes-balears", kind: "island" },
+  { id: "menorca", name: "Menorca", provinceId: "illes-balears", kind: "island" },
+  { id: "ibiza", name: "Ibiza", provinceId: "illes-balears", kind: "island" },
+  { id: "formentera", name: "Formentera", provinceId: "illes-balears", kind: "island" },
+  { id: "gran-canaria", name: "Gran Canaria", provinceId: "las-palmas", kind: "island" },
+  { id: "lanzarote", name: "Lanzarote", provinceId: "las-palmas", kind: "island" },
+  { id: "fuerteventura", name: "Fuerteventura", provinceId: "las-palmas", kind: "island" },
+  { id: "tenerife", name: "Tenerife", provinceId: "santa-cruz-tenerife", kind: "island" },
+  { id: "la-palma", name: "La Palma", provinceId: "santa-cruz-tenerife", kind: "island" },
+  { id: "la-gomera", name: "La Gomera", provinceId: "santa-cruz-tenerife", kind: "island" },
+  { id: "el-hierro", name: "El Hierro", provinceId: "santa-cruz-tenerife", kind: "island" },
+  { id: "ce", name: "Ceuta", provinceId: "ce", kind: "autonomous-city" },
+  { id: "ml", name: "Melilla", provinceId: "ml", kind: "autonomous-city" },
+];
+
+export function getSenateCircumscription(id: string): SenateCircumscription | undefined {
+  return SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === id);
+}
+
 export function getCommunityForProvince(provinceId: string): AutonomousCommunity | undefined {
   const province = PROVINCES.find((item) => item.id === provinceId);
   return province
