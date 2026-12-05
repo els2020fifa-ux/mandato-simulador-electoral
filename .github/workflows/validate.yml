@@ -47,6 +47,10 @@ jobs:
           echo "dba3394f1812f338067231bce68acf56af1e13ddf8cfb709a814bcc46357ebc2  data/raw/Elecciones-Congreso.xlsx" | sha256sum --check
           python scripts/build-congress-history.py
           test -s public/data/congreso-historico.json
+      - name: Inspect official Senate workbook structure
+        run: |
+          curl -kfsSL "https://descargas.interior.gob.es/datasets/resultados_electorales/Elecciones-Senado.xlsx" -o data/raw/Elecciones-Senado.xlsx
+          python scripts/inspect-senate-workbook.py
       - name: Commit refreshed election data snapshots
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
