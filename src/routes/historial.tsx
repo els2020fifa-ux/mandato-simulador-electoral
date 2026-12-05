@@ -47,6 +47,7 @@ function visualForParty(partyKey: string, acronym: string) {
 }
 
 function statusLabel(status: string) {
+  if (status === "constituyente") return "Etapa constituyente";
   if (status === "en-funciones") return "Gobierno en funciones";
   if (status === "cambio-durante-legislatura") return "Cambio de presidente";
   return "Gobierno formado";
