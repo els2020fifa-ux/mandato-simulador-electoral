@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
-import { getPartiesForTerritory, getPartyById } from "../lib/game/party-catalog";
+import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
   ArrowRight,
@@ -98,11 +98,20 @@ function NewGamePage() {
     }
   }, []);
 
+
+
+  useEffect(() => {
+    const available = getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
+    if (available.length > 0 && !available.some((party) => party.id === setup.existingParty)) {
+      setSetup((current) => ({ ...current, existingParty: available[0].id }));
+    }
+  }, [setup.electionType, setup.startYear, setup.territoryId]);
+
   function update<K extends keyof GameSetup>(key: K, value: GameSetup[K]) {
     setSetup((current) => {
       const next = { ...current, [key]: value };
       if (key === "territoryId") {
-        const available = getPartiesForTerritory(String(value));
+        const available = getPartiesForElection(next.electionType, next.startYear, String(value));
         if (!available.some((party) => party.id === next.existingParty)) {
           next.existingParty = available[0]?.id ?? next.existingParty;
         }
@@ -137,7 +146,8 @@ function NewGamePage() {
 
   const selectedElection = electionOptions.find((option) => option.id === setup.electionType);
   const selectedParty = getPartyById(setup.existingParty);
-  const availableParties = getPartiesForTerritory(setup.territoryId);
+  const availableParties = getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
+  const uses29NCatalog = setup.electionType === "general" && setup.startYear === "2026";
   const territoryOptions = setup.electionType === "general"
     ? GENERAL_ELECTION_DISTRICTS
     : setup.electionType === "regional"
@@ -238,12 +248,12 @@ function NewGamePage() {
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
                       <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
-                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym})</option>)}
+                        {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · C: ${party.congressLists ?? 0} / S: ${party.senateLists ?? 0}` : ""}</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
-                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />Se muestran formaciones estatales y las de ámbito territorial con presencia catalogada en el territorio elegido. Los datos históricos, líderes y representación se configurarán en una fase posterior.</p>
+                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "Catálogo de 59 formaciones con al menos una lista proclamada para las Generales del 29N de 2026. Las coaliciones aparecen como candidaturas propias. C y S indican listas proclamadas al Congreso y al Senado; la disponibilidad exacta por provincia se incorporará en el módulo de papeletas." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
                 </div>
               )}
             </section>
