@@ -3,6 +3,7 @@ import { resolveCampaignActivities, type CampaignActivity } from "./campaign-eng
 import { allocateCongressDistrict, type CongressDistrictResult } from "./electoral-systems";
 import { summarizeParliament, type ParliamentaryGroup } from "./parliament";
 import { GENERAL_ELECTION_DISTRICTS } from "./spain-data";
+import type { GovernmentProposal } from "./government";
 
 export type CareerElectionType = "municipal" | "regional" | "general";
 export type CareerScenario = "current" | "alternate";
@@ -63,6 +64,7 @@ export interface CareerState {
   elections: CareerElection[];
   events: CareerEvent[];
   campaignActivities?: CampaignActivity[];
+  governmentProposal?: GovernmentProposal;
   popularity: number;
   economy: number;
   treasury: number;
