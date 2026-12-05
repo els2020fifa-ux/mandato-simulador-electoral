@@ -24,10 +24,10 @@ export interface PartyCatalogEntry {
   color: string;
   territories: string[];
   description: string;
-  /** Number of proclaimed lists recorded in the 29N 2026 dataset. */
-  congressLists?: number;
-  /** Number of proclaimed lists recorded in the 29N 2026 dataset. */
-  senateLists?: number;
+  /** Whether a 29N 2026 candidacy was proclaimed for the Congress. */
+  hasCongressCandidacy?: boolean;
+  /** Whether a 29N 2026 candidacy was proclaimed for the Senate. */
+  hasSenateCandidacy?: boolean;
   /** Organizations publicly identified as components of a coalition. */
   constituentOrganizations?: string[];
 }
@@ -324,8 +324,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#1769aa",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 51,
-    senateLists: 54,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "vox",
@@ -336,8 +336,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#63a70a",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 52,
-    senateLists: 45,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "podemos",
@@ -348,8 +348,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#71368a",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 41,
-    senateLists: 40,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "psoe",
@@ -360,8 +360,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e32636",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 52,
-    senateLists: 11,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "pcte",
@@ -372,8 +372,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#a72c2c",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 46,
-    senateLists: 35,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "salf",
@@ -384,8 +384,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#b58b22",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 46,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "senado-de-progreso",
@@ -396,8 +396,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e05b75",
     territories: ["ES"],
     description: "Coalición proclamada para candidaturas al Senado; las organizaciones integrantes variaron según el territorio.",
-    congressLists: 0,
-    senateLists: 48,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "pacma",
@@ -408,8 +408,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7b3f98",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 37,
-    senateLists: 10,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "frente-amplio",
@@ -420,8 +420,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e85a9b",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 37,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
     constituentOrganizations: ["Movimiento Sumar", "Izquierda Unida", "Más Madrid", "Comuns"],
   },
   {
@@ -433,8 +433,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#8c3d2e",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 52,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "por-un-mundo-mas-justo",
@@ -445,8 +445,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#4b8b73",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 28,
-    senateLists: 28,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "adelante-andalucia",
@@ -457,8 +457,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#b28a38",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 8,
-    senateLists: 8,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "escanos-en-blanco",
@@ -469,8 +469,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d5d5d5",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 13,
-    senateLists: 12,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "junts",
@@ -481,8 +481,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#00a6a6",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 4,
-    senateLists: 4,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "fe-jons",
@@ -493,8 +493,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#6b3535",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 11,
-    senateLists: 10,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "bng",
@@ -505,8 +505,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#2b73b9",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 4,
-    senateLists: 4,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "democracia-21",
@@ -517,8 +517,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#64748b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
     constituentOrganizations: ["Ciudadanos", "Unión de Ciudadanos Independientes (UCIN)"],
   },
   {
@@ -530,8 +530,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#f5a623",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 4,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "comuns-front-ampli",
@@ -542,8 +542,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d07a9d",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 4,
-    senateLists: 3,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "eh-bildu-erc",
@@ -554,8 +554,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#a6ce39",
     territories: ["ES"],
     description: "Coalición proclamada en candidaturas concretas del Congreso y el Senado.",
-    congressLists: 1,
-    senateLists: 8,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Euskal Herria Bildu", "Esquerra Republicana de Catalunya"],
   },
   {
@@ -567,8 +567,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d6a64b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 4,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "unidad-pueblo-canario",
@@ -579,8 +579,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e07a36",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 6,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Nueva Canarias - Bloque Canarista", "Podemos", "Izquierda Unida", "Movimiento Sumar"],
   },
   {
@@ -592,8 +592,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#168447",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 3,
-    senateLists: 3,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "coalicion-canaria-municipalistas",
@@ -604,8 +604,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#f0c419",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 6,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Coalición Canaria", "Municipalistas Primero Canarias"],
   },
   {
@@ -617,8 +617,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e5b323",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 3,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "partido-humanista",
@@ -629,8 +629,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7b8d62",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "iustitia-europa",
@@ -641,8 +641,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#596b9b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "prepal",
@@ -653,8 +653,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#b59b28",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 3,
-    senateLists: 3,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "nuevo-extremenismo",
@@ -665,8 +665,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#467f68",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 2,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Nuevo Extremeñismo", "Adelante Extremadura"],
   },
   {
@@ -678,8 +678,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d59e37",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 2,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "partido-autonomos",
@@ -690,8 +690,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#6d8794",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 3,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "eh-bildu",
@@ -702,8 +702,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#a6ce39",
     territories: ["ES"],
     description: "Coalición proclamada con candidaturas propias en las Generales del 29N de 2026.",
-    congressLists: 3,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "drago-canarias",
@@ -714,8 +714,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d95d39",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "tercera-edad-en-accion",
@@ -726,8 +726,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#87965b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "teruel-existe",
@@ -738,8 +738,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#e3a72f",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "liberacion-canaria",
@@ -750,8 +750,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#b07c42",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "renacer-renaixer",
@@ -762,8 +762,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7f8a9e",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "agenda-valenciana",
@@ -774,8 +774,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#be8b31",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "arames-front-ampli",
@@ -786,8 +786,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#6e9a80",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "alternativa-malaguena",
@@ -798,8 +798,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#8e7752",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "convergents",
@@ -810,8 +810,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#557e93",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "geroa-bai-2026",
@@ -822,8 +822,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#55a8a0",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "pancal-urci",
@@ -834,8 +834,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#c5a54a",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "upn-pp",
@@ -846,8 +846,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#24558b",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Unión del Pueblo Navarro", "Partido Popular"],
   },
   {
@@ -859,8 +859,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#df8d26",
     territories: ["ES"],
     description: "Coalición proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
     constituentOrganizations: ["Chunta Aragonesista", "Frente Amplio Aragón"],
   },
   {
@@ -872,8 +872,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#8f739b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "partido-jubilados-europeos",
@@ -884,8 +884,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7e9a87",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "pcpc",
@@ -896,8 +896,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#9b3838",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "soria-ya",
@@ -908,8 +908,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d6a633",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "puede",
@@ -920,8 +920,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#6e8093",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: true,
   },
   {
     id: "proyecto-alantre",
@@ -932,8 +932,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d0a14b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "eguzkilore",
@@ -944,8 +944,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7b9161",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 1,
-    senateLists: 1,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "feministas-al-congreso",
@@ -956,8 +956,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#a77a9c",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
-    congressLists: 2,
-    senateLists: 0,
+    hasCongressCandidacy: true,
+    hasSenateCandidacy: false,
   },
   {
     id: "agrupacion-herrena-independiente",
@@ -968,8 +968,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#8f9e63",
     territories: ["ES"],
     description: "Candidatura proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "asamblea-herrena",
@@ -980,8 +980,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#b09b61",
     territories: ["ES"],
     description: "Candidatura proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "asg",
@@ -992,8 +992,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d85d5d",
     territories: ["ES"],
     description: "Candidatura proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "formentera-viva",
@@ -1004,8 +1004,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#65a5a0",
     territories: ["ES"],
     description: "Candidatura proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "iniciativa-la-gomera",
@@ -1016,8 +1016,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#7d9c81",
     territories: ["ES"],
     description: "Candidatura proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
   },
   {
     id: "sa-unio",
@@ -1028,8 +1028,8 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     color: "#d4a543",
     territories: ["ES"],
     description: "Coalición proclamada únicamente para el Senado en el 29N de 2026.",
-    congressLists: 0,
-    senateLists: 1,
+    hasCongressCandidacy: false,
+    hasSenateCandidacy: true,
     constituentOrganizations: ["Partido Popular", "Compromís"],
   },
 ];
