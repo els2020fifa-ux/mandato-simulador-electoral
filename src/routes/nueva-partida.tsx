@@ -1,0 +1,335 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  CircleHelp,
+  Landmark,
+  Map,
+  Building2,
+  Save,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+
+type StartMode = "create" | "existing";
+type ElectionType = "municipal" | "regional" | "general";
+type Scenario = "current" | "alternate";
+
+type GameSetup = {
+  startMode: StartMode;
+  electionType: ElectionType;
+  scenario: Scenario;
+  partyName: string;
+  acronym: string;
+  leader: string;
+  existingParty: string;
+  startYear: string;
+};
+
+const STORAGE_KEY = "mandato-game-setups-v1";
+
+const electionOptions = [
+  {
+    id: "municipal" as const,
+    title: "Municipales",
+    detail: "Ayuntamientos, concejales y alcaldías.",
+    icon: Building2,
+  },
+  {
+    id: "regional" as const,
+    title: "Autonómicas",
+    detail: "Parlamentos y gobiernos de las 17 comunidades.",
+    icon: Map,
+  },
+  {
+    id: "general" as const,
+    title: "Generales",
+    detail: "Congreso, Senado e investidura del Gobierno.",
+    icon: Landmark,
+  },
+];
+
+const existingParties = [
+  "Partido Popular (PP)",
+  "Partido Socialista Obrero Español (PSOE)",
+  "Vox",
+  "Sumar",
+  "Podemos",
+  "Esquerra Republicana de Catalunya (ERC)",
+  "Junts per Catalunya",
+  "Partido Nacionalista Vasco (PNV)",
+  "EH Bildu",
+  "Bloque Nacionalista Galego (BNG)",
+  "Coalición Canaria (CC)",
+  "Otro partido",
+];
+
+const initialSetup: GameSetup = {
+  startMode: "create",
+  electionType: "general",
+  scenario: "current",
+  partyName: "",
+  acronym: "",
+  leader: "",
+  existingParty: existingParties[0],
+  startYear: "2026",
+};
+
+export const Route = createFileRoute("/nueva-partida")({
+  component: NewGamePage,
+  head: () => ({
+    meta: [
+      { title: "Nueva partida — Mandato" },
+      {
+        name: "description",
+        content: "Configura tu próxima carrera política en Mandato.",
+      },
+    ],
+  }),
+});
+
+function NewGamePage() {
+  const [setup, setSetup] = useState<GameSetup>(initialSetup);
+  const [saved, setSaved] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const entries = JSON.parse(raw) as GameSetup[];
+        setSavedCount(Array.isArray(entries) ? entries.length : 0);
+      }
+    } catch {
+      setSavedCount(0);
+    }
+  }, []);
+
+  function update<K extends keyof GameSetup>(key: K, value: GameSetup[K]) {
+    setSetup((current) => ({ ...current, [key]: value }));
+    setSaved(false);
+    setError("");
+  }
+
+  function saveSetup() {
+    if (setup.startMode === "create") {
+      if (!setup.partyName.trim() || !setup.acronym.trim() || !setup.leader.trim()) {
+        setError("Completa el nombre del partido, las siglas y el nombre de su líder.");
+        return;
+      }
+    }
+
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const previous = raw ? (JSON.parse(raw) as GameSetup[]) : [];
+      const entries = Array.isArray(previous) ? previous : [];
+      const next = [...entries, setup];
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setSavedCount(next.length);
+      setSaved(true);
+      setError("");
+    } catch {
+      setError("No se ha podido guardar. Comprueba el espacio disponible en tu navegador.");
+    }
+  }
+
+  const selectedElection = electionOptions.find((option) => option.id === setup.electionType);
+
+  return (
+    <main className="min-h-screen bg-[#080b12] text-slate-100">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(180,120,42,0.12),transparent_35%)]" />
+      <header className="relative z-10 border-b border-white/[0.08]">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-xl border border-amber-300/30 bg-amber-300/10 text-amber-300">
+              <Landmark size={21} />
+            </div>
+            <div>
+              <div className="text-lg font-black tracking-[0.18em]">MANDATO</div>
+              <div className="text-[9px] font-semibold tracking-[0.24em] text-slate-500">EL SIMULADOR ELECTORAL</div>
+            </div>
+          </Link>
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
+            <ArrowLeft size={16} /> Volver al inicio
+          </Link>
+        </nav>
+      </header>
+
+      <div className="relative z-[1] mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mb-10 max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] text-amber-300">
+            <Sparkles size={14} /> CONFIGURACIÓN DE PARTIDA
+          </div>
+          <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Tu carrera política empieza aquí.</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            Define desde dónde partes, qué elecciones quieres disputar y en qué contexto político vas a jugar.
+          </p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+          <div className="space-y-7">
+            <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 01</div>
+                  <h2 className="mt-2 text-xl font-bold">¿Cómo quieres empezar?</h2>
+                  <p className="mt-2 text-sm text-slate-400">Elige tu punto de partida político.</p>
+                </div>
+                <span className="rounded-lg border border-white/10 px-3 py-1.5 text-[10px] font-bold text-slate-500">OBLIGATORIO</span>
+              </div>
+
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => update("startMode", "create")}
+                  aria-pressed={setup.startMode === "create"}
+                  className={`rounded-xl border p-5 text-left transition ${setup.startMode === "create" ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <Landmark className={setup.startMode === "create" ? "text-amber-300" : "text-slate-500"} size={22} />
+                    {setup.startMode === "create" && <Check size={18} className="text-amber-300" />}
+                  </div>
+                  <div className="mt-5 text-base font-bold">Crear mi propio partido</div>
+                  <p className="mt-2 text-xs leading-5 text-slate-400">Construye una formación desde cero: nombre, siglas y liderazgo.</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => update("startMode", "existing")}
+                  aria-pressed={setup.startMode === "existing"}
+                  className={`rounded-xl border p-5 text-left transition ${setup.startMode === "existing" ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <ShieldCheck className={setup.startMode === "existing" ? "text-amber-300" : "text-slate-500"} size={22} />
+                    {setup.startMode === "existing" && <Check size={18} className="text-amber-300" />}
+                  </div>
+                  <div className="mt-5 text-base font-bold">Dirigir un partido existente</div>
+                  <p className="mt-2 text-xs leading-5 text-slate-400">Toma el mando de una formación política ya presente en España.</p>
+                </button>
+              </div>
+
+              {setup.startMode === "create" ? (
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <label className="block sm:col-span-2">
+                    <span className="mb-2 block text-xs font-semibold text-slate-300">Nombre del partido</span>
+                    <input value={setup.partyName} onChange={(event) => update("partyName", event.target.value)} maxLength={60} placeholder="Ej. Partido de Renovación Nacional" className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-amber-300/60" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-semibold text-slate-300">Siglas</span>
+                    <input value={setup.acronym} onChange={(event) => update("acronym", event.target.value.toUpperCase().slice(0, 10))} maxLength={10} placeholder="Ej. PRN" className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-amber-300/60" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-semibold text-slate-300">Líder del partido</span>
+                    <input value={setup.leader} onChange={(event) => update("leader", event.target.value)} maxLength={60} placeholder="Nombre del líder" className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-amber-300/60" />
+                  </label>
+                </div>
+              ) : (
+                <div className="mt-6">
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
+                    <div className="relative">
+                      <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
+                        {existingParties.map((party) => <option key={party}>{party}</option>)}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
+                    </div>
+                  </label>
+                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />La selección identifica el partido de tu partida. Los datos históricos, líderes y representación se configurarán en una fase posterior.</p>
+                </div>
+              )}
+            </section>
+
+            <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
+              <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 02</div>
+              <h2 className="mt-2 text-xl font-bold">¿Qué elecciones vas a disputar?</h2>
+              <p className="mt-2 text-sm text-slate-400">Las tres modalidades estarán disponibles en el simulador.</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                {electionOptions.map((option) => {
+                  const Icon = option.icon;
+                  const active = setup.electionType === option.id;
+                  return (
+                    <button key={option.id} type="button" onClick={() => update("electionType", option.id)} aria-pressed={active} className={`rounded-xl border p-4 text-left transition ${active ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
+                      <div className="flex items-center justify-between">
+                        <Icon size={20} className={active ? "text-amber-300" : "text-slate-500"} />
+                        {active && <Check size={16} className="text-amber-300" />}
+                      </div>
+                      <div className="mt-5 font-bold">{option.title}</div>
+                      <div className="mt-2 text-xs leading-5 text-slate-400">{option.detail}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="rounded-2xl border border-white/10 bg-[#101722] p-5 sm:p-7">
+              <div className="text-[10px] font-bold tracking-[0.2em] text-amber-300">PASO 03</div>
+              <h2 className="mt-2 text-xl font-bold">El contexto de tu partida</h2>
+              <p className="mt-2 text-sm text-slate-400">Elige el marco temporal y el tipo de escenario.</p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <button type="button" onClick={() => update("scenario", "current")} aria-pressed={setup.scenario === "current"} className={`rounded-xl border p-4 text-left transition ${setup.scenario === "current" ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
+                  <div className="flex items-center justify-between"><span className="font-bold">Marco realista</span>{setup.scenario === "current" && <Check size={16} className="text-amber-300" />}</div>
+                  <p className="mt-2 text-xs leading-5 text-slate-400">Parte de un contexto político inspirado en la España contemporánea.</p>
+                </button>
+                <button type="button" onClick={() => update("scenario", "alternate")} aria-pressed={setup.scenario === "alternate"} className={`rounded-xl border p-4 text-left transition ${setup.scenario === "alternate" ? "border-amber-300/60 bg-amber-300/[0.08]" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
+                  <div className="flex items-center justify-between"><span className="font-bold">Historia alternativa</span>{setup.scenario === "alternate" && <Check size={16} className="text-amber-300" />}</div>
+                  <p className="mt-2 text-xs leading-5 text-slate-400">Un escenario ficticio donde los acontecimientos pueden tomar otro rumbo.</p>
+                </button>
+                <label className="block sm:col-span-2">
+                  <span className="mb-2 block text-xs font-semibold text-slate-300">Año de inicio</span>
+                  <select value={setup.startYear} onChange={(event) => update("startYear", event.target.value)} className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none focus:border-amber-300/60">
+                    {["2026", "2027", "2028", "2029", "2030"].map((year) => <option key={year} value={year}>{year}</option>)}
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            {error && <div role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">{error}</div>}
+            {saved && (
+              <div role="status" className="rounded-xl border border-emerald-400/25 bg-emerald-400/[0.08] p-5">
+                <div className="flex items-center gap-2 font-bold text-emerald-200"><Check size={18} /> Configuración guardada en este dispositivo</div>
+                <p className="mt-2 text-sm leading-6 text-slate-300">La configuración se ha almacenado en este navegador. La partida todavía no se puede jugar: el motor de simulación se desarrollará en la siguiente fase.</p>
+              </div>
+            )}
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-slate-500">Podrás crear más de una configuración. Guardadas aquí: {savedCount}</p>
+              <button type="button" onClick={saveSetup} className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-300 px-6 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-200">
+                <Save size={16} /> Guardar configuración <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+
+          <aside className="h-fit rounded-2xl border border-white/10 bg-[#101722] p-5 lg:sticky lg:top-6">
+            <div className="text-[10px] font-bold tracking-[0.2em] text-slate-500">RESUMEN DE PARTIDA</div>
+            <h2 className="mt-3 text-lg font-bold">Tu punto de partida</h2>
+            <div className="mt-6 space-y-5">
+              <div>
+                <div className="text-[10px] font-bold tracking-wider text-slate-500">LIDERAZGO</div>
+                <div className="mt-1 text-sm font-semibold">{setup.startMode === "create" ? (setup.partyName || "Tu nuevo partido") : setup.existingParty}</div>
+                <div className="mt-1 text-xs text-slate-500">{setup.startMode === "create" ? (setup.acronym ? `Siglas: ${setup.acronym}` : "Partido por definir") : "Partido existente"}</div>
+              </div>
+              <div className="h-px bg-white/[0.08]" />
+              <div>
+                <div className="text-[10px] font-bold tracking-wider text-slate-500">ELECCIONES</div>
+                <div className="mt-1 text-sm font-semibold">{selectedElection?.title}</div>
+              </div>
+              <div className="h-px bg-white/[0.08]" />
+              <div>
+                <div className="text-[10px] font-bold tracking-wider text-slate-500">ESCENARIO</div>
+                <div className="mt-1 text-sm font-semibold">{setup.scenario === "current" ? "Marco realista" : "Historia alternativa"}</div>
+                <div className="mt-1 text-xs text-slate-500">Inicio en {setup.startYear}</div>
+              </div>
+            </div>
+            <div className="mt-7 rounded-xl border border-amber-300/15 bg-amber-300/[0.06] p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-100"><CircleHelp size={15} /> ¿Qué se guarda?</div>
+              <p className="mt-2 text-xs leading-5 text-slate-400">Tu selección de partido, tipo de elección, escenario y año. Se conserva en este navegador.</p>
+            </div>
+            <p className="mt-5 text-[10px] leading-5 text-slate-600">Versión de desarrollo. Las reglas electorales, los datos de partidos y la simulación se incorporarán progresivamente.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
+}
