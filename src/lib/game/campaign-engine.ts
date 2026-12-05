@@ -16,6 +16,7 @@ export interface CampaignActivity {
   status: "scheduled" | "completed";
   popularityImpact: number;
   description: string;
+  debateResult?: DebateResult;
 }
 
 export const CAMPAIGN_ACTIVITY_CATALOG: Record<CampaignActivityType, { label: string; cost: number; baseImpact: number; description: string }> = {
