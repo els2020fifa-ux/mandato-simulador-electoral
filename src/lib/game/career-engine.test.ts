@@ -73,6 +73,25 @@ describe("career engine", () => {
     expect(result?.partyResults[0].partyId).toBe(result?.winnerPartyId);
   });
 
+  it("allocates 350 Congress seats across the 52 constituencies for general Congress elections", () => {
+    let career = createCareer(setup, "congress-seat-test");
+    for (let i = 0; i < 4; i += 1) career = advanceCareerMonth(career);
+    const result = career.elections.find((item) => item.status === "completed")?.result;
+    expect(result?.districtResults).toHaveLength(52);
+    expect(result?.parliamentGroups?.reduce((sum, group) => sum + group.seats, 0)).toBe(350);
+    expect(result?.absoluteMajority).toBe(176);
+    expect(result?.districtResults?.reduce((sum, district) => sum + district.seats, 0)).toBe(350);
+  });
+
+  it("does not apply the Congress allocation model to Senate elections", () => {
+    const senateSetup = { ...setup, chamber: "senate" as const };
+    let career = createCareer(senateSetup, "senate-no-congress-test");
+    for (let i = 0; i < 4; i += 1) career = advanceCareerMonth(career);
+    const result = career.elections.find((item) => item.status === "completed")?.result;
+    expect(result?.districtResults).toBeUndefined();
+    expect(result?.parliamentGroups).toBeUndefined();
+  });
+
   it("keeps all simulated indicators inside the 0–100 range", () => {
     let career = createCareer(setup, "range-test");
     for (let i = 0; i < 80; i += 1) career = advanceCareerMonth(career);
