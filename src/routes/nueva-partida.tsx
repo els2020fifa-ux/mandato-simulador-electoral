@@ -208,7 +208,7 @@ function NewGamePage() {
   const availableParties = uses29NCatalog
     ? getAvailableParties(setup.electionType, setup.startYear, setup.territoryId, setup.chamber)
     : getPartiesForElection(setup.electionType, setup.startYear, setup.territoryId);
-  const selectedParty = availableParties.find((party) => party.id === setup.existingParty) ?? getPartyById(setup.existingParty);
+  const selectedParty = uses29NCatalog ? availableParties.find((party) => party.id === setup.existingParty) : (availableParties.find((party) => party.id === setup.existingParty) ?? getPartyById(setup.existingParty));
   const territoryOptions = setup.electionType === "general"
     ? (uses29NCatalog ? getDistrictOptionsForChamber(setup.chamber) : GENERAL_ELECTION_DISTRICTS)
     : setup.electionType === "regional"
@@ -309,12 +309,15 @@ function NewGamePage() {
                   <label className="block">
                     <span className="mb-2 block text-xs font-semibold text-slate-300">Partido que vas a dirigir</span>
                     <div className="relative">
-                      <select value={setup.existingParty} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
+                      <select value={setup.existingParty} disabled={uses29NCatalog && !electionData} onChange={(event) => update("existingParty", event.target.value)} className="w-full appearance-none rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 pr-10 text-sm text-white outline-none focus:border-amber-300/60">
                         {availableParties.map((party) => <option key={party.id} value={party.id}>{party.name} ({party.acronym}){uses29NCatalog ? ` · ${setup.chamber === "congress" ? "Congreso" : "Senado"}` : ""}</option>)}
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                     </div>
                   </label>
+                  {uses29NCatalog && electionDataLoading && <p className="mt-2 text-xs text-slate-400">Cargando las candidaturas por circunscripción y cámara…</p>}
+                  {uses29NCatalog && electionDataError && <p role="alert" className="mt-2 text-xs text-rose-300">{electionDataError}</p>}
+                  {uses29NCatalog && electionData && availableParties.length === 0 && <p className="mt-2 text-xs text-amber-200">No consta ninguna candidatura proclamada para esta circunscripción y cámara.</p>}
                   <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-500"><CircleHelp size={14} className="mt-0.5 shrink-0" />{uses29NCatalog ? "La lista se filtra por la circunscripción y la cámara elegidas. Se muestra el nombre de la candidatura que figura en la papeleta, no solo el nombre normalizado del partido." : "Se muestran formaciones de referencia estatales y territoriales. Este listado todavía no representa una papeleta oficial fechada para esta modalidad."}</p>
                 </div>
               )}
