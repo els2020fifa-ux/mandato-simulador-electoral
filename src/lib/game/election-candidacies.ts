@@ -100,7 +100,7 @@ function parseChamber(raw: string): ElectionChamber | null {
   return null;
 }
 
-const districtAliases: Record<string, string> = {
+const districtAliasesRaw: Record<string, string> = {
   "araba alava": "araba",
   "alava araba": "araba",
   "alava": "araba",
@@ -138,10 +138,13 @@ const districtAliases: Record<string, string> = {
   "ceuta": "ce",
   "melilla": "ml",
 };
+const districtAliases = new Map(
+  Object.entries(districtAliasesRaw).map(([label, id]) => [normalize(label), id]),
+);
 
 function resolveDistrictId(rawName: string, chamber: ElectionChamber): string | null {
   const key = normalize(rawName);
-  const aliased = districtAliases[key];
+  const aliased = districtAliases.get(key);
   if (aliased) return aliased;
   if (chamber === "senate") {
     const island = SENATE_CIRCUMSCRIPTIONS.find((item) => normalize(item.name) === key);
@@ -286,10 +289,21 @@ export function getPartiesForDistrict(
   districtId: string,
   chamber: ElectionChamber,
 ): PartyCatalogEntry[] {
-  const partyIds = new Set(
-    getCandidaciesForDistrict(data, districtId, chamber).map((item) => item.partyId),
-  );
-  return data.parties.filter((party) => partyIds.has(party.id));
+  const rows = getCandidaciesForDistrict(data, districtId, chamber);
+  const seen = new Set<string>();
+  const result: PartyCatalogEntry[] = [];
+  for (const row of rows) {
+    if (seen.has(row.partyId)) continue;
+    const party = data.parties.find((item) => item.id === row.partyId);
+    if (!party) continue;
+    seen.add(row.partyId);
+    result.push({
+      ...party,
+      name: row.ballotName,
+      acronym: row.ballotAcronym,
+    });
+  }
+  return result;
 }
 
 export function getDistrictOptionsForChamber(chamber: ElectionChamber) {
