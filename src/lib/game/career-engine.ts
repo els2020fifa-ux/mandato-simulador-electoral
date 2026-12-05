@@ -1,5 +1,8 @@
 import { getPartyById } from "./party-catalog";
 import { resolveCampaignActivities, type CampaignActivity } from "./campaign-engine";
+import { allocateCongressDistrict, type CongressDistrictResult } from "./electoral-systems";
+import { summarizeParliament, type ParliamentaryGroup } from "./parliament";
+import { GENERAL_ELECTION_DISTRICTS } from "./spain-data";
 
 export type CareerElectionType = "municipal" | "regional" | "general";
 export type CareerScenario = "current" | "alternate";
@@ -27,6 +30,10 @@ export interface ElectionResult {
   playerVoteShare: number;
   playerRank: number;
   partyResults: Array<{ partyId: string; voteShare: number }>;
+  districtResults?: CongressDistrictResult[];
+  parliamentGroups?: ParliamentaryGroup[];
+  absoluteMajority?: number;
+  majorityCoalitions?: string[][];
 }
 
 export interface CareerElection {
@@ -67,6 +74,50 @@ export interface CareerState {
 
 const DAY = 86_400_000;
 const FOUR_YEARS = 4;
+
+const CONGRESS_SEATS_2023: Record<string, number> = {
+  araba: 4, albacete: 4, alicante: 12, almeria: 6, avila: 3, badajoz: 5,
+  "illes-balears": 8, barcelona: 32, burgos: 4, caceres: 4, cadiz: 9,
+  castellon: 5, "ciudad-real": 5, cordoba: 6, "a-coruna": 8, cuenca: 3,
+  girona: 6, granada: 7, guadalajara: 3, gipuzkoa: 6, huelva: 5, huesca: 3,
+  jaen: 5, leon: 4, lleida: 4, "la-rioja": 4, lugo: 4, madrid: 37, malaga: 11,
+  murcia: 10, navarra: 5, ourense: 4, asturias: 7, palencia: 3, "las-palmas": 8,
+  pontevedra: 7, salamanca: 4, "santa-cruz-tenerife": 7, cantabria: 5, segovia: 3,
+  sevilla: 12, soria: 2, tarragona: 6, teruel: 3, toledo: 6, valencia: 16,
+  valladolid: 5, bizkaia: 8, zamora: 3, zaragoza: 7, ce: 1, ml: 1,
+};
+
+function allocateSimulatedCongress(
+  parties: Array<{ partyId: string; voteShare: number }>,
+  seed: string,
+): { districtResults: CongressDistrictResult[]; parliamentGroups: ParliamentaryGroup[]; absoluteMajority: number; majorityCoalitions: string[][] } {
+  const totals = new Map(parties.map((party) => [party.partyId, 0]));
+  const districtResults = GENERAL_ELECTION_DISTRICTS.map((district) => {
+    const seats = CONGRESS_SEATS_2023[district.id];
+    if (!seats) throw new Error(`No hay una distribución de escaños configurada para ${district.id}.`);
+    const localScores = parties.map((party) => {
+      const random = randomFor(`${seed}:${district.id}:${party.partyId}`);
+      return { partyId: party.partyId, score: Math.max(0.1, party.voteShare + (random() - 0.5) * 6) };
+    });
+    const total = localScores.reduce((sum, item) => sum + item.score, 0);
+    const partyVotes = localScores.map((item) => ({ partyId: item.partyId, votes: Math.round(item.score / total * 100_000) }));
+    const result = allocateCongressDistrict({
+      districtId: district.id,
+      seats,
+      partyVotes,
+      singleMemberPlurality: district.kind === "autonomous-city",
+    });
+    for (const party of result.results) totals.set(party.partyId, (totals.get(party.partyId) ?? 0) + party.seats);
+    return result;
+  });
+  const parliamentGroups = parties.map((party) => ({
+    id: party.partyId,
+    name: party.partyId.startsWith("RIVAL-") ? `Rival ${party.partyId.slice(-1)}` : party.partyId,
+    seats: totals.get(party.partyId) ?? 0,
+  }));
+  const balance = summarizeParliament(parliamentGroups);
+  return { districtResults, parliamentGroups: balance.groups, absoluteMajority: balance.absoluteMajority, majorityCoalitions: balance.majorityCoalitions };
+}
 
 function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
@@ -232,7 +283,14 @@ function resolveDueElections(state: CareerState): CareerState {
     const playerVoteShare = partyResults.find((item) => item.partyId === playerPartyId)?.voteShare ?? 0;
     const winner = partyResults[0];
     const turnout = Math.round(Math.max(50, Math.min(85, 68 + (state.economy - 50) * 0.08 + (state.governmentStability - 50) * 0.1 + (random() - 0.5) * 8)) * 10) / 10;
-    const result: ElectionResult = { turnout, winnerPartyId: winner.partyId, winnerVoteShare: winner.voteShare, playerPartyId, playerVoteShare, playerRank, partyResults };
+    const congress = election.type === "general"
+      ? allocateSimulatedCongress(partyResults, `${state.id}:${election.id}`)
+      : undefined;
+    const result: ElectionResult = {
+      turnout, winnerPartyId: winner.partyId, winnerVoteShare: winner.voteShare,
+      playerPartyId, playerVoteShare, playerRank, partyResults,
+      ...(congress ? congress : {}),
+    };
     const won = playerRank === 1;
     const nextDate = isoDate(addYears(new Date(`${election.date}T00:00:00.000Z`), FOUR_YEARS));
     const completed: CareerElection = { ...election, status: "completed", result };
