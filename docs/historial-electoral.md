@@ -25,8 +25,10 @@ El proceso valida:
 - Las 16 fechas de elecciones generales previstas.
 - 52 circunscripciones provinciales por convocatoria.
 - 350 escaños por elección.
-- Reconciliación de votos a candidaturas más votos en blanco con los votos válidos.
 - Coherencia básica entre censo, votantes y votos válidos.
+- Diferencias entre votos a candidaturas + blancos y votos válidos: se registran en los metadatos y en cada provincia, sin alterar los recuentos originales.
+
+El SHA-256 del XLSX está fijado en el parser para impedir que una descarga distinta cambie los resultados sin revisión deliberada. La ingesta actual registra 11 avisos de conciliación en el fichero de origen; uno de ellos supera los mil votos en la circunscripción de Huelva en 1993 y también afecta al agregado nacional. La interfaz lo advierte. No se corrigen ni se ocultan esas diferencias.
 
 La capa TypeScript está en `src/lib/game/congress-history.ts` y exige un conjunto completo antes de mostrarlo. Los datos se cargan desde el mismo origen de la aplicación.
 
