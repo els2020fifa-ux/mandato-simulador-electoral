@@ -61,6 +61,7 @@ const officialLogoFiles: Record<string, string> = {
   "mes": "Més per Mallorca logo.svg",
   nc: "Nueva Canarias.svg",
   par: "Logo del PAR (2023).svg",
+  "teruel existe": "Logotipo de Teruel Existe (2022).svg",
   "geroa bai": "Geroa Bai (current isotype).svg",
   gbai: "Geroa Bai (current isotype).svg",
   cup: "Logo_CUP_monocolor_2025.svg",
