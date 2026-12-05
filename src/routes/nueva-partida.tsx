@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
-import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
+import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, mapDistrictBetweenChambers, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
 import { getPartiesForElection, getPartyById } from "../lib/game/party-catalog";
 import {
   ArrowLeft,
@@ -166,6 +166,7 @@ function NewGamePage() {
         }
       }
       if (key === "chamber") {
+        next.territoryId = mapDistrictBetweenChambers(next.territoryId, value as ElectionChamber);
         const options = getDistrictOptionsForChamber(value as ElectionChamber);
         if (!options.some((option) => option.id === next.territoryId)) {
           next.territoryId = options[0]?.id ?? next.territoryId;
