@@ -63,6 +63,8 @@ describe("Political party catalog", () => {
     expect(getPartiesForTerritory("AN").some((party) => party.id === "adelante-andalucia")).toBe(true);
     expect(getPartiesForTerritory("sevilla").some((party) => party.id === "adelante-andalucia")).toBe(true);
     expect(getPartiesForTerritory("leon").some((party) => party.id === "uyl")).toBe(true);
+    expect(getPartiesForTerritory("teruel").some((party) => party.id === "teruel-existe")).toBe(true);
+    expect(getPartiesForTerritory("huesca").some((party) => party.id === "teruel-existe")).toBe(false);
     expect(getPartiesForTerritory("AN").some((party) => party.id === "pnv")).toBe(false);
   });
 });
