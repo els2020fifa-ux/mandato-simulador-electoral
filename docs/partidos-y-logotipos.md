@@ -30,6 +30,8 @@ Los siguientes nombres de archivo se resuelven desde Wikimedia Commons mediante 
 | Nueva Canarias | Nueva Canarias.svg |
 | Partido Aragonés | Logo del PAR (2023).svg |
 | CUP | Logo_CUP_monocolor_2025.svg |
+| Por Andalucía | Isotipo de Por Andalucía.svg |
+| Unión del Pueblo Leonés | Unión del Pueblo Leonés logo.svg |
 
 La procedencia y la identificación de estos archivos se contrastó con la página de fuentes de Generales 2026 y con la categoría de logotipos de partidos de Wikimedia Commons. Las marcas se muestran únicamente para identificar a las formaciones. Antes de una distribución pública amplia conviene revisar individualmente la ficha de cada archivo y conservar su atribución/licencia cuando corresponda.
 
