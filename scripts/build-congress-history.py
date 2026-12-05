@@ -242,12 +242,6 @@ def main() -> None:
                 aggregate["seats"] = int(aggregate["seats"]) + candidate_seats
                 national_seats += candidate_seats
 
-            if date == "1993-06-06" and name == "Huelva":
-                print("DEBUG HUELVA 1993 ROWS:")
-                print(f"METRICS: valid={valid}, blank={blank}, electors={electors}, voters={voters}")
-                for description, values in rows_for_date:
-                    if ("Votos (" in description or "CERA" in description) and index < len(values) and number(values[index]):
-                        print(f"{description}: {number(values[index])}")
             candidate_vote_sum = sum(candidate["votes"] for candidate in candidates)
             reconciliation_delta = candidate_vote_sum + blank - valid
             if reconciliation_delta:
