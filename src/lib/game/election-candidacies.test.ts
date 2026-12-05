@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+
+import { SENATE_CIRCUMSCRIPTIONS } from "./spain-data";
+import {
+  getCandidaciesForDistrict,
+  getPartiesForDistrict,
+  parseGeneralElection2026Csv,
+} from "./election-candidacies";
+
+const partiesCsv = [
+  "id,siglas_normalizadas,nombre_canonico,es_coalicion",
+  "1,FA,Frente Amplio,1",
+  "2,SDP,Senado de Progreso,1",
+  "3,FO,Frente Obrero,0",
+].join("\n");
+
+const candidaciesCsv = [
+  "id,partido_id,camara,circunscripcion,orden_boe,siglas_boe,denominacion_boe,proclamada",
+  "101,1,Congreso de los Diputados,Madrid,1,FA,Frente Amplio,1",
+  "102,2,Senado,Formentera,1,SDP,Senado de Progreso,1",
+  "103,3,Congreso de los Diputados,Sevilla,2,FO,Frente Obrero,0",
+].join("\n");
+
+describe("29N 2026 constituency and chamber matrix", () => {
+  it("models 60 Senate constituencies, including the separate Formentera district", () => {
+    expect(SENATE_CIRCUMSCRIPTIONS).toHaveLength(60);
+    expect(new Set(SENATE_CIRCUMSCRIPTIONS.map((item) => item.id)).size).toBe(60);
+    expect(SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === "formentera")?.name).toBe("Formentera");
+    expect(SENATE_CIRCUMSCRIPTIONS.find((item) => item.id === "mallorca")?.provinceId).toBe("illes-balears");
+  });
+
+  it("imports only proclaimed candidacies and resolves province/island names", () => {
+    const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
+    expect(data.candidacies).toHaveLength(2);
+    expect(getCandidaciesForDistrict(data, "madrid", "congress")).toHaveLength(1);
+    expect(getCandidaciesForDistrict(data, "formentera", "senate")).toHaveLength(1);
+    expect(getCandidaciesForDistrict(data, "sevilla", "congress")).toHaveLength(0);
+  });
+
+  it("keeps the official ballot label and acronym for the selected district", () => {
+    const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
+    const parties = getPartiesForDistrict(data, "madrid", "congress");
+    expect(parties).toHaveLength(1);
+    expect(parties[0].name).toBe("Frente Amplio");
+    expect(parties[0].acronym).toBe("FA");
+    expect(parties[0].entityType).toBe("coalicion");
+  });
+
+  it("does not mix Senate and Congress options for the same territory", () => {
+    const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
+    expect(getPartiesForDistrict(data, "madrid", "senate")).toHaveLength(0);
+    expect(getPartiesForDistrict(data, "formentera", "congress")).toHaveLength(0);
+  });
+});
