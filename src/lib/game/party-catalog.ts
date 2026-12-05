@@ -250,7 +250,7 @@ export const PARTY_CATALOG: PartyCatalogEntry[] = [
     scope: "territorial",
     entityType: "partido",
     color: "#e5bf32",
-    territories: ["CL"],
+    territories: ["leon"],
     description: "Formación política con implantación en la provincia de León.",
   },
   {
@@ -282,6 +282,9 @@ export function getPartyById(id: string): PartyCatalogEntry | undefined {
 export function getPartiesForTerritory(territoryId: string): PartyCatalogEntry[] {
   const communityId = getCommunityForProvince(territoryId)?.id ?? territoryId;
   return PARTY_CATALOG.filter(
-    (party) => party.scope === "estatal" || party.territories.includes(communityId),
+    (party) =>
+      party.scope === "estatal" ||
+      party.territories.includes(territoryId) ||
+      party.territories.includes(communityId),
   );
 }
