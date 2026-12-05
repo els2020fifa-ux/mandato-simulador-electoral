@@ -30,6 +30,8 @@ export interface PartyCatalogEntry {
   hasSenateCandidacy?: boolean;
   /** Organizations publicly identified as components of a coalition. */
   constituentOrganizations?: string[];
+  /** Other official ballot labels normalized to this election entity. */
+  ballotAliases?: string[];
 }
 
 export interface GeneralElection2026Source {
@@ -362,6 +364,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["PSIB-PSOE", "PSC-PSOE", "PSdeG-PSOE", "PSN-PSOE", "PSE-EE (PSOE)", "Partido Socialista de Huelva", "Acord de Progrés per Mallorca"],
   },
   {
     id: "pcte",
@@ -374,6 +377,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["Partit Comunista dels Treballadors de Catalunya (PCTC)", "Partido Comunista dos Traballadores da Galiza (PCTG)", "Euskadiko Langileen Alderdi Komunista (ELAK/PCTE)"],
   },
   {
     id: "salf",
@@ -398,6 +402,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Coalición proclamada para candidaturas al Senado; las organizaciones integrantes variaron según el territorio.",
     hasCongressCandidacy: false,
     hasSenateCandidacy: true,
+    ballotAliases: ["Acord de Progrés per Mallorca", "Eivissa al Senat", "Formentera al Senat", "Menorca al Senat", "Senado de Progreso de Aragón", "Aurrera Doan Senatua"],
   },
   {
     id: "pacma",
@@ -410,6 +415,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["Partit Animalista amb el Medi Ambient"],
   },
   {
     id: "frente-amplio",
@@ -423,6 +429,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     hasCongressCandidacy: true,
     hasSenateCandidacy: false,
     constituentOrganizations: ["Movimiento Sumar", "Izquierda Unida", "Más Madrid", "Comuns"],
+    ballotAliases: ["Frente Amplio - Fronte Ampla", "Frente Amplio-Fronte Ampla", "Frente Amplio-Fronte Zabala", "Frente Amplio Andaluz", "Fronte Ampla", "Frente Ampliu por Asturies"],
   },
   {
     id: "frente-obrero",
@@ -471,6 +478,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["Escaños en Blanco para dejar Escaños Vacíos", "Escanos en Branco para deixar Escanos Baleiros"],
   },
   {
     id: "junts",
@@ -483,6 +491,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["Junts per Catalunya (Junts)"],
   },
   {
     id: "fe-jons",
@@ -507,19 +516,21 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["B.N.G.", "BNG"],
   },
   {
     id: "democracia-21",
     name: "Democracia para el Siglo 21",
     acronym: "D21",
     scope: "territorial",
-    entityType: "partido",
+    entityType: "coalicion",
     color: "#64748b",
     territories: ["ES"],
     description: "Candidatura proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: false,
-    constituentOrganizations: ["Ciudadanos", "Unión de Ciudadanos Independientes (UCIN)"],
+    constituentOrganizations: ["Democracia 21", "Ciudadanos-Partido de la Ciudadanía", "Unión de Ciudadanos Independientes (UCIN)"],
+    ballotAliases: ["DEMOCRACIA para el siglo 21 (D21)", "DEMOCRACIA PARA EL SIGLO 21 (D21)"],
   },
   {
     id: "erc",
@@ -544,6 +555,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     description: "Coalición proclamada en las Generales del 29N de 2026.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    ballotAliases: ["Comuns-Front Ampli per la democràcia (C-DEM)"],
   },
   {
     id: "eh-bildu-erc",
@@ -607,6 +619,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
     constituentOrganizations: ["Coalición Canaria", "Municipalistas Primero Canarias"],
+    ballotAliases: ["Municipalistas Primero Canarias-Coalición Canaria"],
   },
   {
     id: "compromis-front-valencia",
@@ -734,12 +747,14 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     name: "Teruel Existe",
     acronym: "TERUEL EXISTE",
     scope: "territorial",
-    entityType: "partido",
+    entityType: "coalicion",
     color: "#e3a72f",
     territories: ["ES"],
-    description: "Candidatura proclamada en las Generales del 29N de 2026.",
+    description: "Candidatura presentada bajo el nombre TERUEL EXISTE dentro de la Coalición Existe.",
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
+    constituentOrganizations: ["Teruel Existe", "Aragón Existe"],
+    ballotAliases: ["Coalición Existe (EXISTE)"],
   },
   {
     id: "liberacion-canaria",
@@ -849,6 +864,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     hasCongressCandidacy: true,
     hasSenateCandidacy: true,
     constituentOrganizations: ["Unión del Pueblo Navarro", "Partido Popular"],
+    ballotAliases: ["Unión del Pueblo Navarro en coalición con el Partido Popular"],
   },
   {
     id: "cha-frente-amplio",
