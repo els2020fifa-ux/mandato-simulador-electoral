@@ -34,7 +34,7 @@ describe("career engine", () => {
   it("advances one calendar month and updates simulation indicators deterministically", () => {
     const career = createCareer(setup, "stable-seed");
     const first = advanceCareerMonth(career);
-    const second = advanceCareerMonth(career);
+    const second = advanceCareerMonth(first);
     expect(first.currentDate).toBe("2026-02-01");
     expect(first.month).toBe(1);
     expect(second.currentDate).toBe("2026-03-01");
