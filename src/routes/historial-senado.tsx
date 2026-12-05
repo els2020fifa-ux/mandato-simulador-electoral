@@ -173,8 +173,8 @@ function SenateHistoryPage() {
                 <div className="mt-2 text-xl font-black tabular-nums">{(provinceMetrics?.turnout ?? 0).toLocaleString("es-ES", { maximumFractionDigits: 2 })}%</div>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#101722] p-4">
-                <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-slate-500"><Landmark size={13}/> SENADORES ELECTOS</div>
-                <div className="mt-2 text-xl font-black tabular-nums">{numberFormat.format(election.national.electedMemberCount)}</div>
+                <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-slate-500"><Landmark size={13}/> ELECTOS EN EL FILTRO</div>
+                <div className="mt-2 text-xl font-black tabular-nums">{numberFormat.format(senators.length)}</div>
               </div>
             </section>
 
