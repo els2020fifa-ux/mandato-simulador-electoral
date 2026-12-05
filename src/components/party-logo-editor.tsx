@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getPartyLogoUrl } from "../lib/game/party-identity";
 
 type PartyLogoEditorProps = {
   acronym: string;
@@ -36,45 +37,8 @@ export function makeDefaultPartyLogo(acronym: string, color: string) {
   return makeLogo(acronym, color, "star", "shield");
 }
 
-const officialLogoFiles: Record<string, string> = {
-  pp: "Logo del PP (2022).svg",
-  psoe: "Logotipo del PSOE.svg",
-  vox: "VOX logo.svg",
-  sumar: "Sumar icon.svg",
-  podemos: "Logo de Podemos (2022).svg",
-  erc: "ERC icono 2025.svg",
-  jxcat: "Junts per Catalunya (2020).svg",
-  junts: "Junts per Catalunya (2020).svg",
-  "eh bildu": "Icono de EH Bildu (2023).svg",
-  "eaj pnv": "Icono EAJ-PNV 2025.svg",
-  "eaj-pnv": "Icono EAJ-PNV 2025.svg",
-  bng: "BNG logo.svg",
-  cc: "Coalicion Canaria 2017.png",
-  upn: "Logo vertical UPN 2017.png",
-  "compromis": "Compromís (isotip).svg",
-  pacma: "Logo PACMA (2013) large.svg",
-  "adelante andalucia": "Adelante Andalucía Logo.svg",
-  "por andalucia": "Isotipo de Por Andalucía.svg",
-  upl: "Unión del Pueblo Leonés logo.svg",
-  prc: "Imagotipo del PRC (2025).svg",
-  mm: "Más Madrid logo.svg",
-  "mes": "Més per Mallorca logo.svg",
-  nc: "Nueva Canarias.svg",
-  par: "Logo del PAR (2023).svg",
-  "teruel existe": "Logotipo de Teruel Existe (2022).svg",
-  "geroa bai": "Geroa Bai (current isotype).svg",
-  gbai: "Geroa Bai (current isotype).svg",
-  cup: "Logo_CUP_monocolor_2025.svg",
-};
-
-export function getPartyLogoUrl(acronym: string) {
-  const key = acronym.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
-  const file = officialLogoFiles[key];
-  return file ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}` : undefined;
-}
-
-export function PartyMark({ acronym, color, imageUrl }: { acronym: string; color: string; imageUrl?: string }) {
-  const resolvedImage = imageUrl ?? getPartyLogoUrl(acronym);
+export function PartyMark({ acronym, color, imageUrl, partyId }: { acronym: string; color: string; imageUrl?: string; partyId?: string }) {
+  const resolvedImage = imageUrl ?? getPartyLogoUrl(acronym, partyId);
   return (
     <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0a1019]" aria-label={`Identificador de ${acronym}`}>
       <div className="flex h-full w-full items-center justify-center text-[11px] font-black tracking-tight text-white" style={{ backgroundColor: color }}>
