@@ -55,6 +55,10 @@ const officialLogoFiles: Record<string, string> = {
   pacma: "Logo PACMA (2013) large.svg",
   "adelante andalucia": "Adelante Andalucía Logo.svg",
   prc: "Imagotipo del PRC (2025).svg",
+  mm: "Más Madrid logo.svg",
+  "mes": "Més per Mallorca logo.svg",
+  nc: "Nueva Canarias.svg",
+  par: "Logo del PAR (2023).svg",
   "geroa bai": "Geroa Bai (current isotype).svg",
 };
 
