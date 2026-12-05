@@ -26,10 +26,23 @@ describe("29N 2026 general-election catalogue", () => {
     ).toHaveLength(41);
   });
 
-  it("contains 15 coalitions as electoral options in their own right", () => {
+  it("models the 15 normalized coalitions plus D21 and Coalición Existe", () => {
     expect(
       GENERAL_ELECTION_2026_CATALOG.filter((party) => party.entityType === "coalicion"),
-    ).toHaveLength(15);
+    ).toHaveLength(17);
+    expect(GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "democracia-21")?.entityType).toBe("coalicion");
+    expect(GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "teruel-existe")?.entityType).toBe("coalicion");
+  });
+
+  it("retains distinct official ballot names as aliases of normalized options", () => {
+    const sdp = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "senado-de-progreso");
+    const fa = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "frente-amplio");
+    const d21 = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "democracia-21");
+    const existe = GENERAL_ELECTION_2026_CATALOG.find((party) => party.id === "teruel-existe");
+    expect(sdp?.ballotAliases).toContain("Acord de Progrés per Mallorca");
+    expect(fa?.ballotAliases).toContain("Frente Amplio Andaluz");
+    expect(d21?.constituentOrganizations).toContain("Ciudadanos-Partido de la Ciudadanía");
+    expect(existe?.ballotAliases).toContain("Coalición Existe (EXISTE)");
   });
 
   it("does not split coalition components into separate 29N ballot options", () => {
