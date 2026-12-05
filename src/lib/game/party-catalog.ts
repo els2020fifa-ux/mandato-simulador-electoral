@@ -553,7 +553,7 @@ export const GENERAL_ELECTION_2026_CATALOG: PartyCatalogEntry[] = [
     entityType: "coalicion",
     color: "#a6ce39",
     territories: ["ES"],
-    description: "Coalición proclamada en candidaturas concretas del Congreso y el Senado.",
+    description: "Coalición proclamada para candidaturas al Senado; la candidatura de Congreso en Navarra fue corregida como EH BILDU.",
     hasCongressCandidacy: false,
     hasSenateCandidacy: true,
     constituentOrganizations: ["Euskal Herria Bildu", "Esquerra Republicana de Catalunya"],
