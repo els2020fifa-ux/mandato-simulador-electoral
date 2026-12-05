@@ -15,7 +15,10 @@ export interface CongressPartyVote {
 export interface CongressDistrictInput {
   districtId: string;
   seats: number;
+  /** Votos emitidos por electores residentes en España. */
   partyVotes: CongressPartyVote[];
+  /** Votos CERA asignados a esta misma circunscripción provincial. */
+  overseasPartyVotes?: CongressPartyVote[];
   blankVotes?: number;
   /** Ceuta y Melilla: una sola acta por mayoría simple, sin D'Hondt. */
   singleMemberPlurality?: boolean;
@@ -24,6 +27,9 @@ export interface CongressDistrictInput {
 export interface PartySeatResult {
   partyId: string;
   votes: number;
+  /** Desglose informativo: los votos CERA ya están incluidos en votes. */
+  overseasVotes: number;
+  residentVotes: number;
   voteShare: number;
   seats: number;
 }
@@ -55,13 +61,29 @@ export function allocateCongressDistrict(input: CongressDistrictInput): Congress
   assertNonNegativeInteger(blankVotes, "Los votos en blanco");
 
   const seen = new Set<string>();
+  const overseas = new Map<string, number>();
+  for (const entry of input.overseasPartyVotes ?? []) {
+    if (!entry.partyId.trim()) throw new Error("Cada candidatura CERA debe tener un identificador.");
+    assertNonNegativeInteger(entry.votes, `Los votos CERA de ${entry.partyId}`);
+    overseas.set(entry.partyId, (overseas.get(entry.partyId) ?? 0) + entry.votes);
+  }
   const votes = input.partyVotes.map((entry) => {
     if (!entry.partyId.trim()) throw new Error("Cada candidatura debe tener un identificador.");
     if (seen.has(entry.partyId)) throw new Error(`Candidatura duplicada: ${entry.partyId}`);
     seen.add(entry.partyId);
     assertNonNegativeInteger(entry.votes, `Los votos de ${entry.partyId}`);
-    return { partyId: entry.partyId, votes: entry.votes };
+    return {
+      partyId: entry.partyId,
+      residentVotes: entry.votes,
+      overseasVotes: overseas.get(entry.partyId) ?? 0,
+      votes: entry.votes + (overseas.get(entry.partyId) ?? 0),
+    };
   });
+  for (const partyId of overseas.keys()) {
+    if (!seen.has(partyId)) {
+      throw new Error(`La candidatura CERA ${partyId} no existe en el escrutinio de la circunscripción.`);
+    }
+  }
 
   const validVotes = votes.reduce((sum, item) => sum + item.votes, blankVotes);
   const thresholdVotes = validVotes * 0.03;
