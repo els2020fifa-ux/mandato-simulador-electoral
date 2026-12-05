@@ -46,7 +46,6 @@ export interface CongressHistoryData {
     workbook: string;
     workbookSha256: string;
     distributionLastUpdated: string;
-    generatedAt: string;
     electionCount: number;
     constituencyCount: number;
     reconciliationWarningCount: number;
