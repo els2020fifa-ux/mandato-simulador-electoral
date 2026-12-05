@@ -248,7 +248,7 @@ export function parseGeneralElection2026Csv(
       districtId,
       districtName,
       ballotName: isCorrectedNavarraCongressLabel
-        ? resolvedParty.name
+        ? "EUSKAL HERRIA BILDU"
         : value(row, "nombre_boe", "denominacion_boe", "nombre_candidatura", "nombre", "denominacion") || party.name,
       ballotAcronym: isCorrectedNavarraCongressLabel
         ? resolvedParty.acronym
