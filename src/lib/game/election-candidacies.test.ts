@@ -75,7 +75,7 @@ describe("29N 2026 constituency and chamber matrix", () => {
     const navarra = getCandidaciesForDistrict(data, "navarra", "congress")[0];
     expect(navarra.sourcePartyId).toBe("5");
     expect(navarra.partyId).toBe("ge2026-4");
-    expect(navarra.ballotName).toBe("Euskal Herria Bildu");
+    expect(navarra.ballotName).toBe("EUSKAL HERRIA BILDU");
     expect(navarra.ballotAcronym).toBe("EH BILDU");
   });
 
