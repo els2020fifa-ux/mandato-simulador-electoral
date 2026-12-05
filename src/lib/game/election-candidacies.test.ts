@@ -37,6 +37,12 @@ describe("29N 2026 constituency and chamber matrix", () => {
     expect(getCandidaciesForDistrict(data, "sevilla", "congress")).toHaveLength(0);
   });
 
+  it("rejects incomplete production imports instead of silently showing a partial ballot", () => {
+    expect(() =>
+      parseGeneralElection2026Csv(candidaciesCsv, partiesCsv, { expectedCount: 888 }),
+    ).toThrow("2/888");
+  });
+
   it("keeps the official ballot label and acronym for the selected district", () => {
     const data = parseGeneralElection2026Csv(candidaciesCsv, partiesCsv);
     const parties = getPartiesForDistrict(data, "madrid", "congress");
