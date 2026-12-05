@@ -32,16 +32,42 @@ function makeLogo(acronym: string, color: string, symbol: string, shape: string)
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-export function makeDefaultPartyLogo(acronym: string, color: string) {\n  return makeLogo(acronym, color, "star", "shield");\n}\n\nexport function PartyMark({ acronym, color, imageUrl }: { acronym: string; color: string; imageUrl?: string }) {
+export function makeDefaultPartyLogo(acronym: string, color: string) {\n  return makeLogo(acronym, color, "star", "shield");\n}\n\nconst officialLogoFiles: Record<string, string> = {
+  pp: "Logo del PP (2022).svg",
+  psoe: "Logotipo del PSOE.svg",
+  vox: "VOX logo.svg",
+  sumar: "Sumar icon.svg",
+  podemos: "Logo de Podemos (2022).svg",
+  erc: "ERC icono 2025.svg",
+  jxcat: "Junts per Catalunya (2020).svg",
+  junts: "Junts per Catalunya (2020).svg",
+  "eh bildu": "Icono de EH Bildu (2023).svg",
+  "eaj pnv": "Icono EAJ-PNV 2025.svg",
+  "eaj-pnv": "Icono EAJ-PNV 2025.svg",
+  bng: "BNG logo.svg",
+  cc: "Coalicion Canaria 2017.png",
+  upn: "Logo vertical UPN 2017.png",
+  "compromis": "Compromís (isotip).svg",
+  pacma: "Logo PACMA (2013) large.svg",
+  "adelante andalucia": "Adelante Andalucía Logo.svg",
+  prc: "Imagotipo del PRC (2025).svg",
+  "geroa bai": "Geroa Bai (current isotype).svg",
+};
+
+export function getPartyLogoUrl(acronym: string) {
+  const key = acronym.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  const file = officialLogoFiles[key];
+  return file ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}` : undefined;
+}
+
+export function PartyMark({ acronym, color, imageUrl }: { acronym: string; color: string; imageUrl?: string }) {
+  const resolvedImage = imageUrl ?? getPartyLogoUrl(acronym);
   return (
-    <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0a1019]" aria-label={`Identificador de ${acronym}`}>
-      {imageUrl ? (
-        <img src={imageUrl} alt={`Logo de ${acronym}`} className="h-full w-full object-contain p-1" />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center text-[11px] font-black tracking-tight text-white" style={{ backgroundColor: color }}>
-          {acronym.slice(0, 5)}
-        </div>
-      )}
+    <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0a1019]" aria-label={`Identificador de ${acronym}`}>
+      <div className="flex h-full w-full items-center justify-center text-[11px] font-black tracking-tight text-white" style={{ backgroundColor: color }}>
+        {acronym.slice(0, 5)}
+      </div>
+      {resolvedImage && <img src={resolvedImage} alt={`Logotipo de ${acronym}`} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="absolute inset-0 h-full w-full bg-white object-contain p-1" />}
     </div>
   );
 }
