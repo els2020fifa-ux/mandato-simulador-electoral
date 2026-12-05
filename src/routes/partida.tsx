@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, Clock3, Landmark, Megaphone, Play, TrendingUp } from "lucide-react";
+import { getPartyById } from "../lib/game/party-catalog";
 import {
   advanceCareerMonth,
   callEarlyElection,
@@ -68,7 +69,7 @@ function CareerPage() {
     : career?.setup.territoryId;
   const leader = career?.setup.startMode === "create"
     ? career.setup.leader
-    : career?.setup.existingParty.toUpperCase();
+    : getPartyById(career?.setup.existingParty ?? "")?.name ?? career?.setup.existingParty;
 
   function commit(next: CareerState) {
     try {
