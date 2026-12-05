@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AUTONOMOUS_COMMUNITIES, GENERAL_ELECTION_DISTRICTS, PROVINCIAL_CAPITALS } from "../lib/game/spain-data";
 import { getCandidaciesForDistrict, getDistrictOptionsForChamber, getPartiesForDistrict, loadGeneralElection2026Data, mapDistrictBetweenChambers, type ElectionChamber, type GeneralElection2026Data } from "../lib/game/election-candidacies";
@@ -94,6 +94,11 @@ function NewGamePage() {
   const [electionData, setElectionData] = useState<GeneralElection2026Data | null>(null);
   const [electionDataLoading, setElectionDataLoading] = useState(false);
   const [electionDataError, setElectionDataError] = useState("");
+  const handleLogoChange = useCallback((logoDataUrl: string) => {
+    setSetup((current) => ({ ...current, logoDataUrl }));
+    setSaved(false);
+    setError("");
+  }, []);
 
   useEffect(() => {
     if (setup.startMode === "existing" && uses29NCatalog && !electionData) {
@@ -311,7 +316,7 @@ function NewGamePage() {
                     <input value={setup.leader} onChange={(event) => update("leader", event.target.value)} maxLength={60} placeholder="Nombre del líder" className="w-full rounded-lg border border-white/10 bg-[#0a1019] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-amber-300/60" />
                   </label>
                   <div className="sm:col-span-2">
-                    <PartyLogoEditor acronym={setup.acronym || "PARTIDO"} initialColor="#1769aa" value={setup.logoDataUrl} onChange={(logoDataUrl) => update("logoDataUrl", logoDataUrl)} />
+                    <PartyLogoEditor acronym={setup.acronym || "PARTIDO"} initialColor="#1769aa" value={setup.logoDataUrl} onChange={handleLogoChange} />
                   </div>
                 </div>
               ) : (
