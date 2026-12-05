@@ -60,6 +60,8 @@ const officialLogoFiles: Record<string, string> = {
   nc: "Nueva Canarias.svg",
   par: "Logo del PAR (2023).svg",
   "geroa bai": "Geroa Bai (current isotype).svg",
+  gbai: "Geroa Bai (current isotype).svg",
+  cup: "Logo CUP monocolor 2025.svg",
 };
 
 export function getPartyLogoUrl(acronym: string) {
