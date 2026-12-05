@@ -96,10 +96,10 @@ function HomePage() {
             <a className="transition hover:text-white" href="#filosofia">La experiencia</a>
           </div>
           <a
-            href="#modos"
+            href="/nueva-partida"
             className="inline-flex items-center gap-2 rounded-lg border border-amber-300/40 px-4 py-2.5 text-xs font-bold tracking-wide text-amber-200 transition hover:bg-amber-300 hover:text-slate-950"
           >
-            DESCUBRIR <ArrowRight size={14} />
+            NUEVA PARTIDA <ArrowRight size={14} />
           </a>
         </nav>
       </header>
@@ -125,10 +125,10 @@ function HomePage() {
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href="#modos"
+                href="/nueva-partida"
                 className="inline-flex items-center gap-3 rounded-lg bg-amber-300 px-6 py-4 text-sm font-extrabold text-slate-950 transition hover:bg-amber-200"
               >
-                Explorar elecciones <ArrowRight size={17} />
+                Comenzar partida <ArrowRight size={17} />
               </a>
               <a
                 href="#filosofia"
