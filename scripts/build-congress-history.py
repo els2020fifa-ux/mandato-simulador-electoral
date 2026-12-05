@@ -313,7 +313,7 @@ def main() -> None:
                 "Los votos de candidaturas incluyen CERA; los votos CERA no se vuelven a sumar. "
                 "partyKey agrupa solo equivalencias de siglas expresamente configuradas; "
                 "el nombre y las siglas originales de cada candidatura se conservan. "
-                "Las pequeñas diferencias de reconciliación publicadas por el XLSX se registran "
+                "Las diferencias de reconciliación presentes en el XLSX se registran "
                 "en vez de corregirse o esconderse."
             ),
         },
